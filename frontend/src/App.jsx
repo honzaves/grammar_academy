@@ -1,0 +1,255 @@
+import { useState, useEffect, useRef } from "react";
+import api from "./api.js";
+import { DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, NATIVE_LANGS, ALL_TYPES, SELF_GRADE_TYPES, XP_BASE, XP_STREAK_BONUS } from "./constants.js";
+import TOPICS, { getTopics } from "./topics.js";
+import { fuzzyGrade } from "./utils/fuzzyGrade.js";
+import Spinner from "./components/Spinner.jsx";
+import XpBar from "./components/XpBar.jsx";
+import TopicRing from "./components/TopicRing.jsx";
+import SourceBadge from "./components/SourceBadge.jsx";
+import TheoryPanel from "./components/TheoryPanel.jsx";
+import HomeView from "./views/HomeView.jsx";
+import CurriculumView from "./views/CurriculumView.jsx";
+import SessionView from "./views/SessionView.jsx";
+import ResultsView from "./views/ResultsView.jsx";
+import SettingsView from "./views/SettingsView.jsx";
+
+
+
+
+// ── CSS ───────────────────────────────────────────────────────────────────────
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070d1a;--surf:#0c1628;--card:#111f38;--card2:#162844;
+  --b:#1e3352;--gold:#e8c97a;--gold2:#b8943a;
+  --t:#e2d5c0;--dim:#7a8fa8;--muted:#3a4f65;
+  --ok:#4fc97a;--err:#e8535a;--r:12px
+}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif}
+::selection{background:var(--gold);color:var(--bg)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--surf)}
+::-webkit-scrollbar-thumb{background:var(--b);border-radius:2px}
+input,textarea{font-family:'DM Sans',sans-serif;font-size:15px;background:var(--surf);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:10px 14px;width:100%;transition:border .15s;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:80px}
+select{font-family:'DM Sans',sans-serif;font-size:14px;background:var(--card);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:8px 12px;outline:none;cursor:pointer}
+select:focus{border-color:var(--gold)}
+.btn{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border-radius:8px;padding:9px 18px;cursor:pointer;transition:all .15s;border:1px solid var(--b);background:var(--card2);color:var(--t);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--b);border-color:var(--dim)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn-gold{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn-ok{background:#143d22;color:var(--ok);border-color:#1e5e33}
+.btn-ok:hover{background:#1e5e33}
+.btn-err{background:#3d1014;color:var(--err);border-color:#5e1a20}
+.btn-err:hover{background:#5e1a20}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--dim)}
+.btn-ghost:hover{background:var(--card);color:var(--t);border-color:var(--b)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--b);cursor:pointer;transition:all .15s}
+.chip.active{background:#1a2e14;border-color:#3a6e28;color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:20px}
+.fade-in{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+`;
+
+
+export default function App() {
+  const [view, setView] = useState("home");
+  const [lang, setLang] = useState(null);
+  const [topic, setTopic] = useState(null);
+  const [level, setLevel] = useState(null);
+
+  const [exercise, setExercise] = useState(null);
+  const [answer, setAnswer] = useState("");
+  const [answerState, setAnswerState] = useState(null); // null|correct|close|wrong|pending_self_grade
+  const [retryCount, setRetryCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [session, setSession] = useState({correct:0,total:0,streak:0,maxStreak:0,xp:0});
+  const [questionNum, setQuestionNum] = useState(0);
+  const [seenIds, setSeenIds] = useState([]);   // exercise IDs seen this session
+
+  const [showTheory, setShowTheory] = useState(false);
+
+  const [progress, setProgress] = useState({});
+  const [xp, setXp] = useState({});
+  const [cfg, setCfg] = useState({
+    model:DEFAULT_MODEL, nativeLang:"en",
+    types:["multiple_choice","fill_blank","correction","translation"], perSession:10,
+  });
+  const [cacheStats, setCacheStats] = useState([]);
+  const [backendOk, setBackendOk] = useState(true);
+
+  const answerRef = useRef(null);
+
+  useEffect(()=>{
+    Promise.all([
+      api.get("/api/health").then(()=>setBackendOk(true)).catch(()=>setBackendOk(false)),
+      api.get("/api/progress").then(setProgress).catch(()=>{}),
+      api.get("/api/xp").then(setXp).catch(()=>{}),
+      api.get("/api/settings").then(s=>{if(Object.keys(s).length)setCfg(v=>({...v,...s}));}).catch(()=>{}),
+    ]);
+  },[]);
+
+  const loadCacheStats = () => api.get("/api/cache/stats").then(setCacheStats).catch(()=>{});
+
+  // ── Fetch exercise from API ────────────────────────────────────────────────
+
+  const genExercise = async (topicData, langCode, levelCode, currentSeenIds=[]) => {
+    setLoading(true); setError(null); setAnswerState(null); setAnswer(""); setExercise(null); setRetryCount(0);
+    try {
+      const data = await api.post("/api/exercise", {
+        lang: langCode, level: levelCode,
+        topic_id: topicData.id, topic_title: topicData.title, topic_desc: topicData.desc,
+        exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice"],
+        native_lang: NATIVE_LANGS[cfg.nativeLang]||"English",
+        model: cfg.model,
+        exclude_ids: currentSeenIds,
+      });
+      setExercise(data);
+      // Track this exercise ID so we don't repeat it this session
+      if (data.exercise_id) setSeenIds(ids => [...new Set([...ids, data.exercise_id])]);
+      setTimeout(()=>answerRef.current?.focus(), 100);
+    } catch(e) {
+      setError(e.message || "Could not reach backend. Is it running?");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const startSession = (topicData, levelCode, langCode) => {
+    setTopic(topicData); setLevel(levelCode); setLang(langCode);
+    setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0});
+    setQuestionNum(0); setSeenIds([]); setView("session");
+    genExercise(topicData, langCode, levelCode, []);
+    // Kick off background pre-generation
+    api.post("/api/pregenerate", {
+      lang: langCode, level: levelCode,
+      topic_id: topicData.id, topic_title: topicData.title, topic_desc: topicData.desc,
+      exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice","fill_blank"],
+      native_lang: NATIVE_LANGS[cfg.nativeLang]||"English",
+      model: cfg.model, count: 15,
+    }).catch(()=>{});
+  };
+
+  const recordResult = (correct, newStreak) => {
+    const bonus = correct ? Math.max(0,(newStreak-1))*XP_STREAK_BONUS : 0;
+    const xpEarned = correct ? XP_BASE+bonus : 0;
+    const ns = {
+      correct: session.correct+(correct?1:0), total: session.total+1,
+      streak: newStreak, maxStreak: Math.max(session.maxStreak,newStreak), xp: session.xp+xpEarned,
+    };
+    setSession(ns);
+    api.post("/api/progress",{lang,topic_id:topic.id,correct,streak:newStreak}).catch(()=>{});
+    if(xpEarned>0) api.post("/api/xp",{lang,amount:xpEarned}).catch(()=>{});
+    setProgress(p=>{
+      const old=p[lang]?.[topic.id]||{attempts:0,correct:0,best_streak:0};
+      return{...p,[lang]:{...(p[lang]||{}),[topic.id]:{
+        attempts:old.attempts+1, correct:old.correct+(correct?1:0),
+        best_streak:Math.max(old.best_streak,newStreak),
+        last_played:new Date().toISOString(),
+      }}};
+    });
+    setXp(x=>({...x,[lang]:(x[lang]||0)+xpEarned}));
+    setQuestionNum(n=>n+1);
+    return ns;
+  };
+
+  const handleSubmit = () => {
+    if(!exercise||!answer.trim()||answerState!==null) return;
+    if(SELF_GRADE_TYPES.includes(exercise.type)){
+      setAnswerState("pending_self_grade");
+      setQuestionNum(n=>n+1);
+    } else {
+      const {grade} = fuzzyGrade(answer, exercise.correct_answer, exercise.type);
+      if(grade==="correct"){
+        recordResult(true, session.streak+1);
+        setAnswerState("correct");
+      } else if(grade==="close"&&retryCount===0){
+        setAnswerState("close");
+      } else {
+        recordResult(false, 0);
+        setAnswerState("wrong");
+      }
+    }
+  };
+
+  // "Almost" — re-enable input for one more try (same question, no score impact yet)
+  const handleRetryClose = () => { setRetryCount(1); setAnswerState(null); setAnswer(""); setTimeout(()=>answerRef.current?.focus(),50); };
+
+  // "Try this again" after a wrong answer — requeue the SAME question but clears state
+  const handleRetryWrong = () => { setAnswerState(null); setAnswer(""); setRetryCount(0); setTimeout(()=>answerRef.current?.focus(),50); };
+
+  const handleSelfGrade = (wasCorrect) => { recordResult(wasCorrect, wasCorrect?session.streak+1:0); setAnswerState(wasCorrect?"correct":"wrong"); };
+  const handleNext = () => { if(questionNum>=cfg.perSession) setView("results"); else genExercise(topic,lang,level,seenIds); };
+  const handleRetry = () => { setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0}); setQuestionNum(0); setSeenIds([]); setView("session"); genExercise(topic,lang,level,[]); };
+
+  const saveSettings = async nc => {
+    setCfg(nc);
+    await api.post("/api/settings",{data:nc}).catch(()=>{});
+    setView(lang?"curriculum":"home");
+  };
+
+  return (
+    <>
+      <style>{CSS}</style>
+      <div style={{fontFamily:"'DM Sans',sans-serif",background:"var(--bg)",color:"var(--t)",
+        minHeight:"100vh",maxWidth:820,margin:"0 auto",padding:"0 16px 80px"}}>
+
+        {/* Theory overlay during session */}
+        {showTheory && topic && (
+          <TheoryPanel lang={lang} level={level} topic={topic}
+            nativeLang={cfg.nativeLang} model={cfg.model}
+            onClose={()=>setShowTheory(false)}/>
+        )}
+
+        {/* Top bar */}
+        <div style={{display:"flex",alignItems:"center",padding:"14px 0 10px",borderBottom:"1px solid var(--b)"}}>
+          <button onClick={()=>setView("home")} style={{
+            fontFamily:"'Cormorant Garamond',serif",fontSize:18,fontWeight:600,
+            color:"var(--gold)",background:"none",border:"none",cursor:"pointer",padding:0}}>
+            Grammar Academy
+          </button>
+          <div style={{marginLeft:"auto",display:"flex",gap:8}}>
+            {lang&&view!=="home"&&view!=="settings"&&(
+              <button className="btn" onClick={()=>setView("curriculum")} style={{fontSize:12,padding:"5px 12px"}}>
+                {LANGS[lang]?.flag} Curriculum
+              </button>
+            )}
+            <button className="btn" onClick={()=>{setView("settings");loadCacheStats();}} style={{fontSize:12,padding:"5px 12px"}}>
+              ⚙ Settings
+            </button>
+          </div>
+        </div>
+
+        {view==="home"&&<HomeView onSelect={lc=>{setLang(lc);setView("curriculum");}} progress={progress} xp={xp} backendOk={backendOk}/>}
+        {view==="curriculum"&&lang&&<CurriculumView lang={lang} progress={progress} xp={xp} cfg={cfg} onStart={startSession} onBack={()=>setView("home")}/>}
+        {view==="session"&&topic&&(
+          <SessionView lang={lang} topic={topic} level={level}
+            exercise={exercise} answer={answer} setAnswer={setAnswer}
+            answerState={answerState} loading={loading} error={error}
+            session={session} questionNum={questionNum} perSession={cfg.perSession}
+            onSubmit={handleSubmit} onSelfGrade={handleSelfGrade}
+            onRetryClose={handleRetryClose} onRetryWrong={handleRetryWrong}
+            onNext={handleNext} onRegenerate={()=>genExercise(topic,lang,level,seenIds)}
+            onQuit={()=>setView("results")}
+            onTheory={()=>setShowTheory(true)}
+            answerRef={answerRef}/>
+        )}
+        {view==="results"&&(
+          <ResultsView session={session} topic={topic} level={level} lang={lang}
+            onRetry={handleRetry} onCurriculum={()=>setView("curriculum")} onHome={()=>setView("home")}/>
+        )}
+        {view==="settings"&&(
+          <SettingsView cfg={cfg} onSave={saveSettings} onCancel={()=>setView(lang?"curriculum":"home")} cacheStats={cacheStats}/>
+        )}
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,19 @@
+import os
+
+OLLAMA_URL    = os.getenv("OLLAMA_URL",    "http://localhost:11434/api/chat")
+DEFAULT_MODEL = os.getenv("OLLAMA_MODEL",  "gemma4:31b")
+DB_PATH       = os.getenv("DB_PATH",       "course.db")
+POOL_TARGET    = int(os.getenv("POOL_TARGET",    "15"))
+OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "3000"))
+OLLAMA_RETRIES = int(os.getenv("OLLAMA_RETRIES",   "2"))
+
+LANG_NAMES = {
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "zh": "Chinese (Simplified)",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "pt": "Portuguese",
+    "ru": "Russian",
+}

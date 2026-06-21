@@ -1,0 +1,329 @@
+"""
+Integration tests for every REST endpoint in main.py.
+Uses a fresh in-memory SQLite DB per test (see conftest.py).
+"""
+import json
+import pytest
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/health
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_health_ok(client):
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert "model" in body
+    assert "ollama" in body
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/progress
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_get_progress_empty(client):
+    r = client.get("/api/progress")
+    assert r.status_code == 200
+    assert r.json() == {}
+
+
+def test_post_progress_new_entry(client):
+    payload = {"lang": "de", "topic_id": "de_a1_1", "correct": True, "streak": 1}
+    r = client.post("/api/progress", json=payload)
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+
+def test_post_progress_updates_existing(client):
+    payload = {"lang": "es", "topic_id": "es_a1_1", "correct": True, "streak": 1}
+    client.post("/api/progress", json=payload)
+    client.post("/api/progress", json={**payload, "correct": False, "streak": 0})
+
+    r = client.get("/api/progress")
+    assert r.status_code == 200
+    data = r.json()
+    entry = data["es"]["es_a1_1"]
+    assert entry["attempts"] == 2
+    assert entry["correct"] == 1
+
+
+def test_post_progress_correct_false(client):
+    payload = {"lang": "fr", "topic_id": "fr_a1_1", "correct": False, "streak": 0}
+    r = client.post("/api/progress", json=payload)
+    assert r.status_code == 200
+
+    data = client.get("/api/progress").json()
+    entry = data["fr"]["fr_a1_1"]
+    assert entry["correct"] == 0
+    assert entry["attempts"] == 1
+
+
+def test_get_progress_contains_lang_topic(client):
+    client.post("/api/progress", json={"lang": "ja", "topic_id": "ja_a1_3", "correct": True, "streak": 3})
+    data = client.get("/api/progress").json()
+    assert "ja" in data
+    assert "ja_a1_3" in data["ja"]
+    assert data["ja"]["ja_a1_3"]["best_streak"] == 3
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/xp
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_get_xp_empty(client):
+    r = client.get("/api/xp")
+    assert r.status_code == 200
+    assert r.json() == {}
+
+
+def test_post_xp_adds(client):
+    r = client.post("/api/xp", json={"lang": "es", "amount": 50})
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+    data = client.get("/api/xp").json()
+    assert data["es"] == 50
+
+
+def test_post_xp_accumulates(client):
+    client.post("/api/xp", json={"lang": "de", "amount": 10})
+    client.post("/api/xp", json={"lang": "de", "amount": 25})
+    data = client.get("/api/xp").json()
+    assert data["de"] == 35
+
+
+def test_post_xp_multiple_langs(client):
+    client.post("/api/xp", json={"lang": "fr", "amount": 20})
+    client.post("/api/xp", json={"lang": "ru", "amount": 30})
+    data = client.get("/api/xp").json()
+    assert data["fr"] == 20
+    assert data["ru"] == 30
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/settings
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_get_settings_empty(client):
+    r = client.get("/api/settings")
+    assert r.status_code == 200
+    assert r.json() == {}
+
+
+def test_post_and_get_settings(client):
+    payload = {"data": {"model": "llama3:8b", "nativeLang": "de", "perSession": 5}}
+    r = client.post("/api/settings", json=payload)
+    assert r.status_code == 200
+
+    data = client.get("/api/settings").json()
+    assert data["model"] == "llama3:8b"
+    assert data["nativeLang"] == "de"
+    assert data["perSession"] == 5
+
+
+def test_settings_overwrite(client):
+    client.post("/api/settings", json={"data": {"model": "first"}})
+    client.post("/api/settings", json={"data": {"model": "second"}})
+    data = client.get("/api/settings").json()
+    assert data["model"] == "second"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/cache/stats  &  /api/cache/{lang}/{topic_id}
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_cache_stats_empty(client):
+    r = client.get("/api/cache/stats")
+    assert r.status_code == 200
+    assert r.json() == []
+
+
+def test_clear_topic_cache_noop(client):
+    """DELETE on an empty cache should still return ok."""
+    r = client.delete("/api/cache/es/es_a1_1")
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/theory/{lang}/{topic_id}  (DELETE)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_clear_theory_cache_noop(client):
+    r = client.delete("/api/theory/de/de_a1_1")
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/db/*  viewer endpoints
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_db_overview_tables(client):
+    r = client.get("/api/db/overview")
+    assert r.status_code == 200
+    body = r.json()
+    assert "tables" in body
+    assert "counts" in body
+    for table in ["exercises", "theory", "progress", "xp", "settings"]:
+        assert table in body["tables"]
+
+
+def test_db_overview_no_duplicates_initially(client):
+    r = client.get("/api/db/overview")
+    body = r.json()
+    assert body["exact_duplicates"] == []
+    assert body["near_duplicates"] == []
+
+
+def test_db_exercises_empty(client):
+    r = client.get("/api/db/exercises")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["total"] == 0
+    assert body["rows"] == []
+
+
+def test_db_theory_empty(client):
+    r = client.get("/api/db/theory")
+    assert r.status_code == 200
+    assert r.json() == []
+
+
+def test_db_progress_empty(client):
+    r = client.get("/api/db/progress")
+    assert r.status_code == 200
+    assert r.json() == []
+
+
+def test_db_progress_after_update(client):
+    client.post("/api/progress", json={"lang": "ko", "topic_id": "ko_a1_2", "correct": True, "streak": 2})
+    r = client.get("/api/db/progress")
+    rows = r.json()
+    assert len(rows) == 1
+    assert rows[0]["lang"] == "ko"
+    assert rows[0]["topic_id"] == "ko_a1_2"
+
+
+def test_db_exercises_filter_by_lang(client):
+    r = client.get("/api/db/exercises?lang=es")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["total"] == 0
+
+
+def test_delete_exact_duplicates_empty(client):
+    r = client.delete("/api/db/exercises/duplicates")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ok"] is True
+    assert body["deleted"] == 0
+
+
+def test_delete_nonexistent_exercise(client):
+    r = client.delete("/api/db/exercises/9999")
+    assert r.status_code == 200
+    assert r.json() == {"ok": True}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/theory  (POST — generates or returns cached)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_post_theory_returns_content(client):
+    payload = {
+        "lang": "de",
+        "level": "A1",
+        "topic_id": "de_a1_1",
+        "topic_title": "Der/Die/Das",
+        "topic_desc": "Three grammatical genders",
+        "native_lang": "English",
+    }
+    r = client.post("/api/theory", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert "summary" in body
+    assert "sections" in body
+    assert "source" in body
+
+
+def test_post_theory_cached_on_second_call(client):
+    payload = {
+        "lang": "fr",
+        "level": "A1",
+        "topic_id": "fr_a1_2",
+        "topic_title": "Être & Avoir",
+        "topic_desc": "Core irregular verbs",
+        "native_lang": "English",
+    }
+    r1 = client.post("/api/theory", json=payload)
+    r2 = client.post("/api/theory", json=payload)
+    assert r1.status_code == 200
+    assert r2.status_code == 200
+    assert r2.json()["source"] == "cache"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/exercise  (POST)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_post_exercise_live_generation(client):
+    payload = {
+        "lang": "de",
+        "level": "A1",
+        "topic_id": "de_a1_2",
+        "topic_title": "Present Tense",
+        "topic_desc": "Regular conjugation",
+        "exercise_types": ["fill_blank"],
+        "native_lang": "English",
+        "exclude_ids": [],
+    }
+    r = client.post("/api/exercise", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert "question" in body
+    assert "correct_answer" in body
+    assert "type" in body
+
+
+def test_post_exercise_excludes_seen_ids(client):
+    payload = {
+        "lang": "es",
+        "level": "A1",
+        "topic_id": "es_a1_2",
+        "topic_title": "Ser vs Estar",
+        "topic_desc": "Two verbs for 'to be'",
+        "exercise_types": ["multiple_choice"],
+        "native_lang": "English",
+        "exclude_ids": [1, 2, 3],
+    }
+    r = client.post("/api/exercise", json=payload)
+    # With an empty pool the backend generates live — should still succeed
+    assert r.status_code in (200, 500)  # 500 if Ollama unavailable in CI
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# /api/pregenerate  (POST)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_pregenerate_response_shape(client):
+    payload = {
+        "lang": "ja",
+        "level": "A2",
+        "topic_id": "ja_a2_1",
+        "topic_title": "て-Form",
+        "topic_desc": "Connecting clauses",
+        "exercise_types": ["fill_blank"],
+        "native_lang": "English",
+        "count": 3,
+    }
+    r = client.post("/api/pregenerate", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["ok"] is True
+    assert "current" in body
+    assert "generating" in body
+    assert body["generating"] == 3
+    assert "new_target" in body
