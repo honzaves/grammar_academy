@@ -1,0 +1,257 @@
+{
+  "lang": "es",
+  "level": "C1",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_c1_1",
+      "theory": {
+        "summary": "At an advanced level the subjunctive appears in relative clauses describing unknown or non-existent referents, after impersonal expressions, and is governed by the sequence of tenses across clauses.",
+        "sections": [
+          {
+            "title": "Subjunctive in relative clauses",
+            "body": "Use the subjunctive when the antecedent is unknown, indefinite or non-existent: Busco un piso que tenga terraza (any flat with a terrace), versus Tengo un piso que tiene terraza (a specific one). It is also used after negative antecedents: No hay nadie que lo sepa."
+          },
+          {
+            "title": "Subjunctive after impersonal expressions",
+            "body": "es posible que, es probable que, es una lástima que and conviene que take the subjunctive: Es posible que llueva. Expressions of certainty (es verdad que, es evidente que, está claro que) take the indicative."
+          },
+          {
+            "title": "Sequence of tenses",
+            "body": "A present or future main verb takes the present (or present perfect) subjunctive; a past or conditional main verb takes the imperfect (or pluperfect) subjunctive: Buscaba a alguien que supiera francés; Es raro que haya dicho eso."
+          }
+        ],
+        "examples": [
+          { "target": "Busco un libro que explique esto.", "translation": "I'm looking for a book that explains this.", "note": "indefinite antecedent -> subjunctive." },
+          { "target": "No hay nadie que lo sepa.", "translation": "There's no one who knows it.", "note": "negative antecedent -> subjunctive." },
+          { "target": "Tengo un amigo que habla ruso.", "translation": "I have a friend who speaks Russian.", "note": "specific antecedent -> indicative." },
+          { "target": "Es posible que venga mañana.", "translation": "It's possible he'll come tomorrow.", "note": "es posible que + subjunctive." },
+          { "target": "Es evidente que está cansado.", "translation": "It's obvious he's tired.", "note": "certainty -> indicative." },
+          { "target": "Buscaba a alguien que supiera alemán.", "translation": "He was looking for someone who knew German.", "note": "past main verb -> imperfect subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Busco un piso que tiene tres habitaciones.", "right": "Busco un piso que tenga tres habitaciones.", "why": "With an indefinite antecedent (any flat), use the subjunctive: que tenga." },
+          { "wrong": "Es posible que viene mañana.", "right": "Es posible que venga mañana.", "why": "es posible que requires the subjunctive: venga." },
+          { "wrong": "Buscaba a alguien que sepa francés.", "right": "Buscaba a alguien que supiera francés.", "why": "A past main verb requires the imperfect subjunctive: supiera." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the form (tener, any such flat): Busco un apartamento que ___ ascensor.", "options": ["A) tiene", "B) tenga", "C) tendrá", "D) tenía"], "correct_answer": "B", "explanation": "An indefinite antecedent takes the subjunctive: tenga." },
+        { "type": "multiple_choice", "question": "Which is correct (saber)? No hay nadie que ___ la respuesta.", "options": ["A) sabe", "B) sepa", "C) sabrá", "D) sabía"], "correct_answer": "B", "explanation": "A negative antecedent takes the subjunctive: sepa." },
+        { "type": "multiple_choice", "question": "Specific antecedent (conocer): Tengo un amigo que ___ a tu hermano.", "options": ["A) conozca", "B) conoce", "C) conociera", "D) conozco"], "correct_answer": "B", "explanation": "A specific, known antecedent takes the indicative: conoce." },
+        { "type": "multiple_choice", "question": "Impersonal expression (venir): Es probable que ellos ___ tarde.", "options": ["A) vienen", "B) vengan", "C) vendrán", "D) venían"], "correct_answer": "B", "explanation": "es probable que takes the subjunctive: vengan." },
+        { "type": "fill_blank", "question": "Necesito una secretaria que ___ inglés y francés. (hablar, indefinite antecedent)", "options": [], "correct_answer": "hable", "explanation": "An indefinite antecedent takes the subjunctive: hable." },
+        { "type": "fill_blank", "question": "Es una lástima que no ___ venir a la boda. (poder, tú, subjunctive)", "options": [], "correct_answer": "puedas", "explanation": "es una lástima que + subjunctive: puedas." },
+        { "type": "fill_blank", "question": "Buscaban a un médico que ___ ese idioma. (hablar, past main verb)", "options": [], "correct_answer": "hablara", "explanation": "A past main verb takes the imperfect subjunctive: hablara." },
+        { "type": "fill_blank", "question": "Es evidente que ella ___ razón. (tener, certainty)", "options": [], "correct_answer": "tiene", "explanation": "An expression of certainty takes the indicative: tiene." },
+        { "type": "correction", "question": "Busco un piso que tiene tres habitaciones.", "options": [], "correct_answer": "Busco un piso que tenga tres habitaciones.", "explanation": "An indefinite antecedent (any flat) takes the subjunctive: tenga." },
+        { "type": "correction", "question": "Es posible que viene mañana.", "options": [], "correct_answer": "Es posible que venga mañana.", "explanation": "es posible que requires the subjunctive: venga." },
+        { "type": "correction", "question": "Buscaba a alguien que sepa francés.", "options": [], "correct_answer": "Buscaba a alguien que supiera francés.", "explanation": "A past main verb requires the imperfect subjunctive: supiera." },
+        { "type": "correction", "question": "No hay nada que me gusta de esta ciudad.", "options": [], "correct_answer": "No hay nada que me guste de esta ciudad.", "explanation": "A negative antecedent takes the subjunctive: guste." },
+        { "type": "translation", "question": "I'm looking for a book that explains this.", "options": [], "correct_answer": "Busco un libro que explique esto.", "explanation": "indefinite antecedent -> subjunctive: explique." },
+        { "type": "translation", "question": "There's no one who knows it.", "options": [], "correct_answer": "No hay nadie que lo sepa.", "explanation": "negative antecedent -> subjunctive: sepa." },
+        { "type": "translation", "question": "It's possible that he'll come tomorrow.", "options": [], "correct_answer": "Es posible que venga mañana.", "explanation": "es posible que + subjunctive: venga." }
+      ]
+    },
+    {
+      "topic_id": "es_c1_2",
+      "theory": {
+        "summary": "Discourse markers organise ideas in formal speech and writing, signalling contrast, cause, consequence or explanation.",
+        "sections": [
+          {
+            "title": "Contrast",
+            "body": "sin embargo and no obstante (however, nevertheless) introduce a contrasting idea and stand alone, set off by commas. a pesar de + noun/infinitive and pese a (despite) concede a point: A pesar de la lluvia, salimos."
+          },
+          {
+            "title": "Cause and consequence",
+            "body": "dado que and puesto que (given that, since) introduce a cause; por lo tanto and por consiguiente (therefore) introduce a consequence and are not followed by que."
+          },
+          {
+            "title": "Explanation and addition",
+            "body": "es decir and o sea (that is, in other words) reformulate an idea; además and asimismo (moreover) add information. Markers are usually set off by commas: El plan falló; sin embargo, aprendimos mucho."
+          }
+        ],
+        "examples": [
+          { "target": "Es caro; sin embargo, lo compraré.", "translation": "It's expensive; however, I'll buy it.", "note": "sin embargo = contrast." },
+          { "target": "A pesar de la lluvia, salimos.", "translation": "Despite the rain, we went out.", "note": "a pesar de + noun." },
+          { "target": "Dado que llueve, nos quedamos.", "translation": "Given that it's raining, we're staying.", "note": "dado que = cause." },
+          { "target": "Llegó tarde; por lo tanto, perdió el tren.", "translation": "He arrived late; therefore, he missed the train.", "note": "por lo tanto = consequence." },
+          { "target": "Es bilingüe, es decir, habla dos lenguas.", "translation": "He's bilingual, that is, he speaks two languages.", "note": "es decir = reformulation." },
+          { "target": "No obstante, hay otra opción.", "translation": "Nevertheless, there is another option.", "note": "no obstante = contrast." }
+        ],
+        "mistakes": [
+          { "wrong": "A pesar de llueve, salimos.", "right": "A pesar de que llueve, salimos.", "why": "a pesar de is followed by a noun or by de que + clause: a pesar de que llueve." },
+          { "wrong": "Sin embargo de la lluvia, salimos.", "right": "A pesar de la lluvia, salimos.", "why": "Sin embargo cannot take a noun; use a pesar de + noun for 'despite'." },
+          { "wrong": "Llueve, por lo tanto que nos quedamos.", "right": "Llueve, por lo tanto nos quedamos.", "why": "por lo tanto is not followed by que." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the contrast marker: Es difícil; ___, lo intentaré.", "options": ["A) por lo tanto", "B) sin embargo", "C) dado que", "D) es decir"], "correct_answer": "B", "explanation": "sin embargo introduces a contrast." },
+        { "type": "multiple_choice", "question": "Which signals a cause? ___ no tenemos tiempo, lo dejamos para mañana.", "options": ["A) Sin embargo", "B) Por lo tanto", "C) Dado que", "D) Es decir"], "correct_answer": "C", "explanation": "dado que introduces a cause." },
+        { "type": "multiple_choice", "question": "Select the consequence marker: Perdió el autobús; ___, llegó tarde.", "options": ["A) sin embargo", "B) por lo tanto", "C) a pesar de", "D) es decir"], "correct_answer": "B", "explanation": "por lo tanto introduces a consequence." },
+        { "type": "multiple_choice", "question": "Pick the reformulation marker: Es pediatra, ___, cura a los niños.", "options": ["A) sin embargo", "B) es decir", "C) a pesar de", "D) no obstante"], "correct_answer": "B", "explanation": "es decir reformulates or explains." },
+        { "type": "fill_blank", "question": "___ de la crisis, la empresa creció. (despite + noun)", "options": [], "correct_answer": "A pesar", "explanation": "a pesar de + noun = despite." },
+        { "type": "fill_blank", "question": "El examen fue difícil; sin ___, todos aprobaron. (complete the contrast marker)", "options": [], "correct_answer": "embargo", "explanation": "sin embargo introduces a contrast." },
+        { "type": "fill_blank", "question": "Es bilingüe, es ___, habla dos lenguas. (complete the reformulation marker 'that is')", "options": [], "correct_answer": "decir", "explanation": "es decir reformulates or explains an idea." },
+        { "type": "fill_blank", "question": "No estudió; por lo ___, suspendió. (therefore)", "options": [], "correct_answer": "tanto", "explanation": "por lo tanto introduces a consequence." },
+        { "type": "correction", "question": "A pesar de llueve, salimos a pasear.", "options": [], "correct_answer": "A pesar de que llueve, salimos a pasear.", "explanation": "a pesar de is followed by de que + clause: a pesar de que llueve." },
+        { "type": "correction", "question": "Sin embargo de la lluvia, fuimos al parque.", "options": [], "correct_answer": "A pesar de la lluvia, fuimos al parque.", "explanation": "For 'despite' + noun, use a pesar de, not sin embargo." },
+        { "type": "correction", "question": "Llueve, por lo tanto que nos quedamos en casa.", "options": [], "correct_answer": "Llueve, por lo tanto nos quedamos en casa.", "explanation": "por lo tanto is not followed by que." },
+        { "type": "correction", "question": "Trabaja mucho; no obstante de eso, está contento.", "options": [], "correct_answer": "Trabaja mucho; no obstante, está contento.", "explanation": "no obstante stands alone as a contrast marker; it does not take 'de eso'." },
+        { "type": "translation", "question": "It's expensive; however, I'll buy it.", "options": [], "correct_answer": "Es caro; sin embargo, lo compraré.", "explanation": "sin embargo = however." },
+        { "type": "translation", "question": "Despite the rain, we went out.", "options": [], "correct_answer": "A pesar de la lluvia, salimos.", "explanation": "a pesar de + noun = despite." },
+        { "type": "translation", "question": "He arrived late; therefore, he missed the train.", "options": [], "correct_answer": "Llegó tarde; por lo tanto, perdió el tren.", "explanation": "por lo tanto = therefore." }
+      ]
+    },
+    {
+      "topic_id": "es_c1_3",
+      "theory": {
+        "summary": "Spanish varies by register: formal contexts favour usted, full forms and softening structures, while informal speech uses tú, contractions and direct phrasing.",
+        "sections": [
+          {
+            "title": "Formal vs informal address",
+            "body": "Formal register uses usted/ustedes and polite formulas (Le agradecería que..., ¿Sería tan amable de...?); informal register uses tú/vosotros and direct requests (¿Me ayudas?). The verb form follows the chosen pronoun."
+          },
+          {
+            "title": "Softening and politeness",
+            "body": "The conditional and imperfect subjunctive soften requests and opinions: Quisiera pedirle un favor; ¿Podría ayudarme?; Sería conveniente revisarlo. A bare imperative can sound abrupt in formal settings."
+          },
+          {
+            "title": "Written vs spoken markers",
+            "body": "Formal writing prefers connectors (asimismo, por consiguiente), a nominal style and full structures, and avoids colloquial fillers (bueno, o sea, ¿sabes?). Match vocabulary and structures to the audience."
+          }
+        ],
+        "examples": [
+          { "target": "¿Sería tan amable de ayudarme?", "translation": "Would you be so kind as to help me?", "note": "formal, softened request." },
+          { "target": "¿Me echas una mano?", "translation": "Can you give me a hand?", "note": "informal request." },
+          { "target": "Le agradecería que me respondiera pronto.", "translation": "I would be grateful if you replied soon.", "note": "formal: conditional + imperfect subjunctive." },
+          { "target": "Quisiera hacer una pregunta.", "translation": "I would like to ask a question.", "note": "polite quisiera." },
+          { "target": "Estimado señor: Le escribo para solicitar información.", "translation": "Dear Sir: I am writing to request information.", "note": "formal letter opening." },
+          { "target": "Oye, ¿vienes o qué?", "translation": "Hey, are you coming or what?", "note": "very informal / colloquial." }
+        ],
+        "mistakes": [
+          { "wrong": "Oye jefe, ¿me echas una mano? (in a formal email)", "right": "¿Sería tan amable de ayudarme?", "why": "In a formal context, avoid colloquial address; use a softened, formal request." },
+          { "wrong": "Quiero que me ayudes ahora. (to a stranger)", "right": "¿Podría ayudarme, por favor?", "why": "Direct demands sound abrupt; the conditional softens a formal request: ¿Podría...?" },
+          { "wrong": "Estimado señor, ¿qué tal?", "right": "Estimado señor: Le escribo para...", "why": "A formal letter avoids colloquial greetings like ¿qué tal?" }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the formal request:", "options": ["A) ¿Me ayudas?", "B) Échame una mano.", "C) ¿Sería tan amable de ayudarme?", "D) Ayúdame ya."], "correct_answer": "C", "explanation": "The conditional plus a polite formula is the formal register." },
+        { "type": "multiple_choice", "question": "Which is the informal version?", "options": ["A) ¿Podría usted indicarme la hora?", "B) ¿Me dices la hora?", "C) ¿Sería tan amable de decirme la hora?", "D) Le agradecería la hora."], "correct_answer": "B", "explanation": "tú plus direct phrasing is informal." },
+        { "type": "multiple_choice", "question": "Select the most formal opening for a letter:", "options": ["A) Hola, ¿qué tal?", "B) Oye, mira...", "C) Estimado señor:", "D) ¿Qué pasa?"], "correct_answer": "C", "explanation": "Estimado señor: is the formal letter opening." },
+        { "type": "multiple_choice", "question": "Pick the softened (polite) form:", "options": ["A) Quiero un café.", "B) Dame un café.", "C) Quisiera un café, por favor.", "D) Café."], "correct_answer": "C", "explanation": "quisiera plus por favor softens the request." },
+        { "type": "fill_blank", "question": "Le ___ que me respondiera pronto. (agradecer, conditional, formal)", "options": [], "correct_answer": "agradecería", "explanation": "The conditional softens a formal request: agradecería." },
+        { "type": "fill_blank", "question": "¿___ usted ayudarme, por favor? (poder, conditional, formal)", "options": [], "correct_answer": "Podría", "explanation": "The conditional makes a polite formal request: podría." },
+        { "type": "fill_blank", "question": "___ hacerle una consulta. (querer, polite 'quisiera' form)", "options": [], "correct_answer": "Quisiera", "explanation": "quisiera is a polite, softened 'I would like'." },
+        { "type": "fill_blank", "question": "Para dirigirte a un desconocido mayor, usa el pronombre ___. (formal you)", "options": [], "correct_answer": "usted", "explanation": "Formal address uses usted." },
+        { "type": "correction", "question": "Oye jefe, ¿me echas una mano con esto? (formal email)", "options": [], "correct_answer": "¿Sería tan amable de ayudarme con esto?", "explanation": "A formal context needs a softened, polite request rather than colloquial address." },
+        { "type": "correction", "question": "Quiero que me ayudes ahora mismo, por favor. (to a stranger)", "options": [], "correct_answer": "¿Podría ayudarme, por favor?", "explanation": "The conditional softens a formal request: ¿Podría...?" },
+        { "type": "correction", "question": "Estimado señor, ¿qué tal todo?", "options": [], "correct_answer": "Estimado señor: Le escribo para...", "explanation": "A formal letter avoids colloquial greetings like ¿qué tal?" },
+        { "type": "correction", "question": "¿Tú puede indicarme la salida, señora?", "options": [], "correct_answer": "¿Podría usted indicarme la salida, señora?", "explanation": "Formal address (señora) uses usted and the conditional: podría usted." },
+        { "type": "translation", "question": "Would you be so kind as to help me?", "options": [], "correct_answer": "¿Sería tan amable de ayudarme?", "explanation": "formal, softened request." },
+        { "type": "translation", "question": "I would like to ask a question.", "options": [], "correct_answer": "Quisiera hacer una pregunta.", "explanation": "polite quisiera." },
+        { "type": "translation", "question": "I would be grateful if you replied soon.", "options": [], "correct_answer": "Le agradecería que me respondiera pronto.", "explanation": "formal: conditional + imperfect subjunctive." }
+      ]
+    },
+    {
+      "topic_id": "es_c1_4",
+      "theory": {
+        "summary": "Formal and abstract Spanish often turns actions and qualities into noun-like elements using the infinitive, lo + adjective, and el hecho de que + subjunctive.",
+        "sections": [
+          {
+            "title": "The infinitive as a noun",
+            "body": "The infinitive can act as a noun, sometimes preceded by el: Fumar es malo / El fumar es perjudicial (Smoking is harmful). It can serve as the subject or object of a sentence."
+          },
+          {
+            "title": "lo + adjective and lo que",
+            "body": "lo + masculine singular adjective expresses an abstract quality: lo importante (the important thing), lo difícil (the hard part). lo que means 'what / that which': Lo que dices es cierto."
+          },
+          {
+            "title": "el hecho de que + subjunctive",
+            "body": "el hecho de que (the fact that) normally takes the subjunctive, especially when commenting on the fact: El hecho de que sea caro no importa. Abstract written style favours these nominal structures over plain verbs."
+          }
+        ],
+        "examples": [
+          { "target": "Fumar es perjudicial para la salud.", "translation": "Smoking is harmful to health.", "note": "infinitive as subject." },
+          { "target": "Lo importante es participar.", "translation": "The important thing is to take part.", "note": "lo + adjective." },
+          { "target": "Lo que más me gusta es leer.", "translation": "What I like most is reading.", "note": "lo que = what." },
+          { "target": "El hecho de que llueva no me preocupa.", "translation": "The fact that it's raining doesn't worry me.", "note": "el hecho de que + subjunctive." },
+          { "target": "Lo difícil fue empezar.", "translation": "The hard part was getting started.", "note": "lo + adjective." },
+          { "target": "El no saberlo no es excusa.", "translation": "Not knowing it is no excuse.", "note": "negated infinitive as a noun." }
+        ],
+        "mistakes": [
+          { "wrong": "La importante es participar.", "right": "Lo importante es participar.", "why": "For an abstract quality, use the neuter lo, not la: lo importante." },
+          { "wrong": "El hecho de que es caro no importa.", "right": "El hecho de que sea caro no importa.", "why": "el hecho de que normally takes the subjunctive: sea." },
+          { "wrong": "Que fumas es malo para la salud.", "right": "Fumar es malo para la salud.", "why": "Use the infinitive as a noun for a general statement: Fumar es malo." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the correct word: ___ importante es la salud.", "options": ["A) La", "B) El", "C) Lo", "D) Los"], "correct_answer": "C", "explanation": "An abstract quality uses the neuter lo: lo importante." },
+        { "type": "multiple_choice", "question": "Which is correct (ser)? El hecho de que ___ caro no importa.", "options": ["A) es", "B) sea", "C) será", "D) era"], "correct_answer": "B", "explanation": "el hecho de que takes the subjunctive: sea." },
+        { "type": "multiple_choice", "question": "Select the nominal form (smoking, general statement): ___ es perjudicial para la salud.", "options": ["A) Que fuma", "B) Fumar", "C) Fumando", "D) El fumas"], "correct_answer": "B", "explanation": "The infinitive acts as a noun: Fumar es perjudicial." },
+        { "type": "multiple_choice", "question": "Pick the correct phrase: ___ más me gusta es viajar.", "options": ["A) El que", "B) La que", "C) Lo que", "D) Que"], "correct_answer": "C", "explanation": "lo que = 'what / that which': Lo que más me gusta." },
+        { "type": "fill_blank", "question": "___ difícil fue tomar la decisión. (the hard part)", "options": [], "correct_answer": "Lo", "explanation": "lo + adjective expresses an abstract idea: lo difícil." },
+        { "type": "fill_blank", "question": "El hecho de que no ___ aquí me sorprende. (estar, él, subjunctive)", "options": [], "correct_answer": "esté", "explanation": "el hecho de que + subjunctive: esté." },
+        { "type": "fill_blank", "question": "___ es bueno para la salud. (caminar, infinitive as a noun, general)", "options": [], "correct_answer": "Caminar", "explanation": "The infinitive works as a noun: Caminar es bueno." },
+        { "type": "fill_blank", "question": "___ que dices no tiene sentido. ('what / that which')", "options": [], "correct_answer": "Lo", "explanation": "lo que = 'what / that which'." },
+        { "type": "correction", "question": "La importante es participar, no ganar.", "options": [], "correct_answer": "Lo importante es participar, no ganar.", "explanation": "An abstract quality uses the neuter lo: lo importante." },
+        { "type": "correction", "question": "El hecho de que es caro no me preocupa.", "options": [], "correct_answer": "El hecho de que sea caro no me preocupa.", "explanation": "el hecho de que normally takes the subjunctive: sea." },
+        { "type": "correction", "question": "Que fumar es malo para la salud.", "options": [], "correct_answer": "Fumar es malo para la salud.", "explanation": "Use the infinitive as a noun for a general statement." },
+        { "type": "correction", "question": "El que más me molesta es el ruido constante.", "options": [], "correct_answer": "Lo que más me molesta es el ruido constante.", "explanation": "For an abstract 'what / that which', use lo que." },
+        { "type": "translation", "question": "The important thing is to take part.", "options": [], "correct_answer": "Lo importante es participar.", "explanation": "lo + adjective + infinitive." },
+        { "type": "translation", "question": "The fact that it's raining doesn't worry me.", "options": [], "correct_answer": "El hecho de que llueva no me preocupa.", "explanation": "el hecho de que + subjunctive: llueva." },
+        { "type": "translation", "question": "What I like most is reading.", "options": [], "correct_answer": "Lo que más me gusta es leer.", "explanation": "lo que = what." }
+      ]
+    },
+    {
+      "topic_id": "es_c1_5",
+      "theory": {
+        "summary": "Advanced writing uses complex prepositional connectors — a partir de, a raíz de, en cuanto a, a diferencia de, con respecto a, con vistas a — to link ideas precisely.",
+        "sections": [
+          {
+            "title": "Time and cause",
+            "body": "a partir de means 'from ... onwards' (A partir de mañana, cambio de hábitos). a raíz de means 'as a result of' (A raíz del accidente, cambió su vida)."
+          },
+          {
+            "title": "Topic and reference",
+            "body": "en cuanto a and con respecto a both mean 'regarding / as for' and introduce the theme under discussion: En cuanto a tu propuesta...; Con respecto al proyecto..."
+          },
+          {
+            "title": "Contrast and purpose",
+            "body": "a diferencia de means 'unlike' (A diferencia de su hermano, es tímido). con vistas a means 'with a view to' (Ahorra con vistas a comprar una casa). Each connector pins down a precise relation that a plain de or para would leave vague."
+          }
+        ],
+        "examples": [
+          { "target": "A partir de mañana, no fumo más.", "translation": "From tomorrow on, I won't smoke anymore.", "note": "a partir de = from ... onwards." },
+          { "target": "A raíz de la crisis, perdió el trabajo.", "translation": "As a result of the crisis, he lost his job.", "note": "a raíz de = as a result of." },
+          { "target": "En cuanto a tu idea, me parece buena.", "translation": "As for your idea, it seems good to me.", "note": "en cuanto a = regarding." },
+          { "target": "A diferencia de su hermano, es tímido.", "translation": "Unlike his brother, he is shy.", "note": "a diferencia de = unlike." },
+          { "target": "Con respecto al proyecto, hay dudas.", "translation": "Regarding the project, there are doubts.", "note": "con respecto a = regarding." },
+          { "target": "Estudia con vistas a ser médico.", "translation": "He studies with a view to becoming a doctor.", "note": "con vistas a = with a view to." }
+        ],
+        "mistakes": [
+          { "wrong": "A raíz de mañana, empiezo la dieta.", "right": "A partir de mañana, empiezo la dieta.", "why": "For 'from a time onwards', use a partir de; a raíz de means 'as a result of'." },
+          { "wrong": "Con respecto de tu propuesta, la acepto.", "right": "Con respecto a tu propuesta, la acepto.", "why": "The connector is con respecto a, not 'con respecto de'." },
+          { "wrong": "A diferencia que su hermano, es alto.", "right": "A diferencia de su hermano, es alto.", "why": "The connector is a diferencia de, followed by a noun." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the connector (from ... onwards): ___ mañana, cambiaré de hábitos.", "options": ["A) A raíz de", "B) A partir de", "C) En cuanto a", "D) A diferencia de"], "correct_answer": "B", "explanation": "a partir de = from ... onwards." },
+        { "type": "multiple_choice", "question": "Which means 'as a result of'? ___ la tormenta, se cortó la luz.", "options": ["A) A partir de", "B) A raíz de", "C) Con vistas a", "D) En cuanto a"], "correct_answer": "B", "explanation": "a raíz de = as a result of." },
+        { "type": "multiple_choice", "question": "Select 'regarding': ___ tu pregunta, no tengo respuesta.", "options": ["A) A diferencia de", "B) Con vistas a", "C) En cuanto a", "D) A partir de"], "correct_answer": "C", "explanation": "en cuanto a = regarding / as for." },
+        { "type": "multiple_choice", "question": "Pick 'unlike': ___ su hermana, él es muy reservado.", "options": ["A) A diferencia de", "B) A raíz de", "C) Con respecto a", "D) A partir de"], "correct_answer": "A", "explanation": "a diferencia de = unlike." },
+        { "type": "fill_blank", "question": "___ de la próxima semana, el horario cambia. (from ... onwards)", "options": [], "correct_answer": "A partir", "explanation": "a partir de = from ... onwards." },
+        { "type": "fill_blank", "question": "Ahorra dinero con ___ a comprar un piso. (with a view to)", "options": [], "correct_answer": "vistas", "explanation": "con vistas a = with a view to." },
+        { "type": "fill_blank", "question": "En ___ a tu solicitud, la hemos aprobado. (regarding)", "options": [], "correct_answer": "cuanto", "explanation": "en cuanto a = regarding." },
+        { "type": "fill_blank", "question": "A ___ de su hermano, ella es muy sociable. (unlike)", "options": [], "correct_answer": "diferencia", "explanation": "a diferencia de = unlike." },
+        { "type": "correction", "question": "A raíz de mañana, empiezo la dieta.", "options": [], "correct_answer": "A partir de mañana, empiezo la dieta.", "explanation": "For 'from a time onwards', use a partir de; a raíz de means 'as a result of'." },
+        { "type": "correction", "question": "Con respecto de tu propuesta, la acepto.", "options": [], "correct_answer": "Con respecto a tu propuesta, la acepto.", "explanation": "The connector is con respecto a, not 'con respecto de'." },
+        { "type": "correction", "question": "A diferencia que su hermano, él es alto.", "options": [], "correct_answer": "A diferencia de su hermano, él es alto.", "explanation": "The connector is a diferencia de, followed by a noun." },
+        { "type": "correction", "question": "Trabaja con vistas de abrir su propio negocio.", "options": [], "correct_answer": "Trabaja con vistas a abrir su propio negocio.", "explanation": "The connector is con vistas a + infinitive." },
+        { "type": "translation", "question": "From tomorrow on, I won't smoke anymore.", "options": [], "correct_answer": "A partir de mañana, no fumaré más.", "explanation": "a partir de = from ... onwards." },
+        { "type": "translation", "question": "As a result of the crisis, he lost his job.", "options": [], "correct_answer": "A raíz de la crisis, perdió el trabajo.", "explanation": "a raíz de = as a result of." },
+        { "type": "translation", "question": "Unlike his brother, he is shy.", "options": [], "correct_answer": "A diferencia de su hermano, es tímido.", "explanation": "a diferencia de = unlike." }
+      ]
+    }
+  ]
+}

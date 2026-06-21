@@ -1,0 +1,357 @@
+{
+  "lang": "es",
+  "level": "B2",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_b2_1",
+      "theory": {
+        "summary": "The imperfect subjunctive (hablara / hablase) expresses hypothetical, unreal or past non-factual situations, and is essential for 'if' clauses, ojalá and como si.",
+        "sections": [
+          {
+            "title": "Forming it",
+            "body": "Take the third-person plural preterite (hablaron, comieron, tuvieron), drop -ron and add -ra endings: hablara, hablaras, hablara, habláramos, hablarais, hablaran. A second set with -se (hablase) is equally valid and more formal. Irregular preterite stems carry over: tuvieron -> tuviera; fueron -> fuera."
+          },
+          {
+            "title": "Si clauses (unreal present or future)",
+            "body": "For a hypothetical or unlikely condition, use si + imperfect subjunctive, with the conditional in the result: Si tuviera dinero, viajaría (If I had money, I would travel)."
+          },
+          {
+            "title": "ojalá, como si and politeness",
+            "body": "ojalá + imperfect subjunctive expresses an unlikely wish (Ojalá ganara la lotería); como si always takes it (Habla como si fuera experto); and quisiera softens a request (Quisiera un café = I would like a coffee)."
+          }
+        ],
+        "examples": [
+          { "target": "Si tuviera tiempo, iría contigo.", "translation": "If I had time, I would go with you.", "note": "si + imperfect subjunctive + conditional." },
+          { "target": "Ojalá ganara la lotería.", "translation": "I wish I would win the lottery.", "note": "ojalá + imperfect subjunctive." },
+          { "target": "Habla como si lo supiera todo.", "translation": "He talks as if he knew everything.", "note": "como si + imperfect subjunctive." },
+          { "target": "Quisiera un café, por favor.", "translation": "I would like a coffee, please.", "note": "polite request: quisiera." },
+          { "target": "Si fuera rico, compraría una casa.", "translation": "If I were rich, I would buy a house.", "note": "ser -> fuera." },
+          { "target": "Me dijo que viniera temprano.", "translation": "He told me to come early.", "note": "past reporting -> imperfect subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Si tengo dinero, viajaría.", "right": "Si tuviera dinero, viajaría.", "why": "An unreal condition uses si + imperfect subjunctive: si tuviera." },
+          { "wrong": "Si tuviera dinero, viajo.", "right": "Si tuviera dinero, viajaría.", "why": "The result of an unreal condition uses the conditional: viajaría." },
+          { "wrong": "Habla como si es experto.", "right": "Habla como si fuera experto.", "why": "como si always takes the imperfect subjunctive: fuera." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the imperfect subjunctive (tener): Si yo ___ más tiempo, leería más.", "options": ["A) tengo", "B) tuviera", "C) tendría", "D) tenga"], "correct_answer": "B", "explanation": "An unreal condition uses si + imperfect subjunctive: tuviera." },
+        { "type": "multiple_choice", "question": "Which completes it (comprar)? Si fuera rico, ___ un yate.", "options": ["A) compro", "B) compraré", "C) compraría", "D) comprara"], "correct_answer": "C", "explanation": "The result uses the conditional: compraría." },
+        { "type": "multiple_choice", "question": "Select the right form (ser): Habla como si ___ el jefe.", "options": ["A) es", "B) sea", "C) fuera", "D) será"], "correct_answer": "C", "explanation": "como si always takes the imperfect subjunctive: fuera." },
+        { "type": "multiple_choice", "question": "Pick the polite request (querer): ___ hablar con el director.", "options": ["A) Quiero", "B) Quisiera", "C) Querré", "D) Quiera"], "correct_answer": "B", "explanation": "quisiera softens a request: 'I would like'." },
+        { "type": "fill_blank", "question": "Ojalá ___ buen tiempo mañana. (hacer, imperfect subjunctive)", "options": [], "correct_answer": "hiciera", "explanation": "ojalá + imperfect subjunctive: hiciera." },
+        { "type": "fill_blank", "question": "Si yo ___ tú, no lo haría. (ser, imperfect subjunctive)", "options": [], "correct_answer": "fuera", "explanation": "'If I were you': si fuera (ser -> fuera)." },
+        { "type": "fill_blank", "question": "Me pidió que le ___ un favor. (hacer, imperfect subjunctive)", "options": [], "correct_answer": "hiciera", "explanation": "A past reporting verb takes the imperfect subjunctive: hiciera." },
+        { "type": "fill_blank", "question": "Si nosotros ___ más dinero, viajaríamos. (tener, imperfect subjunctive)", "options": [], "correct_answer": "tuviéramos", "explanation": "Unreal condition: si tuviéramos." },
+        { "type": "correction", "question": "Si tengo dinero, viajaría por el mundo.", "options": [], "correct_answer": "Si tuviera dinero, viajaría por el mundo.", "explanation": "An unreal condition uses the imperfect subjunctive: si tuviera." },
+        { "type": "correction", "question": "Si tuviera tiempo, voy al gimnasio.", "options": [], "correct_answer": "Si tuviera tiempo, iría al gimnasio.", "explanation": "The result of an unreal condition uses the conditional: iría." },
+        { "type": "correction", "question": "Habla como si es millonario.", "options": [], "correct_answer": "Habla como si fuera millonario.", "explanation": "como si always takes the imperfect subjunctive: fuera." },
+        { "type": "correction", "question": "Si yo supiera la respuesta, te la digo.", "options": [], "correct_answer": "Si yo supiera la respuesta, te la diría.", "explanation": "The result of an unreal condition uses the conditional: te la diría." },
+        { "type": "translation", "question": "If I had money, I would travel.", "options": [], "correct_answer": "Si tuviera dinero, viajaría.", "explanation": "si + imperfect subjunctive + conditional." },
+        { "type": "translation", "question": "I wish it would rain.", "options": [], "correct_answer": "Ojalá lloviera.", "explanation": "ojalá + imperfect subjunctive: lloviera." },
+        { "type": "translation", "question": "He talks as if he knew everything.", "options": [], "correct_answer": "Habla como si lo supiera todo.", "explanation": "como si + imperfect subjunctive: supiera." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_2",
+      "theory": {
+        "summary": "Spanish expresses the passive with ser + past participle (often + por + agent), or more commonly with the passive se construction.",
+        "sections": [
+          {
+            "title": "The ser passive",
+            "body": "ser + past participle, where the participle agrees in gender and number with the subject: La novela fue escrita por Cervantes; Las casas fueron construidas en 1990. The agent, if mentioned, is introduced by por."
+          },
+          {
+            "title": "The passive se (more common)",
+            "body": "se + a third-person verb that agrees with the thing, used when the agent is unknown or unimportant: Se construyó el puente; Se venden libros. This is preferred in everyday Spanish."
+          },
+          {
+            "title": "When to use which",
+            "body": "The ser passive is more formal and frequent in writing, especially when naming the agent; the se passive dominates in speech and whenever the doer is irrelevant."
+          }
+        ],
+        "examples": [
+          { "target": "La carta fue enviada ayer.", "translation": "The letter was sent yesterday.", "note": "ser passive: fue enviada (feminine agreement)." },
+          { "target": "El libro fue escrito por García Márquez.", "translation": "The book was written by García Márquez.", "note": "agent with por." },
+          { "target": "Las ventanas fueron rotas por el viento.", "translation": "The windows were broken by the wind.", "note": "plural agreement: fueron rotas." },
+          { "target": "Se construyó una escuela nueva.", "translation": "A new school was built.", "note": "passive se, singular." },
+          { "target": "Se vendieron todas las entradas.", "translation": "All the tickets were sold.", "note": "passive se, plural." },
+          { "target": "Aquí se reparan ordenadores.", "translation": "Computers are repaired here.", "note": "passive se." }
+        ],
+        "mistakes": [
+          { "wrong": "La novela fue escrito por ella.", "right": "La novela fue escrita por ella.", "why": "In the ser passive, the participle agrees with the subject: novela (feminine) -> escrita." },
+          { "wrong": "Las casas fue construidas en 1990.", "right": "Las casas fueron construidas en 1990.", "why": "ser must agree in number with the plural subject: fueron." },
+          { "wrong": "Se vendió muchos libros.", "right": "Se vendieron muchos libros.", "why": "In the passive se, the verb agrees with the thing: libros (plural) -> se vendieron." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the agreeing participle: La casa fue ___ por mi abuelo.", "options": ["A) construido", "B) construida", "C) construidos", "D) construir"], "correct_answer": "B", "explanation": "casa is feminine: fue construida." },
+        { "type": "multiple_choice", "question": "Which agrees? Las cartas ___ enviadas ayer.", "options": ["A) fue", "B) fueron", "C) es", "D) son"], "correct_answer": "B", "explanation": "Plural subject: fueron enviadas." },
+        { "type": "multiple_choice", "question": "Select the passive se: ___ vendieron todas las entradas.", "options": ["A) Se", "B) Le", "C) Lo", "D) Les"], "correct_answer": "A", "explanation": "Passive se: se vendieron." },
+        { "type": "multiple_choice", "question": "Pick the correct sentence:", "options": ["A) Se vendió muchos pisos.", "B) Se vendieron muchos pisos.", "C) Se venden muchos piso.", "D) Vendió se muchos pisos."], "correct_answer": "B", "explanation": "The verb agrees with the plural thing: se vendieron pisos." },
+        { "type": "fill_blank", "question": "El cuadro fue ___ por Picasso. (pintar, participle, masculine)", "options": [], "correct_answer": "pintado", "explanation": "cuadro is masculine: fue pintado." },
+        { "type": "fill_blank", "question": "La novela fue ___ en 1605. (publicar, participle, feminine)", "options": [], "correct_answer": "publicada", "explanation": "novela is feminine: fue publicada." },
+        { "type": "fill_blank", "question": "Se ___ muchos coches en esa fábrica. (fabricar, passive se, plural)", "options": [], "correct_answer": "fabrican", "explanation": "coches is plural: se fabrican." },
+        { "type": "fill_blank", "question": "Las llaves ___ encontradas en el jardín. (ser, plural)", "options": [], "correct_answer": "fueron", "explanation": "Plural subject: fueron encontradas." },
+        { "type": "correction", "question": "La novela fue escrito por ella.", "options": [], "correct_answer": "La novela fue escrita por ella.", "explanation": "The participle agrees with novela (feminine): escrita." },
+        { "type": "correction", "question": "Las casas fue construidas en 1990.", "options": [], "correct_answer": "Las casas fueron construidas en 1990.", "explanation": "ser agrees in number: fueron construidas." },
+        { "type": "correction", "question": "Se vendió muchos libros ayer.", "options": [], "correct_answer": "Se vendieron muchos libros ayer.", "explanation": "The passive se verb agrees with libros: se vendieron." },
+        { "type": "correction", "question": "El edificio fue diseñada por un arquitecto famoso.", "options": [], "correct_answer": "El edificio fue diseñado por un arquitecto famoso.", "explanation": "edificio is masculine: fue diseñado." },
+        { "type": "translation", "question": "The letter was sent yesterday.", "options": [], "correct_answer": "La carta fue enviada ayer.", "explanation": "ser passive, feminine: fue enviada." },
+        { "type": "translation", "question": "The book was written by Cervantes.", "options": [], "correct_answer": "El libro fue escrito por Cervantes.", "explanation": "agent with por; masculine: fue escrito." },
+        { "type": "translation", "question": "All the tickets were sold.", "options": [], "correct_answer": "Se vendieron todas las entradas.", "explanation": "passive se, plural: se vendieron." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_3",
+      "theory": {
+        "summary": "Reported (indirect) speech relays what someone said using que, and when the reporting verb is in the past, the tenses shift back.",
+        "sections": [
+          {
+            "title": "Basic structure",
+            "body": "Direct: Dice: 'Estoy cansado'. Indirect: Dice que está cansado. With a present-tense reporting verb, the reported tense usually stays the same."
+          },
+          {
+            "title": "Backshift with a past reporting verb",
+            "body": "present -> imperfect (Dijo que estaba cansado); preterite / present perfect -> pluperfect (Dijo que había comido); future -> conditional (Dijo que iría); an imperative -> imperfect subjunctive (Me dijo que viniera)."
+          },
+          {
+            "title": "Questions and other changes",
+            "body": "Pronouns and time/place words shift (hoy -> aquel día). Yes/no questions use si (Me preguntó si tenía hambre); other questions keep the question word (Me preguntó dónde vivía). Common verbs: decir, preguntar, contar, explicar, pedir."
+          }
+        ],
+        "examples": [
+          { "target": "Dijo que estaba cansado.", "translation": "He said he was tired.", "note": "present -> imperfect." },
+          { "target": "Dijo que había terminado.", "translation": "He said he had finished.", "note": "preterite -> pluperfect." },
+          { "target": "Dijo que vendría más tarde.", "translation": "He said he would come later.", "note": "future -> conditional." },
+          { "target": "Me preguntó si tenía hambre.", "translation": "He asked me if I was hungry.", "note": "yes/no question -> si." },
+          { "target": "Me preguntó dónde vivía.", "translation": "He asked me where I lived.", "note": "question word + backshift." },
+          { "target": "Me pidió que lo ayudara.", "translation": "He asked me to help him.", "note": "imperative -> imperfect subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Dijo que está cansado.", "right": "Dijo que estaba cansado.", "why": "After a past reporting verb, the present shifts to the imperfect: estaba." },
+          { "wrong": "Dijo que vendrá mañana.", "right": "Dijo que vendría al día siguiente.", "why": "After a past verb, the future shifts to the conditional and time words shift: vendría al día siguiente." },
+          { "wrong": "Me preguntó que tenía hambre.", "right": "Me preguntó si tenía hambre.", "why": "A yes/no question is reported with si, not que." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Report it (direct: 'Estoy cansado'): Dijo que ___ cansado.", "options": ["A) estoy", "B) está", "C) estaba", "D) estuvo"], "correct_answer": "C", "explanation": "present -> imperfect after a past verb: estaba." },
+        { "type": "multiple_choice", "question": "Which shift (direct: 'Vendré')? Dijo que ___ al día siguiente.", "options": ["A) vendrá", "B) viene", "C) vendría", "D) venía"], "correct_answer": "C", "explanation": "future -> conditional: vendría." },
+        { "type": "multiple_choice", "question": "Select the reported question: Me preguntó ___ tenía hambre.", "options": ["A) que", "B) si", "C) cual", "D) qué"], "correct_answer": "B", "explanation": "A yes/no question is reported with si." },
+        { "type": "multiple_choice", "question": "Pick the reported command (direct: 'Ven temprano'): Me pidió que ___ temprano.", "options": ["A) vengo", "B) vendré", "C) viniera", "D) venga"], "correct_answer": "C", "explanation": "An imperative becomes the imperfect subjunctive: viniera." },
+        { "type": "fill_blank", "question": "Dijo que ___ mucho trabajo. (direct: 'Tengo mucho trabajo'; backshift)", "options": [], "correct_answer": "tenía", "explanation": "present -> imperfect: tenía." },
+        { "type": "fill_blank", "question": "Dijo que ya ___ la película. (direct: 'Ya vi la película'; backshift)", "options": [], "correct_answer": "había visto", "explanation": "preterite -> pluperfect: había visto." },
+        { "type": "fill_blank", "question": "Me preguntó ___ vivía yo. (reporting 'Where do you live?')", "options": [], "correct_answer": "dónde", "explanation": "The question word is kept: dónde." },
+        { "type": "fill_blank", "question": "Me dijo que le ___ un favor. (hacer, reported command)", "options": [], "correct_answer": "hiciera", "explanation": "An imperative becomes the imperfect subjunctive: hiciera." },
+        { "type": "correction", "question": "Dijo que está muy cansado.", "options": [], "correct_answer": "Dijo que estaba muy cansado.", "explanation": "After a past reporting verb, the present shifts to the imperfect: estaba." },
+        { "type": "correction", "question": "Dijo que vendrá mañana.", "options": [], "correct_answer": "Dijo que vendría al día siguiente.", "explanation": "After a past verb, the future shifts to the conditional and time words shift: vendría al día siguiente." },
+        { "type": "correction", "question": "Me preguntó que tenía hambre.", "options": [], "correct_answer": "Me preguntó si tenía hambre.", "explanation": "A yes/no question is reported with si, not que." },
+        { "type": "correction", "question": "Me pidió que lo ayudo.", "options": [], "correct_answer": "Me pidió que lo ayudara.", "explanation": "A reported command uses the imperfect subjunctive: ayudara." },
+        { "type": "translation", "question": "He said he was tired.", "options": [], "correct_answer": "Dijo que estaba cansado.", "explanation": "present -> imperfect: estaba." },
+        { "type": "translation", "question": "She asked me if I was hungry.", "options": [], "correct_answer": "Me preguntó si tenía hambre.", "explanation": "yes/no question with si + backshift." },
+        { "type": "translation", "question": "He asked me to help him.", "options": [], "correct_answer": "Me pidió que lo ayudara.", "explanation": "reported command -> imperfect subjunctive." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_4",
+      "theory": {
+        "summary": "Spanish conditionals range from general truths to impossible past situations, each pairing a specific tense in the si-clause with one in the result.",
+        "sections": [
+          {
+            "title": "Real conditionals (zero and first)",
+            "body": "For general truths and likely future events, use si + present indicative, with the present, future or imperative in the result: Si llueve, me quedo en casa; Si estudias, aprobarás."
+          },
+          {
+            "title": "Unreal present or future (second)",
+            "body": "For hypothetical or unlikely situations, use si + imperfect subjunctive + conditional: Si tuviera dinero, viajaría."
+          },
+          {
+            "title": "Unreal past (third) and mixed",
+            "body": "For impossible past situations, use si + pluperfect subjunctive + conditional perfect: Si hubiera estudiado, habría aprobado. A mixed conditional joins a past condition with a present result: Si hubiera estudiado, ahora sería médico."
+          }
+        ],
+        "examples": [
+          { "target": "Si llueve, no salgo.", "translation": "If it rains, I don't go out.", "note": "real: present + present." },
+          { "target": "Si estudias, aprobarás.", "translation": "If you study, you will pass.", "note": "first: present + future." },
+          { "target": "Si tuviera tiempo, viajaría.", "translation": "If I had time, I would travel.", "note": "second: imperfect subjunctive + conditional." },
+          { "target": "Si hubiera sabido, te habría llamado.", "translation": "If I had known, I would have called you.", "note": "third: pluperfect subjunctive + conditional perfect." },
+          { "target": "Si hubiera estudiado, ahora sería médico.", "translation": "If I had studied, I would be a doctor now.", "note": "mixed: past condition + present result." },
+          { "target": "Si puedes, ven a las ocho.", "translation": "If you can, come at eight.", "note": "real: present + imperative." }
+        ],
+        "mistakes": [
+          { "wrong": "Si tendría dinero, viajaría.", "right": "Si tuviera dinero, viajaría.", "why": "The si-clause never takes the conditional; use the imperfect subjunctive: si tuviera." },
+          { "wrong": "Si hubiera estudiado, aprobaría el examen pasado.", "right": "Si hubiera estudiado, habría aprobado el examen.", "why": "An impossible past result uses the conditional perfect: habría aprobado." },
+          { "wrong": "Si estudiarás, aprobarás.", "right": "Si estudias, aprobarás.", "why": "A real first conditional uses the present in the si-clause: si estudias." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Real conditional (llover, likely): Si ___, no salgo.", "options": ["A) llueve", "B) lloviera", "C) llovería", "D) lloverá"], "correct_answer": "A", "explanation": "A real condition uses the present indicative: si llueve." },
+        { "type": "multiple_choice", "question": "Second conditional (ser): Si yo ___ rico, viajaría.", "options": ["A) soy", "B) sería", "C) fuera", "D) seré"], "correct_answer": "C", "explanation": "An unreal present uses the imperfect subjunctive: si fuera." },
+        { "type": "multiple_choice", "question": "Third conditional result (aprobar): Si hubiera estudiado, ___ el examen.", "options": ["A) aprobaría", "B) habría aprobado", "C) apruebo", "D) aprobara"], "correct_answer": "B", "explanation": "An impossible past uses the conditional perfect: habría aprobado." },
+        { "type": "multiple_choice", "question": "Choose the right si-clause: ___, habría llegado a tiempo.", "options": ["A) Si salía antes", "B) Si saliera antes", "C) Si hubiera salido antes", "D) Si saldría antes"], "correct_answer": "C", "explanation": "An impossible past condition uses the pluperfect subjunctive: si hubiera salido." },
+        { "type": "fill_blank", "question": "Si estudias mucho, ___ el examen. (aprobar, first conditional, future)", "options": [], "correct_answer": "aprobarás", "explanation": "First conditional: present + future: aprobarás." },
+        { "type": "fill_blank", "question": "Si yo ___ más tiempo, aprendería a tocar el piano. (tener, second conditional)", "options": [], "correct_answer": "tuviera", "explanation": "Unreal present: imperfect subjunctive: tuviera." },
+        { "type": "fill_blank", "question": "Si ___ sabido la verdad, te habría ayudado. (haber, third conditional)", "options": [], "correct_answer": "hubiera", "explanation": "Impossible past: pluperfect subjunctive: hubiera sabido." },
+        { "type": "fill_blank", "question": "Si hubieras venido, lo ___ pasado bien. (haber, conditional perfect result)", "options": [], "correct_answer": "habrías", "explanation": "Impossible past result: conditional perfect: habrías pasado." },
+        { "type": "correction", "question": "Si tendría dinero, viajaría por el mundo.", "options": [], "correct_answer": "Si tuviera dinero, viajaría por el mundo.", "explanation": "The si-clause uses the imperfect subjunctive, not the conditional: si tuviera." },
+        { "type": "correction", "question": "Si estudiarás, aprobarás.", "options": [], "correct_answer": "Si estudias, aprobarás.", "explanation": "A real first conditional uses the present in the si-clause: si estudias." },
+        { "type": "correction", "question": "Si hubiera sabido, te llamaría.", "options": [], "correct_answer": "Si hubiera sabido, te habría llamado.", "explanation": "An impossible past result uses the conditional perfect: habría llamado." },
+        { "type": "correction", "question": "Si tuviera tiempo, habría ido al concierto.", "options": [], "correct_answer": "Si tuviera tiempo, iría al concierto.", "explanation": "An unreal present condition pairs with the simple conditional: iría." },
+        { "type": "translation", "question": "If you study, you will pass.", "options": [], "correct_answer": "Si estudias, aprobarás.", "explanation": "first conditional: present + future." },
+        { "type": "translation", "question": "If I had time, I would travel.", "options": [], "correct_answer": "Si tuviera tiempo, viajaría.", "explanation": "second conditional." },
+        { "type": "translation", "question": "If I had known, I would have called you.", "options": [], "correct_answer": "Si hubiera sabido, te habría llamado.", "explanation": "third conditional." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_5",
+      "theory": {
+        "summary": "The present perfect subjunctive (haya hablado) and the pluperfect subjunctive (hubiera hablado) apply the subjunctive to completed actions, following the sequence of tenses.",
+        "sections": [
+          {
+            "title": "Present perfect subjunctive",
+            "body": "present subjunctive of haber (haya, hayas, haya, hayamos, hayáis, hayan) + past participle. Used when the main verb is present or future and the subordinate action is completed: Espero que hayas terminado."
+          },
+          {
+            "title": "Pluperfect subjunctive",
+            "body": "imperfect subjunctive of haber (hubiera/hubiese...) + past participle. Used for completed actions in past or hypothetical contexts: No creía que hubiera llegado; Si hubiera sabido..."
+          },
+          {
+            "title": "Sequence of tenses",
+            "body": "A present or future main verb pairs with the present or present perfect subjunctive; a past or conditional main verb pairs with the imperfect or pluperfect subjunctive: Quería que vinieras; Esperaba que hubieras llamado."
+          }
+        ],
+        "examples": [
+          { "target": "Espero que hayas dormido bien.", "translation": "I hope you slept well.", "note": "present perfect subjunctive." },
+          { "target": "Me alegro de que hayan llegado.", "translation": "I'm glad they have arrived.", "note": "haya + participle." },
+          { "target": "No creo que haya terminado.", "translation": "I don't think he has finished.", "note": "doubt + present perfect subjunctive." },
+          { "target": "No creía que hubiera llegado.", "translation": "I didn't think he had arrived.", "note": "pluperfect subjunctive (past)." },
+          { "target": "Si hubiera estudiado, habría aprobado.", "translation": "If I had studied, I would have passed.", "note": "hubiera + participle." },
+          { "target": "Ojalá hubieras venido.", "translation": "I wish you had come.", "note": "ojalá + pluperfect subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Espero que has terminado.", "right": "Espero que hayas terminado.", "why": "esperar que requires the subjunctive of haber: hayas terminado." },
+          { "wrong": "No creía que ha llegado.", "right": "No creía que hubiera llegado.", "why": "A past main verb requires the pluperfect subjunctive: hubiera llegado." },
+          { "wrong": "Ojalá habría venido.", "right": "Ojalá hubiera venido.", "why": "ojalá about the past uses the pluperfect subjunctive: hubiera venido." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Present perfect subjunctive (terminar): Espero que tú ___.", "options": ["A) has terminado", "B) hayas terminado", "C) habías terminado", "D) terminaste"], "correct_answer": "B", "explanation": "esperar que + the subjunctive of haber: hayas terminado." },
+        { "type": "multiple_choice", "question": "Which is correct? Me alegro de que ellos ___ llegado bien.", "options": ["A) han", "B) hayan", "C) habían", "D) hubieron"], "correct_answer": "B", "explanation": "haya subjunctive, ellos: hayan llegado." },
+        { "type": "multiple_choice", "question": "Pluperfect subjunctive (llegar): No creía que él ___.", "options": ["A) ha llegado", "B) había llegado", "C) hubiera llegado", "D) llegó"], "correct_answer": "C", "explanation": "A past main verb requires the pluperfect subjunctive: hubiera llegado." },
+        { "type": "multiple_choice", "question": "Sequence of tenses (venir): Quería que tú ___ antes.", "options": ["A) vienes", "B) vengas", "C) vinieras", "D) viniste"], "correct_answer": "C", "explanation": "A past main verb pairs with the imperfect subjunctive: vinieras." },
+        { "type": "fill_blank", "question": "No creo que él ___ terminado el informe. (haber, present perfect subjunctive)", "options": [], "correct_answer": "haya", "explanation": "doubt + present perfect subjunctive: haya terminado." },
+        { "type": "fill_blank", "question": "Me alegro de que tú ___ aprobado el examen. (haber, present perfect subjunctive)", "options": [], "correct_answer": "hayas", "explanation": "emotion + present perfect subjunctive: hayas aprobado." },
+        { "type": "fill_blank", "question": "Si yo ___ sabido la verdad, habría actuado distinto. (haber, pluperfect subjunctive)", "options": [], "correct_answer": "hubiera", "explanation": "Hypothetical past: hubiera sabido." },
+        { "type": "fill_blank", "question": "Ojalá tú ___ venido a la fiesta. (haber, pluperfect subjunctive)", "options": [], "correct_answer": "hubieras", "explanation": "ojalá about the past: hubieras venido." },
+        { "type": "correction", "question": "Espero que has terminado el trabajo.", "options": [], "correct_answer": "Espero que hayas terminado el trabajo.", "explanation": "esperar que requires the subjunctive of haber: hayas terminado." },
+        { "type": "correction", "question": "No creía que él ha llegado.", "options": [], "correct_answer": "No creía que él hubiera llegado.", "explanation": "A past main verb requires the pluperfect subjunctive: hubiera llegado." },
+        { "type": "correction", "question": "Ojalá habría venido a verme.", "options": [], "correct_answer": "Ojalá hubiera venido a verme.", "explanation": "ojalá about the past uses the pluperfect subjunctive: hubiera venido." },
+        { "type": "correction", "question": "Quería que vienes conmigo.", "options": [], "correct_answer": "Quería que vinieras conmigo.", "explanation": "A past main verb pairs with the imperfect subjunctive: vinieras." },
+        { "type": "translation", "question": "I hope you have finished.", "options": [], "correct_answer": "Espero que hayas terminado.", "explanation": "present perfect subjunctive: hayas terminado." },
+        { "type": "translation", "question": "I didn't think he had arrived.", "options": [], "correct_answer": "No creía que hubiera llegado.", "explanation": "pluperfect subjunctive: hubiera llegado." },
+        { "type": "translation", "question": "I wish you had come.", "options": [], "correct_answer": "Ojalá hubieras venido.", "explanation": "ojalá + pluperfect subjunctive." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_6",
+      "theory": {
+        "summary": "Certain conjunctions of purpose and condition — like para que, a menos que and con tal de que — always require the subjunctive.",
+        "sections": [
+          {
+            "title": "Purpose conjunctions",
+            "body": "para que and a fin de que (so that) take the subjunctive when the subjects differ: Te lo explico para que lo entiendas. When the subject is the same, use para + infinitive: Estudio para aprobar."
+          },
+          {
+            "title": "Conditional conjunctions",
+            "body": "a menos que (unless), con tal de que (provided that), siempre que (as long as), en caso de que (in case) and sin que (without) always take the subjunctive: No iré a menos que vengas."
+          },
+          {
+            "title": "Why the subjunctive",
+            "body": "These conjunctions point to actions that are intended or hypothetical rather than facts, so they require the subjunctive: Te ayudo con tal de que me escuches."
+          }
+        ],
+        "examples": [
+          { "target": "Te lo digo para que lo sepas.", "translation": "I'm telling you so that you know.", "note": "para que + subjunctive." },
+          { "target": "No saldré a menos que pares de llover.", "translation": "I won't go out unless it stops raining.", "note": "a menos que + subjunctive." },
+          { "target": "Te ayudo con tal de que me escuches.", "translation": "I'll help you provided you listen to me.", "note": "con tal de que + subjunctive." },
+          { "target": "Lo haré siempre que tenga tiempo.", "translation": "I'll do it as long as I have time.", "note": "siempre que + subjunctive." },
+          { "target": "Salió sin que nadie lo viera.", "translation": "He left without anyone seeing him.", "note": "sin que + subjunctive." },
+          { "target": "Lleva un paraguas en caso de que llueva.", "translation": "Take an umbrella in case it rains.", "note": "en caso de que + subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Te lo explico para que entiendes.", "right": "Te lo explico para que entiendas.", "why": "para que always takes the subjunctive: entiendas." },
+          { "wrong": "No iré a menos que vienes.", "right": "No iré a menos que vengas.", "why": "a menos que always takes the subjunctive: vengas." },
+          { "wrong": "Estudio para que apruebe el examen.", "right": "Estudio para aprobar el examen.", "why": "When the subject is the same, use para + infinitive: para aprobar." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the form (entender): Te lo explico para que lo ___.", "options": ["A) entiendes", "B) entiendas", "C) entenderás", "D) entendías"], "correct_answer": "B", "explanation": "para que always takes the subjunctive: entiendas." },
+        { "type": "multiple_choice", "question": "Which is correct (venir)? No iré a menos que tú ___.", "options": ["A) vienes", "B) vengas", "C) vendrás", "D) venías"], "correct_answer": "B", "explanation": "a menos que + subjunctive: vengas." },
+        { "type": "multiple_choice", "question": "Select the right form (escuchar): Te ayudo con tal de que me ___.", "options": ["A) escuchas", "B) escuches", "C) escucharás", "D) escuchabas"], "correct_answer": "B", "explanation": "con tal de que + subjunctive: escuches." },
+        { "type": "multiple_choice", "question": "Pick the correct sentence (same subject):", "options": ["A) Estudio para que apruebe.", "B) Estudio para aprobar.", "C) Estudio para que aprobar.", "D) Estudio para apruebo."], "correct_answer": "B", "explanation": "With the same subject, use para + infinitive: para aprobar." },
+        { "type": "fill_blank", "question": "Te llamo para que ___ la noticia. (saber, subjunctive)", "options": [], "correct_answer": "sepas", "explanation": "para que + subjunctive: sepas." },
+        { "type": "fill_blank", "question": "No saldremos a menos que ___ de llover. (parar, subjunctive)", "options": [], "correct_answer": "pare", "explanation": "a menos que + subjunctive: pare." },
+        { "type": "fill_blank", "question": "Lo haré siempre que ___ tiempo. (tener, yo, subjunctive)", "options": [], "correct_answer": "tenga", "explanation": "siempre que + subjunctive: tenga." },
+        { "type": "fill_blank", "question": "Salió sin que nadie lo ___. (ver, subjunctive, past context)", "options": [], "correct_answer": "viera", "explanation": "sin que + subjunctive; past context: viera." },
+        { "type": "correction", "question": "Te lo explico para que entiendes.", "options": [], "correct_answer": "Te lo explico para que entiendas.", "explanation": "para que always takes the subjunctive: entiendas." },
+        { "type": "correction", "question": "No iré a menos que vienes conmigo.", "options": [], "correct_answer": "No iré a menos que vengas conmigo.", "explanation": "a menos que always takes the subjunctive: vengas." },
+        { "type": "correction", "question": "Estudio para que apruebe el examen.", "options": [], "correct_answer": "Estudio para aprobar el examen.", "explanation": "With the same subject, use para + infinitive: para aprobar." },
+        { "type": "correction", "question": "Lleva dinero en caso de que lo necesitas.", "options": [], "correct_answer": "Lleva dinero en caso de que lo necesites.", "explanation": "en caso de que + subjunctive: necesites." },
+        { "type": "translation", "question": "I'm telling you so that you know.", "options": [], "correct_answer": "Te lo digo para que lo sepas.", "explanation": "para que + subjunctive: sepas." },
+        { "type": "translation", "question": "I won't go unless you come.", "options": [], "correct_answer": "No iré a menos que vengas.", "explanation": "a menos que + subjunctive: vengas." },
+        { "type": "translation", "question": "Take an umbrella in case it rains.", "options": [], "correct_answer": "Lleva un paraguas en caso de que llueva.", "explanation": "en caso de que + subjunctive: llueva." }
+      ]
+    },
+    {
+      "topic_id": "es_b2_7",
+      "theory": {
+        "summary": "Whether to use an infinitive or que + subjunctive depends on whether the two clauses share the same subject.",
+        "sections": [
+          {
+            "title": "Same subject -> infinitive",
+            "body": "When one person both wants and performs the action, use the infinitive: Quiero estudiar (I want to study); Espero llegar a tiempo."
+          },
+          {
+            "title": "Different subjects -> que + subjunctive",
+            "body": "When the subjects differ, use que + subjunctive: Quiero que estudies (I want you to study); Espero que llegues a tiempo."
+          },
+          {
+            "title": "After es + adjective and prepositions",
+            "body": "Use es importante + infinitive for general statements (Es importante estudiar), but es importante que + subjunctive when a subject is specified (Es importante que estudies). After a preposition, use the infinitive: antes de salir, después de comer."
+          }
+        ],
+        "examples": [
+          { "target": "Quiero estudiar medicina.", "translation": "I want to study medicine.", "note": "same subject: infinitive." },
+          { "target": "Quiero que estudies medicina.", "translation": "I want you to study medicine.", "note": "different subjects: subjunctive." },
+          { "target": "Espero aprobar el examen.", "translation": "I hope to pass the exam.", "note": "same subject: infinitive." },
+          { "target": "Espero que apruebes el examen.", "translation": "I hope you pass the exam.", "note": "different subjects: subjunctive." },
+          { "target": "Es importante dormir bien.", "translation": "It's important to sleep well.", "note": "general: es importante + infinitive." },
+          { "target": "Es importante que duermas bien.", "translation": "It's important that you sleep well.", "note": "specific subject: subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Quiero que estudiar.", "right": "Quiero estudiar.", "why": "With the same subject, use the infinitive, not que: Quiero estudiar." },
+          { "wrong": "Quiero estudies medicina.", "right": "Quiero que estudies medicina.", "why": "With different subjects, you need que + subjunctive: que estudies." },
+          { "wrong": "Es importante que dormir bien.", "right": "Es importante dormir bien.", "why": "For a general statement with no specific subject, use the infinitive: es importante dormir." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "I want to travel to Spain. Quiero ___ a España.", "options": ["A) viajar", "B) que viajo", "C) que viaje", "D) viajara"], "correct_answer": "A", "explanation": "Same subject: use the infinitive: quiero viajar." },
+        { "type": "multiple_choice", "question": "Which is correct (estudiar)? Quiero que tú ___ más.", "options": ["A) estudiar", "B) estudias", "C) estudies", "D) estudiarás"], "correct_answer": "C", "explanation": "Different subjects: que + subjunctive: estudies." },
+        { "type": "multiple_choice", "question": "Select the right form (general statement): Es importante ___ bien.", "options": ["A) dormir", "B) que dormir", "C) que duermes", "D) duermes"], "correct_answer": "A", "explanation": "A general statement uses the infinitive: es importante dormir." },
+        { "type": "multiple_choice", "question": "Pick the correct option (llegar): Es necesario que ustedes ___ a tiempo.", "options": ["A) llegar", "B) llegan", "C) lleguen", "D) llegarán"], "correct_answer": "C", "explanation": "A specific subject needs que + subjunctive: lleguen." },
+        { "type": "fill_blank", "question": "Espero ___ a tiempo a la reunión. (llegar, same subject)", "options": [], "correct_answer": "llegar", "explanation": "Same subject: infinitive: espero llegar." },
+        { "type": "fill_blank", "question": "Espero que tú ___ a tiempo. (llegar, different subjects)", "options": [], "correct_answer": "llegues", "explanation": "Different subjects: que + subjunctive: llegues." },
+        { "type": "fill_blank", "question": "Antes de ___, apaga las luces. (salir, after a preposition)", "options": [], "correct_answer": "salir", "explanation": "After a preposition, use the infinitive: antes de salir." },
+        { "type": "fill_blank", "question": "Es mejor que tú ___ un poco. (descansar, specific subject)", "options": [], "correct_answer": "descanses", "explanation": "A specific subject needs que + subjunctive: descanses." },
+        { "type": "correction", "question": "Quiero que estudiar esta noche.", "options": [], "correct_answer": "Quiero estudiar esta noche.", "explanation": "Same subject: use the infinitive, not que: quiero estudiar." },
+        { "type": "correction", "question": "Quiero estudies más.", "options": [], "correct_answer": "Quiero que estudies más.", "explanation": "Different subjects: que + subjunctive: que estudies." },
+        { "type": "correction", "question": "Es importante que dormir ocho horas.", "options": [], "correct_answer": "Es importante dormir ocho horas.", "explanation": "A general statement uses the infinitive: es importante dormir." },
+        { "type": "correction", "question": "Es necesario que llegar a tiempo.", "options": [], "correct_answer": "Es necesario llegar a tiempo.", "explanation": "With no specific subject, use the infinitive: es necesario llegar." },
+        { "type": "translation", "question": "I want to study.", "options": [], "correct_answer": "Quiero estudiar.", "explanation": "same subject: infinitive." },
+        { "type": "translation", "question": "I want you to study.", "options": [], "correct_answer": "Quiero que estudies.", "explanation": "different subjects: que + subjunctive." },
+        { "type": "translation", "question": "It's important to sleep well.", "options": [], "correct_answer": "Es importante dormir bien.", "explanation": "general statement: infinitive." }
+      ]
+    }
+  ]
+}

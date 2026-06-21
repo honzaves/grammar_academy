@@ -1,0 +1,157 @@
+{
+  "lang": "es",
+  "level": "C2",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_c2_1",
+      "theory": {
+        "summary": "Literary Spanish manipulates word order and structure for effect, using inversion (hyperbaton), ellipsis, nominalization and the literary subjunctive.",
+        "sections": [
+          {
+            "title": "Hyperbaton (inversion)",
+            "body": "Literary style departs from the neutral order, often placing the verb or a complement first for emphasis or rhythm: 'Volverán las oscuras golondrinas' (Bécquer) rather than 'Las oscuras golondrinas volverán'. Adjectives may precede the noun for effect: la blanca nieve."
+          },
+          {
+            "title": "Ellipsis and nominalization",
+            "body": "Ellipsis omits recoverable words for concision: 'Unos reían; otros, lloraban' (the verb is dropped after the comma). Nominalization turns verbs and adjectives into nouns for a dense, abstract register: el saber, lo eterno, la inmensidad."
+          },
+          {
+            "title": "The literary subjunctive",
+            "body": "In literary and journalistic prose, the -ra form can replace the pluperfect indicative: 'la novela que escribiera en 1990' = que había escrito. The future subjunctive survives in fixed phrases such as sea como fuere."
+          }
+        ],
+        "examples": [
+          { "target": "Volverán las oscuras golondrinas.", "translation": "The dark swallows will return.", "note": "inversion: verb before subject (Bécquer)." },
+          { "target": "La blanca nieve cubría el valle.", "translation": "The white snow covered the valley.", "note": "adjective before noun for effect." },
+          { "target": "Unos reían; otros, lloraban.", "translation": "Some laughed; others cried.", "note": "ellipsis of the verb after the comma." },
+          { "target": "Lo eterno nos sobrepasa.", "translation": "The eternal surpasses us.", "note": "nominalization with lo." },
+          { "target": "La casa que comprara su abuelo.", "translation": "The house his grandfather had bought.", "note": "literary -ra = había comprado." },
+          { "target": "Sea como fuere, seguiremos.", "translation": "Be that as it may, we'll go on.", "note": "fossilised future subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Volverán las golondrinas oscuras.", "right": "Volverán las oscuras golondrinas.", "why": "In the literary verse, the adjective precedes the noun (hyperbaton): las oscuras golondrinas." },
+          { "wrong": "Sea como sea fuere, seguiremos.", "right": "Sea como fuere, seguiremos.", "why": "The fixed phrase is 'sea como fuere'; do not mix the present and future subjunctive." },
+          { "wrong": "Lo eterno es eterna.", "right": "Lo eterno es eterno.", "why": "After the neuter lo, the predicate adjective stays masculine singular: lo eterno es eterno." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Which sentence uses literary inversion (hyperbaton)?", "options": ["A) Las golondrinas volverán.", "B) Volverán las golondrinas.", "C) Las golondrinas van a volver.", "D) Las golondrinas volvieron ayer."], "correct_answer": "B", "explanation": "Placing the verb before the subject is inversion (hyperbaton)." },
+        { "type": "multiple_choice", "question": "Identify the device: 'Unos reían; otros, lloraban.'", "options": ["A) inversion", "B) ellipsis", "C) nominalization", "D) metaphor"], "correct_answer": "B", "explanation": "The verb is omitted after the comma: ellipsis." },
+        { "type": "multiple_choice", "question": "Choose the nominalization:", "options": ["A) Es eterno.", "B) Lo eterno nos supera.", "C) Dura para siempre.", "D) Será eterno."], "correct_answer": "B", "explanation": "lo + adjective creates an abstract noun: lo eterno." },
+        { "type": "multiple_choice", "question": "The literary -ra form 'la carta que escribiera' is equivalent to:", "options": ["A) que escribirá", "B) que escribiría", "C) que había escrito", "D) que escribe"], "correct_answer": "C", "explanation": "The literary -ra can replace the pluperfect indicative: que había escrito." },
+        { "type": "fill_blank", "question": "Set phrase 'be that as it may': sea como ___. (ser, future subjunctive)", "options": [], "correct_answer": "fuere", "explanation": "The fossilised future subjunctive: sea como fuere." },
+        { "type": "fill_blank", "question": "___ bello nos conmueve. (the beautiful, neuter article)", "options": [], "correct_answer": "Lo", "explanation": "lo + adjective = abstract noun: lo bello." },
+        { "type": "fill_blank", "question": "Rewrite 'que había cantado' in literary style: la canción que ___. (cantar, literary -ra, ella)", "options": [], "correct_answer": "cantara", "explanation": "The literary -ra replaces the pluperfect: cantara = había cantado." },
+        { "type": "fill_blank", "question": "Complete the inverted verse (Bécquer): Volverán las oscuras ___. (swallows)", "options": [], "correct_answer": "golondrinas", "explanation": "The famous inverted verse: Volverán las oscuras golondrinas." },
+        { "type": "correction", "question": "Volverán las golondrinas oscuras.", "options": [], "correct_answer": "Volverán las oscuras golondrinas.", "explanation": "In the literary verse, the adjective precedes the noun (hyperbaton): las oscuras golondrinas." },
+        { "type": "correction", "question": "Sea como sea fuere, seguiremos adelante.", "options": [], "correct_answer": "Sea como fuere, seguiremos adelante.", "explanation": "The fixed phrase is 'sea como fuere'; do not mix the forms." },
+        { "type": "correction", "question": "Lo eterno es eterna.", "options": [], "correct_answer": "Lo eterno es eterno.", "explanation": "After the neuter lo, the predicate adjective stays masculine singular: eterno." },
+        { "type": "correction", "question": "La inmensa del mar lo sobrecogía.", "options": [], "correct_answer": "La inmensidad del mar lo sobrecogía.", "explanation": "Nominalize the adjective into a noun: la inmensidad (the immensity)." },
+        { "type": "translation", "question": "The dark swallows will return.", "options": [], "correct_answer": "Volverán las oscuras golondrinas.", "explanation": "literary inversion with the adjective before the noun." },
+        { "type": "translation", "question": "Be that as it may, we will continue.", "options": [], "correct_answer": "Sea como fuere, seguiremos.", "explanation": "fossilised future subjunctive: fuere." },
+        { "type": "translation", "question": "The eternal surpasses us.", "options": [], "correct_answer": "Lo eterno nos sobrepasa.", "explanation": "nominalization with lo: lo eterno." }
+      ]
+    },
+    {
+      "topic_id": "es_c2_2",
+      "theory": {
+        "summary": "At mastery level, near-synonyms are distinguished by subtle semantic and pragmatic differences that change meaning, tone or correctness.",
+        "sections": [
+          {
+            "title": "saber vs conocer; pedir vs preguntar",
+            "body": "saber = to know facts or how to do something (Sé nadar; Sé la respuesta); conocer = to be acquainted with (Conozco a María). pedir = to ask for / request (Pido un favor); preguntar = to ask a question (Pregunto la hora)."
+          },
+          {
+            "title": "Verb pairs that shift meaning",
+            "body": "quedar (to arrange to meet) vs quedarse (to stay); ir (to go) vs irse (to leave); llevar (to take / carry away) vs traer (to bring, towards the speaker). The reflexive or directional nuance changes the sense."
+          },
+          {
+            "title": "Subtle near-synonyms",
+            "body": "pero (but) vs sino (but rather, after a negative: No es rojo sino azul); aún (still / yet) vs aun (even); también (also) vs tampoco (neither, in negatives). Small differences carry distinct meanings."
+          }
+        ],
+        "examples": [
+          { "target": "Conozco a tu hermano.", "translation": "I know your brother.", "note": "conocer = be acquainted with a person." },
+          { "target": "Sé la respuesta.", "translation": "I know the answer.", "note": "saber = know a fact." },
+          { "target": "Te pregunto la hora.", "translation": "I ask you the time.", "note": "preguntar = ask a question." },
+          { "target": "Te pido un favor.", "translation": "I ask you for a favour.", "note": "pedir = request." },
+          { "target": "No es café sino té.", "translation": "It's not coffee but tea.", "note": "sino after a negative." },
+          { "target": "No vino Ana ni tampoco Luis.", "translation": "Neither Ana nor Luis came.", "note": "tampoco in a negative." }
+        ],
+        "mistakes": [
+          { "wrong": "Conozco la respuesta.", "right": "Sé la respuesta.", "why": "For knowing a fact, use saber: Sé la respuesta. conocer is for being acquainted with someone or something." },
+          { "wrong": "Te pregunto un favor.", "right": "Te pido un favor.", "why": "To request something, use pedir; preguntar is only for asking a question." },
+          { "wrong": "No es rojo pero azul.", "right": "No es rojo sino azul.", "why": "After a negative, a contradiction uses sino, not pero." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose saber or conocer: ___ a tu hermana desde hace años.", "options": ["A) Sé", "B) Conozco", "C) Sabo", "D) Conoce"], "correct_answer": "B", "explanation": "Being acquainted with a person uses conocer: Conozco a tu hermana." },
+        { "type": "multiple_choice", "question": "Which verb? Quiero ___ algo al profesor.", "options": ["A) pedir", "B) preguntar", "C) pedirte", "D) saber"], "correct_answer": "B", "explanation": "Asking a question uses preguntar: preguntar algo a alguien." },
+        { "type": "multiple_choice", "question": "pero or sino? No quiero té ___ café.", "options": ["A) pero", "B) sino", "C) sin", "D) aunque"], "correct_answer": "B", "explanation": "After a negative, a contradiction uses sino: no té sino café." },
+        { "type": "multiple_choice", "question": "Choose the correct verb (leave): Voy a ___ del trabajo a las cinco.", "options": ["A) ir", "B) irme", "C) quedar", "D) llevar"], "correct_answer": "B", "explanation": "irse = to leave: voy a irme del trabajo." },
+        { "type": "fill_blank", "question": "Yo ___ tocar el piano. (saber or conocer? a skill)", "options": [], "correct_answer": "sé", "explanation": "Knowing how to do something uses saber: sé tocar." },
+        { "type": "fill_blank", "question": "Necesito ___ la hora a alguien. (ask a question)", "options": [], "correct_answer": "preguntar", "explanation": "Asking a question uses preguntar." },
+        { "type": "fill_blank", "question": "No fui yo ___ mi hermano quien lo hizo. (but rather, after a negative)", "options": [], "correct_answer": "sino", "explanation": "After a negative, use sino: no yo sino mi hermano." },
+        { "type": "fill_blank", "question": "No me gusta el frío y a ti ___. (neither, in a negative)", "options": [], "correct_answer": "tampoco", "explanation": "In negatives, 'neither' is tampoco." },
+        { "type": "correction", "question": "Conozco la respuesta del examen.", "options": [], "correct_answer": "Sé la respuesta del examen.", "explanation": "Knowing a fact uses saber: Sé la respuesta." },
+        { "type": "correction", "question": "Te pregunto un favor, por favor.", "options": [], "correct_answer": "Te pido un favor, por favor.", "explanation": "Requesting something uses pedir: Te pido un favor." },
+        { "type": "correction", "question": "No es rojo pero azul.", "options": [], "correct_answer": "No es rojo sino azul.", "explanation": "After a negative, a contradiction uses sino, not pero." },
+        { "type": "correction", "question": "Yo conozco nadar muy bien.", "options": [], "correct_answer": "Yo sé nadar muy bien.", "explanation": "Knowing how to do something uses saber: sé nadar." },
+        { "type": "translation", "question": "I know your brother.", "options": [], "correct_answer": "Conozco a tu hermano.", "explanation": "conocer = be acquainted with a person." },
+        { "type": "translation", "question": "It's not coffee but tea.", "options": [], "correct_answer": "No es café sino té.", "explanation": "sino after a negative." },
+        { "type": "translation", "question": "I ask you for a favour.", "options": [], "correct_answer": "Te pido un favor.", "explanation": "pedir = to request." }
+      ]
+    },
+    {
+      "topic_id": "es_c2_3",
+      "theory": {
+        "summary": "Formal, legal and literary Spanish preserves the pretérito anterior, the future subjunctive and a free choice between the -ra and -se subjunctive forms.",
+        "sections": [
+          {
+            "title": "Pretérito anterior (hubo + participle)",
+            "body": "It marks an action immediately before another past action, after conjunctions like cuando, apenas and en cuanto: 'Apenas hubo terminado, salió'. It is largely literary; modern speech uses the preterite or pluperfect instead."
+          },
+          {
+            "title": "Future subjunctive (-re)",
+            "body": "Formed from the third-person plural preterite (hablaron -> hablare; tuvieron -> tuviere). Once used for hypothetical future events, it now survives in legal texts and fixed phrases: 'Adonde fueres, haz lo que vieres'; 'sea cual fuere'."
+          },
+          {
+            "title": "-ra vs -se subjunctive",
+            "body": "Both are valid imperfect subjunctive forms (hablara / hablase; tuviera / tuviese) and are interchangeable in most uses. The -se form is more literary, the -ra form more common in speech and the only one used for the literary pluperfect replacement."
+          }
+        ],
+        "examples": [
+          { "target": "Apenas hubo amanecido, partieron.", "translation": "As soon as dawn had broken, they left.", "note": "pretérito anterior." },
+          { "target": "Cuando hubo terminado, se marchó.", "translation": "When he had finished, he left.", "note": "pretérito anterior after cuando." },
+          { "target": "Adonde fueres, haz lo que vieres.", "translation": "Wherever you go, do as you see (When in Rome...).", "note": "future subjunctive in a proverb." },
+          { "target": "Sea cual fuere su decisión, la respeto.", "translation": "Whatever his decision may be, I respect it.", "note": "future subjunctive (set phrase)." },
+          { "target": "Si tuviese tiempo, lo haría.", "translation": "If I had time, I would do it.", "note": "-se imperfect subjunctive (literary)." },
+          { "target": "Quería que viniese pronto.", "translation": "I wanted him to come soon.", "note": "-se form, interchangeable with viniera." }
+        ],
+        "mistakes": [
+          { "wrong": "Si yo tuviese tiempo, lo haga.", "right": "Si yo tuviese tiempo, lo haría.", "why": "The result of an unreal condition is the conditional, regardless of -ra/-se: lo haría." },
+          { "wrong": "Apenas había terminado de hablar, hubo salido.", "right": "Apenas hubo terminado de hablar, salió.", "why": "The pretérito anterior (hubo terminado) marks the earlier action; the main clause takes the preterite: salió." },
+          { "wrong": "Sea cual sea fuere su decisión.", "right": "Sea cual fuere su decisión.", "why": "The fixed phrase uses the future subjunctive once: sea cual fuere." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Identify the pretérito anterior:", "options": ["A) había terminado", "B) hubo terminado", "C) ha terminado", "D) terminó"], "correct_answer": "B", "explanation": "hubo + participle is the pretérito anterior: hubo terminado." },
+        { "type": "multiple_choice", "question": "The future subjunctive of 'ir' (third-person singular) is:", "options": ["A) fuera", "B) fuese", "C) fuere", "D) irá"], "correct_answer": "C", "explanation": "The future subjunctive: fuere (from fueron)." },
+        { "type": "multiple_choice", "question": "Which is a valid -se imperfect subjunctive (tener)?", "options": ["A) tuviera", "B) tuviese", "C) tuviere", "D) tendría"], "correct_answer": "B", "explanation": "tuviese is the -se imperfect subjunctive (equivalent to tuviera)." },
+        { "type": "multiple_choice", "question": "Complete the proverb (ver, future subjunctive): Adonde fueres, haz lo que ___.", "options": ["A) ves", "B) veas", "C) vieres", "D) verás"], "correct_answer": "C", "explanation": "Future subjunctive in the proverb: vieres." },
+        { "type": "fill_blank", "question": "Apenas ___ terminado, se marchó. (haber, pretérito anterior)", "options": [], "correct_answer": "hubo", "explanation": "The pretérito anterior: hubo terminado." },
+        { "type": "fill_blank", "question": "Si yo ___ tiempo, lo haría. (tener, -se imperfect subjunctive)", "options": [], "correct_answer": "tuviese", "explanation": "The -se imperfect subjunctive: tuviese (= tuviera)." },
+        { "type": "fill_blank", "question": "Sea cual ___ su decisión, la respetaré. (ser, future subjunctive)", "options": [], "correct_answer": "fuere", "explanation": "The future subjunctive in the set phrase: sea cual fuere." },
+        { "type": "fill_blank", "question": "Quería que ella ___ pronto. (venir, -se imperfect subjunctive)", "options": [], "correct_answer": "viniese", "explanation": "The -se form: viniese (= viniera)." },
+        { "type": "correction", "question": "Si yo tuviese tiempo, lo haga.", "options": [], "correct_answer": "Si yo tuviese tiempo, lo haría.", "explanation": "The result of an unreal condition is the conditional: lo haría." },
+        { "type": "correction", "question": "Apenas había terminado de hablar, hubo salido.", "options": [], "correct_answer": "Apenas hubo terminado de hablar, salió.", "explanation": "The pretérito anterior marks the earlier action; the main clause takes the preterite: salió." },
+        { "type": "correction", "question": "Sea cual sea fuere su decisión.", "options": [], "correct_answer": "Sea cual fuere su decisión.", "explanation": "The fixed phrase uses the future subjunctive once: sea cual fuere." },
+        { "type": "correction", "question": "Adonde fueras, haz lo que vieras.", "options": [], "correct_answer": "Adonde fueres, haz lo que vieres.", "explanation": "The proverb uses the future subjunctive: fueres, vieres." },
+        { "type": "translation", "question": "As soon as he had finished, he left.", "options": [], "correct_answer": "Apenas hubo terminado, se marchó.", "explanation": "pretérito anterior: hubo terminado." },
+        { "type": "translation", "question": "Whatever his decision may be, I respect it.", "options": [], "correct_answer": "Sea cual fuere su decisión, la respeto.", "explanation": "future subjunctive set phrase: fuere." },
+        { "type": "translation", "question": "If I had time, I would do it. (use the -se form)", "options": [], "correct_answer": "Si tuviese tiempo, lo haría.", "explanation": "-se imperfect subjunctive + conditional." }
+      ]
+    }
+  ]
+}

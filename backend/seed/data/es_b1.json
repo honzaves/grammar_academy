@@ -1,0 +1,457 @@
+{
+  "lang": "es",
+  "level": "B1",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_b1_1",
+      "theory": {
+        "summary": "The present subjunctive expresses wishes, emotions, doubt and other non-factual ideas, and appears in subordinate clauses introduced by que.",
+        "sections": [
+          {
+            "title": "Forming it",
+            "body": "Start from the yo present indicative, drop the -o and add the 'opposite' endings: -ar verbs take -e endings (hable, hables, hable, hablemos, habléis, hablen); -er/-ir verbs take -a endings (coma, comas, coma, comamos, comáis, coman). Irregular yo stems carry over: tener -> tenga, hacer -> haga, salir -> salga."
+          },
+          {
+            "title": "When to use it",
+            "body": "Use it after expressions of wish (querer que, esperar que), emotion (alegrarse de que, es una pena que) and doubt or denial (dudar que, no creer que). The two clauses normally have different subjects: Quiero que (tú) vengas. With the same subject, use the infinitive: Quiero venir."
+          },
+          {
+            "title": "Common irregular verbs",
+            "body": "ser -> sea, ir -> vaya, haber -> haya, saber -> sepa, dar -> dé, estar -> esté. These must be memorised, as they do not follow the yo-stem rule."
+          }
+        ],
+        "examples": [
+          { "target": "Quiero que vengas a la fiesta.", "translation": "I want you to come to the party.", "note": "querer que + subjunctive." },
+          { "target": "Espero que tengas razón.", "translation": "I hope you're right.", "note": "esperar que + subjunctive." },
+          { "target": "Dudo que sea verdad.", "translation": "I doubt it's true.", "note": "dudar que + subjunctive (ser -> sea)." },
+          { "target": "Es importante que estudies.", "translation": "It's important that you study.", "note": "impersonal expression + que." },
+          { "target": "Me alegro de que estés aquí.", "translation": "I'm glad you're here.", "note": "emotion + que (estar -> estés)." },
+          { "target": "No creo que llueva hoy.", "translation": "I don't think it will rain today.", "note": "no creer que + subjunctive." }
+        ],
+        "mistakes": [
+          { "wrong": "Quiero que vienes.", "right": "Quiero que vengas.", "why": "After querer que, use the subjunctive: vengas, not the indicative vienes." },
+          { "wrong": "Espero que tienes tiempo.", "right": "Espero que tengas tiempo.", "why": "esperar que triggers the subjunctive: tengas." },
+          { "wrong": "Quiero que yo vaya al cine.", "right": "Quiero ir al cine.", "why": "With the same subject, use the infinitive, not que + subjunctive: Quiero ir." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the subjunctive (venir): Quiero que tú ___.", "options": ["A) vienes", "B) vengas", "C) viene", "D) venir"], "correct_answer": "B", "explanation": "querer que + subjunctive: vengas." },
+        { "type": "multiple_choice", "question": "Which is correct (hacer)? Espero que ___ buen tiempo mañana.", "options": ["A) hace", "B) haga", "C) hará", "D) hacía"], "correct_answer": "B", "explanation": "esperar que + subjunctive: haga." },
+        { "type": "multiple_choice", "question": "Select the subjunctive (ser): Dudo que ___ verdad.", "options": ["A) es", "B) sea", "C) será", "D) era"], "correct_answer": "B", "explanation": "dudar que + subjunctive: sea." },
+        { "type": "multiple_choice", "question": "Pick the right form (llegar): Es importante que ustedes ___ a tiempo.", "options": ["A) llegan", "B) lleguen", "C) llegarán", "D) llegaban"], "correct_answer": "B", "explanation": "An impersonal expression + que takes the subjunctive: lleguen." },
+        { "type": "fill_blank", "question": "Espero que tú ___ razón. (tener, subjunctive)", "options": [], "correct_answer": "tengas", "explanation": "esperar que + subjunctive: tengas." },
+        { "type": "fill_blank", "question": "Quiero que ellos ___ la verdad. (decir, subjunctive)", "options": [], "correct_answer": "digan", "explanation": "decir subjunctive (yo digo -> diga): digan." },
+        { "type": "fill_blank", "question": "Me alegro de que tú ___ aquí. (estar, subjunctive)", "options": [], "correct_answer": "estés", "explanation": "estar subjunctive: estés." },
+        { "type": "fill_blank", "question": "No creo que ___ hoy. (llover, subjunctive)", "options": [], "correct_answer": "llueva", "explanation": "no creer que + subjunctive; llover o->ue: llueva." },
+        { "type": "correction", "question": "Quiero que vienes a mi casa.", "options": [], "correct_answer": "Quiero que vengas a mi casa.", "explanation": "querer que requires the subjunctive: vengas." },
+        { "type": "correction", "question": "Espero que tienes tiempo libre.", "options": [], "correct_answer": "Espero que tengas tiempo libre.", "explanation": "esperar que requires the subjunctive: tengas." },
+        { "type": "correction", "question": "Dudo que es verdad.", "options": [], "correct_answer": "Dudo que sea verdad.", "explanation": "dudar que requires the subjunctive: sea." },
+        { "type": "correction", "question": "Es necesario que tú estudias más.", "options": [], "correct_answer": "Es necesario que tú estudies más.", "explanation": "An impersonal expression + que requires the subjunctive: estudies." },
+        { "type": "translation", "question": "I want you to come.", "options": [], "correct_answer": "Quiero que vengas.", "explanation": "querer que + subjunctive." },
+        { "type": "translation", "question": "I hope it doesn't rain.", "options": [], "correct_answer": "Espero que no llueva.", "explanation": "esperar que + subjunctive: llueva." },
+        { "type": "translation", "question": "I doubt that he is right.", "options": [], "correct_answer": "Dudo que tenga razón.", "explanation": "dudar que + subjunctive: tenga." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_2",
+      "theory": {
+        "summary": "The simple future expresses what will happen, and the conditional expresses what would happen; both add their endings to the whole infinitive.",
+        "sections": [
+          {
+            "title": "Simple future",
+            "body": "Add the endings to the infinitive: hablaré, hablarás, hablará, hablaremos, hablaréis, hablarán. The endings are the same for -ar, -er and -ir verbs. It is used for predictions and promises: Mañana lloverá; Te llamaré."
+          },
+          {
+            "title": "Conditional",
+            "body": "Add -ía endings to the infinitive: hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían. It expresses hypotheticals and politeness: Me gustaría un café; Yo, en tu lugar, hablaría con él."
+          },
+          {
+            "title": "Shared irregular stems",
+            "body": "Some verbs use a modified stem for BOTH the future and the conditional: tener -> tendr-, hacer -> har-, poder -> podr-, salir -> saldr-, decir -> dir-, poner -> pondr-, venir -> vendr-, querer -> querr-, saber -> sabr-."
+          }
+        ],
+        "examples": [
+          { "target": "Mañana lloverá.", "translation": "It will rain tomorrow.", "note": "future: prediction." },
+          { "target": "Te llamaré esta noche.", "translation": "I'll call you tonight.", "note": "future: promise." },
+          { "target": "Me gustaría viajar a Japón.", "translation": "I would like to travel to Japan.", "note": "conditional: politeness." },
+          { "target": "¿Podrías ayudarme?", "translation": "Could you help me?", "note": "conditional, irregular stem podr-." },
+          { "target": "Tendremos una reunión.", "translation": "We will have a meeting.", "note": "future, irregular stem tendr-." },
+          { "target": "Yo, en tu lugar, hablaría con él.", "translation": "In your place, I would talk to him.", "note": "conditional: hypothetical." }
+        ],
+        "mistakes": [
+          { "wrong": "Yo teneré tiempo mañana.", "right": "Yo tendré tiempo mañana.", "why": "Tener uses the irregular stem tendr-: tendré." },
+          { "wrong": "¿Poderías ayudarme?", "right": "¿Podrías ayudarme?", "why": "Poder uses the irregular stem podr-: podrías." },
+          { "wrong": "Yo haceré la cena.", "right": "Yo haré la cena.", "why": "Hacer uses the irregular stem har-: haré." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Future (hablar): Mañana yo ___ con el jefe.", "options": ["A) hablo", "B) hablaré", "C) hablaría", "D) hablaba"], "correct_answer": "B", "explanation": "Simple future, yo: hablaré." },
+        { "type": "multiple_choice", "question": "Conditional (gustar): Me ___ un té, por favor.", "options": ["A) gusta", "B) gustaré", "C) gustaría", "D) gustaba"], "correct_answer": "C", "explanation": "Politeness uses the conditional: gustaría." },
+        { "type": "multiple_choice", "question": "Irregular future (tener): Nosotros ___ una fiesta.", "options": ["A) teneremos", "B) tendremos", "C) tendríamos", "D) tenemos"], "correct_answer": "B", "explanation": "Tener future stem tendr-: tendremos." },
+        { "type": "multiple_choice", "question": "Irregular conditional (poder): ¿___ tú venir mañana?", "options": ["A) Poderías", "B) Podrías", "C) Podrás", "D) Puedes"], "correct_answer": "B", "explanation": "Poder conditional stem podr-: podrías." },
+        { "type": "fill_blank", "question": "El año que viene nosotros ___ a México. (viajar, future)", "options": [], "correct_answer": "viajaremos", "explanation": "Future, nosotros: viajaremos." },
+        { "type": "fill_blank", "question": "Yo ___ la cena esta noche. (hacer, future)", "options": [], "correct_answer": "haré", "explanation": "Hacer future stem har-: haré." },
+        { "type": "fill_blank", "question": "¿Qué ___ tú en mi lugar? (hacer, conditional)", "options": [], "correct_answer": "harías", "explanation": "Hacer conditional stem har-: harías." },
+        { "type": "fill_blank", "question": "Ellos ___ a las nueve. (salir, future)", "options": [], "correct_answer": "saldrán", "explanation": "Salir future stem saldr-: saldrán." },
+        { "type": "correction", "question": "Yo teneré tiempo mañana.", "options": [], "correct_answer": "Yo tendré tiempo mañana.", "explanation": "Tener uses the future stem tendr-: tendré." },
+        { "type": "correction", "question": "¿Poderías pasarme la sal?", "options": [], "correct_answer": "¿Podrías pasarme la sal?", "explanation": "Poder uses the conditional stem podr-: podrías." },
+        { "type": "correction", "question": "Yo haceré los deberes después.", "options": [], "correct_answer": "Yo haré los deberes después.", "explanation": "Hacer uses the stem har-: haré." },
+        { "type": "correction", "question": "Mañana ellos vienerán a casa.", "options": [], "correct_answer": "Mañana ellos vendrán a casa.", "explanation": "Venir uses the future stem vendr-: vendrán." },
+        { "type": "translation", "question": "I will call you tomorrow.", "options": [], "correct_answer": "Te llamaré mañana.", "explanation": "Future, yo: llamaré." },
+        { "type": "translation", "question": "I would like a coffee.", "options": [], "correct_answer": "Me gustaría un café.", "explanation": "Conditional for politeness: gustaría." },
+        { "type": "translation", "question": "Could you help me?", "options": [], "correct_answer": "¿Podrías ayudarme?", "explanation": "Conditional, irregular podr-: podrías." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_3",
+      "theory": {
+        "summary": "The present perfect (he hablado) describes past actions connected to the present, using the present of haber plus a past participle.",
+        "sections": [
+          {
+            "title": "Forming it",
+            "body": "Use the present of haber (he, has, ha, hemos, habéis, han) + past participle. Regular participles: -ar -> -ado (hablado), -er/-ir -> -ido (comido, vivido). haber and the participle are never separated."
+          },
+          {
+            "title": "When to use it",
+            "body": "Use it for recent actions or experiences with present relevance, often with hoy, esta semana, ya, todavía no or alguna vez: Hoy he comido tarde; ¿Has estado alguna vez en Madrid?"
+          },
+          {
+            "title": "Irregular participles",
+            "body": "hacer -> hecho, decir -> dicho, ver -> visto, escribir -> escrito, poner -> puesto, volver -> vuelto, abrir -> abierto, romper -> roto. In this tense the participle never changes form: it always ends in -o."
+          }
+        ],
+        "examples": [
+          { "target": "He comido demasiado hoy.", "translation": "I've eaten too much today.", "note": "present perfect: hoy." },
+          { "target": "¿Has visto esta película?", "translation": "Have you seen this film?", "note": "irregular participle: visto." },
+          { "target": "Hemos terminado el trabajo.", "translation": "We have finished the work.", "note": "regular participle: terminado." },
+          { "target": "Todavía no han llegado.", "translation": "They haven't arrived yet.", "note": "todavía no + present perfect." },
+          { "target": "He hecho los deberes.", "translation": "I've done the homework.", "note": "irregular participle: hecho." },
+          { "target": "Nunca he estado en París.", "translation": "I've never been to Paris.", "note": "experience: nunca." }
+        ],
+        "mistakes": [
+          { "wrong": "Yo he comer demasiado.", "right": "Yo he comido demasiado.", "why": "Haber is followed by the past participle: he comido." },
+          { "wrong": "He hacido los deberes.", "right": "He hecho los deberes.", "why": "Hacer has the irregular participle hecho." },
+          { "wrong": "Ella ha llegada tarde.", "right": "Ella ha llegado tarde.", "why": "After haber, the participle stays -o and does not agree in gender: ha llegado." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Present perfect (comer): Hoy yo ___ tarde.", "options": ["A) he comido", "B) he comer", "C) ha comido", "D) he comiendo"], "correct_answer": "A", "explanation": "haber + participle: he comido." },
+        { "type": "multiple_choice", "question": "Which participle (hacer)? Nosotros hemos ___ la tarea.", "options": ["A) hacido", "B) hecho", "C) hacer", "D) haciendo"], "correct_answer": "B", "explanation": "Irregular participle: hecho." },
+        { "type": "multiple_choice", "question": "Select the correct form: ¿___ visto la noticia? (tú)", "options": ["A) Has", "B) Ha", "C) Hemos", "D) Han"], "correct_answer": "A", "explanation": "haber, tú = has: has visto." },
+        { "type": "multiple_choice", "question": "Pick the right sentence:", "options": ["A) Ella ha llegada.", "B) Ella ha llegado.", "C) Ella has llegado.", "D) Ella he llegado."], "correct_answer": "B", "explanation": "The participle stays -o: ha llegado." },
+        { "type": "fill_blank", "question": "Esta semana yo ___ mucho. (trabajar, present perfect)", "options": [], "correct_answer": "he trabajado", "explanation": "haber + participle: he trabajado." },
+        { "type": "fill_blank", "question": "¿___ tú alguna vez en Italia? (estar, present perfect)", "options": [], "correct_answer": "Has estado", "explanation": "haber, tú + estado: has estado." },
+        { "type": "fill_blank", "question": "Ellos ya ___ la verdad. (decir, present perfect)", "options": [], "correct_answer": "han dicho", "explanation": "Irregular participle dicho: han dicho." },
+        { "type": "fill_blank", "question": "Nosotros ___ la ventana. (abrir, present perfect)", "options": [], "correct_answer": "hemos abierto", "explanation": "Irregular participle abierto: hemos abierto." },
+        { "type": "correction", "question": "Yo he comer demasiado hoy.", "options": [], "correct_answer": "Yo he comido demasiado hoy.", "explanation": "Haber is followed by the past participle: he comido." },
+        { "type": "correction", "question": "He hacido los deberes.", "options": [], "correct_answer": "He hecho los deberes.", "explanation": "Hacer has the irregular participle hecho." },
+        { "type": "correction", "question": "Ella ha llegada tarde.", "options": [], "correct_answer": "Ella ha llegado tarde.", "explanation": "The participle stays -o and doesn't agree in gender: ha llegado." },
+        { "type": "correction", "question": "¿Tú ha visto mi libro?", "options": [], "correct_answer": "¿Tú has visto mi libro?", "explanation": "With tú, use has: has visto." },
+        { "type": "translation", "question": "I have eaten too much today.", "options": [], "correct_answer": "He comido demasiado hoy.", "explanation": "present perfect: he comido." },
+        { "type": "translation", "question": "Have you seen this film?", "options": [], "correct_answer": "¿Has visto esta película?", "explanation": "irregular participle visto." },
+        { "type": "translation", "question": "We have finished the work.", "options": [], "correct_answer": "Hemos terminado el trabajo.", "explanation": "haber + terminado." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_4",
+      "theory": {
+        "summary": "Relative clauses add information about a noun using connectors like que, quien and donde; commas mark whether the clause is essential or just extra.",
+        "sections": [
+          {
+            "title": "que — the all-purpose relative",
+            "body": "que refers to people or things and is by far the most common relative: El libro que leo es interesante; La mujer que vive aquí es mi vecina. It needs no accent (that belongs to the question word qué)."
+          },
+          {
+            "title": "quien / quienes and donde",
+            "body": "quien refers only to people, typically after a preposition or between commas: El amigo con quien viajo. donde refers to places: La ciudad donde vivo."
+          },
+          {
+            "title": "Restrictive vs non-restrictive",
+            "body": "Without commas, the clause defines which one (Los alumnos que estudian aprueban = only the ones who study). With commas it adds extra, non-essential information (Mi hermano, que vive en Madrid, es médico)."
+          }
+        ],
+        "examples": [
+          { "target": "El libro que estoy leyendo es bueno.", "translation": "The book (that) I'm reading is good.", "note": "que = thing." },
+          { "target": "La mujer que canta es mi tía.", "translation": "The woman who sings is my aunt.", "note": "que = person (subject)." },
+          { "target": "El amigo con quien viajo es español.", "translation": "The friend with whom I travel is Spanish.", "note": "quien after a preposition." },
+          { "target": "La casa donde nací ya no existe.", "translation": "The house where I was born no longer exists.", "note": "donde = place." },
+          { "target": "Mi coche, que es viejo, no arranca.", "translation": "My car, which is old, won't start.", "note": "non-restrictive (commas)." },
+          { "target": "Los estudiantes que estudian aprueban.", "translation": "The students who study pass.", "note": "restrictive (no commas)." }
+        ],
+        "mistakes": [
+          { "wrong": "La persona quien vive aquí es amable.", "right": "La persona que vive aquí es amable.", "why": "Without a preposition or commas, use que, not quien." },
+          { "wrong": "El libro qué leo es bueno.", "right": "El libro que leo es bueno.", "why": "The relative que carries no accent (qué with an accent is for questions)." },
+          { "wrong": "La ciudad que vivo es grande.", "right": "La ciudad donde vivo es grande.", "why": "For a place where something happens, use donde: la ciudad donde vivo." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the relative: El coche ___ compré es rojo.", "options": ["A) quien", "B) que", "C) donde", "D) cual"], "correct_answer": "B", "explanation": "que refers to a thing: el coche que compré." },
+        { "type": "multiple_choice", "question": "Which fits? La señora ___ trabaja aquí es mi jefa.", "options": ["A) que", "B) quien", "C) donde", "D) cual"], "correct_answer": "A", "explanation": "As a subject with no preposition, use que." },
+        { "type": "multiple_choice", "question": "Select the right word: El pueblo ___ nací es pequeño.", "options": ["A) que", "B) quien", "C) donde", "D) cual"], "correct_answer": "C", "explanation": "For a place, use donde: el pueblo donde nací." },
+        { "type": "multiple_choice", "question": "Pick the correct relative: El amigo con ___ hablo es médico.", "options": ["A) que", "B) quien", "C) donde", "D) cual"], "correct_answer": "B", "explanation": "After a preposition, with a person, use quien: con quien." },
+        { "type": "fill_blank", "question": "La película ___ vimos anoche fue muy larga. (relative for a thing)", "options": [], "correct_answer": "que", "explanation": "que refers to the thing (la película)." },
+        { "type": "fill_blank", "question": "Esta es la casa ___ vivo. (relative for a place)", "options": [], "correct_answer": "donde", "explanation": "donde refers to a place." },
+        { "type": "fill_blank", "question": "El profesor ___ enseña historia es muy bueno. (relative, subject)", "options": [], "correct_answer": "que", "explanation": "As a subject, use que." },
+        { "type": "fill_blank", "question": "La chica a ___ conociste ayer es mi prima. (relative, person after preposition)", "options": [], "correct_answer": "quien", "explanation": "After the preposition a, with a person, use quien." },
+        { "type": "correction", "question": "La persona quien vive aquí es amable.", "options": [], "correct_answer": "La persona que vive aquí es amable.", "explanation": "Without a preposition or commas, use que." },
+        { "type": "correction", "question": "El libro qué leo es bueno.", "options": [], "correct_answer": "El libro que leo es bueno.", "explanation": "The relative que takes no accent." },
+        { "type": "correction", "question": "La ciudad que vivo es muy grande.", "options": [], "correct_answer": "La ciudad donde vivo es muy grande.", "explanation": "For a place where you live, use donde." },
+        { "type": "correction", "question": "Los niños quienes juegan son mis hijos.", "options": [], "correct_answer": "Los niños que juegan son mis hijos.", "explanation": "As a subject with no preposition, use que, not quienes." },
+        { "type": "translation", "question": "The book that I'm reading is interesting.", "options": [], "correct_answer": "El libro que estoy leyendo es interesante.", "explanation": "que = relative for a thing." },
+        { "type": "translation", "question": "The city where I live is big.", "options": [], "correct_answer": "La ciudad donde vivo es grande.", "explanation": "donde = relative for a place." },
+        { "type": "translation", "question": "The friend with whom I travel is Spanish.", "options": [], "correct_answer": "El amigo con quien viajo es español.", "explanation": "con quien for a person after a preposition." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_5",
+      "theory": {
+        "summary": "Beyond the basic identity/state split, some adjectives change meaning with ser or estar, and ser is used to form the passive voice.",
+        "sections": [
+          {
+            "title": "Adjectives that change meaning",
+            "body": "ser listo (to be clever) vs estar listo (to be ready); ser aburrido (to be boring) vs estar aburrido (to be bored); ser rico (to be rich) vs estar rico (to taste delicious); ser malo (to be bad) vs estar malo (to be ill)."
+          },
+          {
+            "title": "estar with past participles (results)",
+            "body": "estar + past participle describes a resulting state: La puerta está cerrada (the door is closed); La carta está escrita. The participle agrees in gender and number with the subject."
+          },
+          {
+            "title": "ser in the passive voice",
+            "body": "ser + past participle (+ por + agent) forms the passive: La casa fue construida por mi abuelo. Here too the participle agrees with the subject: construida (feminine)."
+          }
+        ],
+        "examples": [
+          { "target": "Mi hijo es muy listo.", "translation": "My son is very clever.", "note": "ser listo = clever." },
+          { "target": "¿Estás listo para salir?", "translation": "Are you ready to leave?", "note": "estar listo = ready." },
+          { "target": "La película es aburrida.", "translation": "The film is boring.", "note": "ser aburrido = boring." },
+          { "target": "Estoy aburrido en casa.", "translation": "I'm bored at home.", "note": "estar aburrido = bored." },
+          { "target": "La paella está muy rica.", "translation": "The paella tastes delicious.", "note": "estar rico = tasty." },
+          { "target": "El puente fue construido en 1900.", "translation": "The bridge was built in 1900.", "note": "ser + participle = passive." }
+        ],
+        "mistakes": [
+          { "wrong": "La sopa es muy rica hoy.", "right": "La sopa está muy rica hoy.", "why": "To say food tastes delicious, use estar rico: está rica." },
+          { "wrong": "Soy aburrido en clase hoy.", "right": "Estoy aburrido en clase hoy.", "why": "To feel bored, use estar; ser aburrido means 'to be a boring person'." },
+          { "wrong": "La puerta es cerrada ahora.", "right": "La puerta está cerrada ahora.", "why": "A resulting state uses estar + participle: está cerrada." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "What does 'Mi hija es lista' mean?", "options": ["A) My daughter is ready", "B) My daughter is clever", "C) My daughter is tired", "D) My daughter is bored"], "correct_answer": "B", "explanation": "ser listo = to be clever." },
+        { "type": "multiple_choice", "question": "Which is correct (it tastes delicious)? La tarta ___ muy rica.", "options": ["A) es", "B) está", "C) ser", "D) son"], "correct_answer": "B", "explanation": "estar rico = to taste delicious." },
+        { "type": "multiple_choice", "question": "Select the right verb (ready): ¿___ listo para el examen?", "options": ["A) Eres", "B) Estás", "C) Es", "D) Sois"], "correct_answer": "B", "explanation": "estar listo = to be ready." },
+        { "type": "multiple_choice", "question": "Pick the passive form: El cuadro ___ pintado por Goya.", "options": ["A) está", "B) fue", "C) ser", "D) estuvo"], "correct_answer": "B", "explanation": "The passive uses ser: fue pintado por Goya." },
+        { "type": "fill_blank", "question": "Yo ___ aburrido porque no hay nada que hacer. (estar or ser? feeling bored)", "options": [], "correct_answer": "estoy", "explanation": "To feel bored, use estar: estoy aburrido." },
+        { "type": "fill_blank", "question": "La comida ___ riquísima esta noche. (estar or ser? tastes great)", "options": [], "correct_answer": "está", "explanation": "Food tasting great uses estar: está riquísima." },
+        { "type": "fill_blank", "question": "La puerta ya ___ cerrada. (estar or ser? resulting state)", "options": [], "correct_answer": "está", "explanation": "A resulting state uses estar: está cerrada." },
+        { "type": "fill_blank", "question": "Esa novela ___ muy aburrida. (estar or ser? it is boring)", "options": [], "correct_answer": "es", "explanation": "A boring thing uses ser: es aburrida." },
+        { "type": "correction", "question": "La sopa es muy rica hoy.", "options": [], "correct_answer": "La sopa está muy rica hoy.", "explanation": "To say food tastes delicious, use estar: está rica." },
+        { "type": "correction", "question": "Soy aburrido en clase hoy.", "options": [], "correct_answer": "Estoy aburrido en clase hoy.", "explanation": "To feel bored, use estar; ser aburrido means 'to be a boring person'." },
+        { "type": "correction", "question": "La puerta es cerrada ahora.", "options": [], "correct_answer": "La puerta está cerrada ahora.", "explanation": "A resulting state uses estar + participle: está cerrada." },
+        { "type": "correction", "question": "El libro estuvo escrito por un autor famoso.", "options": [], "correct_answer": "El libro fue escrito por un autor famoso.", "explanation": "The passive voice uses ser: fue escrito." },
+        { "type": "translation", "question": "My son is very clever.", "options": [], "correct_answer": "Mi hijo es muy listo.", "explanation": "ser listo = clever." },
+        { "type": "translation", "question": "Are you ready?", "options": [], "correct_answer": "¿Estás listo?", "explanation": "estar listo = ready." },
+        { "type": "translation", "question": "The house was built in 1950.", "options": [], "correct_answer": "La casa fue construida en 1950.", "explanation": "passive with ser: fue construida." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_6",
+      "theory": {
+        "summary": "The gerund (-ando / -iendo) combines with estar and other verbs to show actions in progress or continuing over time.",
+        "sections": [
+          {
+            "title": "Forming the gerund",
+            "body": "-ar verbs -> -ando (hablando); -er/-ir verbs -> -iendo (comiendo, viviendo). Some are irregular: leer -> leyendo, dormir -> durmiendo, pedir -> pidiendo, ir -> yendo."
+          },
+          {
+            "title": "estar + gerund (the progressive)",
+            "body": "estar + gerund describes an action happening right now: Estoy estudiando (I'm studying). Note that for habits Spanish uses the simple present, not the progressive."
+          },
+          {
+            "title": "Other verbs + gerund",
+            "body": "llevar + gerund (duration: Llevo dos años estudiando), seguir/continuar + gerund (keep doing: Sigo trabajando) and ir + gerund (gradual change: Voy aprendiendo). The gerund can also act as an adverb of manner: Salió corriendo."
+          }
+        ],
+        "examples": [
+          { "target": "Estoy leyendo un libro.", "translation": "I'm reading a book.", "note": "estar + gerund (leer -> leyendo)." },
+          { "target": "Los niños están durmiendo.", "translation": "The children are sleeping.", "note": "irregular gerund durmiendo." },
+          { "target": "Llevo tres años estudiando español.", "translation": "I've been studying Spanish for three years.", "note": "llevar + gerund." },
+          { "target": "Sigue lloviendo.", "translation": "It keeps raining.", "note": "seguir + gerund." },
+          { "target": "Salió corriendo de casa.", "translation": "He left running from home.", "note": "gerund as adverb of manner." },
+          { "target": "Voy entendiendo poco a poco.", "translation": "I'm gradually understanding.", "note": "ir + gerund (gradual)." }
+        ],
+        "mistakes": [
+          { "wrong": "Estoy estudiar ahora.", "right": "Estoy estudiando ahora.", "why": "estar is followed by the gerund: estoy estudiando." },
+          { "wrong": "Todos los días estoy desayunando a las ocho.", "right": "Todos los días desayuno a las ocho.", "why": "For habits, Spanish uses the simple present, not the progressive." },
+          { "wrong": "Los niños están dormiendo.", "right": "Los niños están durmiendo.", "why": "Dormir has the irregular gerund durmiendo (o->u)." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Form the progressive (leer): Yo estoy ___ un libro.", "options": ["A) leiendo", "B) leyendo", "C) leendo", "D) leer"], "correct_answer": "B", "explanation": "Irregular gerund: leyendo." },
+        { "type": "multiple_choice", "question": "Which is correct (dormir)? El bebé está ___.", "options": ["A) dormiendo", "B) durmiendo", "C) dormando", "D) durmando"], "correct_answer": "B", "explanation": "Irregular gerund: durmiendo." },
+        { "type": "multiple_choice", "question": "Select the right structure (duration): ___ dos horas esperando.", "options": ["A) Llevo", "B) Estoy", "C) Voy", "D) Soy"], "correct_answer": "A", "explanation": "llevar + gerund expresses duration: Llevo dos horas esperando." },
+        { "type": "multiple_choice", "question": "Pick the correct sentence (habit):", "options": ["A) Cada día estoy corriendo.", "B) Cada día corro.", "C) Cada día estoy correr.", "D) Cada día corriendo."], "correct_answer": "B", "explanation": "Habits use the simple present: cada día corro." },
+        { "type": "fill_blank", "question": "Ahora mismo nosotros estamos ___ la cena. (preparar)", "options": [], "correct_answer": "preparando", "explanation": "estar + gerund: preparando." },
+        { "type": "fill_blank", "question": "El camarero está ___ las mesas. (servir)", "options": [], "correct_answer": "sirviendo", "explanation": "Servir has the irregular gerund sirviendo (e->i)." },
+        { "type": "fill_blank", "question": "Sigo ___ en la misma empresa. (trabajar)", "options": [], "correct_answer": "trabajando", "explanation": "seguir + gerund: trabajando." },
+        { "type": "fill_blank", "question": "El niño salió ___ al ver el perro. (correr, as manner)", "options": [], "correct_answer": "corriendo", "explanation": "The gerund as an adverb of manner: salió corriendo." },
+        { "type": "correction", "question": "Estoy estudiar para el examen.", "options": [], "correct_answer": "Estoy estudiando para el examen.", "explanation": "estar is followed by the gerund: estudiando." },
+        { "type": "correction", "question": "Los niños están dormiendo.", "options": [], "correct_answer": "Los niños están durmiendo.", "explanation": "Dormir has the irregular gerund durmiendo." },
+        { "type": "correction", "question": "Todos los días estoy desayunando a las ocho.", "options": [], "correct_answer": "Todos los días desayuno a las ocho.", "explanation": "A daily habit uses the simple present: desayuno." },
+        { "type": "correction", "question": "Ella está leiendo el periódico.", "options": [], "correct_answer": "Ella está leyendo el periódico.", "explanation": "Leer has the irregular gerund leyendo." },
+        { "type": "translation", "question": "I'm reading a book.", "options": [], "correct_answer": "Estoy leyendo un libro.", "explanation": "estar + gerund: leyendo." },
+        { "type": "translation", "question": "It keeps raining.", "options": [], "correct_answer": "Sigue lloviendo.", "explanation": "seguir + gerund: lloviendo." },
+        { "type": "translation", "question": "I've been studying Spanish for two years.", "options": [], "correct_answer": "Llevo dos años estudiando español.", "explanation": "llevar + gerund for duration." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_7",
+      "theory": {
+        "summary": "The pluperfect (había hablado) describes an action that had already happened before another past event.",
+        "sections": [
+          {
+            "title": "Forming it",
+            "body": "Use the imperfect of haber (había, habías, había, habíamos, habíais, habían) + past participle: había comido, habías visto. The irregular participles are the same as in the present perfect (hecho, dicho, visto...)."
+          },
+          {
+            "title": "When to use it",
+            "body": "Use it for the 'past before the past': Cuando llegué, ellos ya habían cenado. It is common with ya, todavía no, antes and nunca."
+          },
+          {
+            "title": "Sequencing past tenses",
+            "body": "The pluperfect marks the earlier action, while the preterite or imperfect marks the later reference point: Ya había salido cuando llamaste."
+          }
+        ],
+        "examples": [
+          { "target": "Cuando llegué, ya habían comido.", "translation": "When I arrived, they had already eaten.", "note": "earlier action: habían comido." },
+          { "target": "Nunca había visto algo así.", "translation": "I had never seen anything like that.", "note": "nunca + pluperfect." },
+          { "target": "Ella ya había salido.", "translation": "She had already left.", "note": "ya + pluperfect." },
+          { "target": "No habíamos estudiado para el examen.", "translation": "We hadn't studied for the exam.", "note": "negative pluperfect." },
+          { "target": "Dijo que había perdido las llaves.", "translation": "He said he had lost the keys.", "note": "reported earlier action." },
+          { "target": "Todavía no habían llegado cuando empezó.", "translation": "They hadn't arrived yet when it started.", "note": "todavía no + pluperfect." }
+        ],
+        "mistakes": [
+          { "wrong": "Cuando llegué, ya han comido.", "right": "Cuando llegué, ya habían comido.", "why": "An action before a past event uses the pluperfect: habían comido." },
+          { "wrong": "Nunca había ver algo así.", "right": "Nunca había visto algo así.", "why": "Haber is followed by the past participle: había visto." },
+          { "wrong": "Ella habíamos salido temprano.", "right": "Ella había salido temprano.", "why": "haber must match the subject ella: había, not habíamos." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Pluperfect (comer): Cuando llegué, ellos ya ___.", "options": ["A) han comido", "B) habían comido", "C) comieron", "D) comían"], "correct_answer": "B", "explanation": "Past before the past: habían comido." },
+        { "type": "multiple_choice", "question": "Which participle (ver)? Nunca había ___ tal cosa.", "options": ["A) ver", "B) visto", "C) veído", "D) viendo"], "correct_answer": "B", "explanation": "Irregular participle: visto." },
+        { "type": "multiple_choice", "question": "Select the correct form (haber, imperfect): Nosotros no ___ estudiado.", "options": ["A) habíamos", "B) hemos", "C) habían", "D) había"], "correct_answer": "A", "explanation": "haber imperfect, nosotros: habíamos." },
+        { "type": "multiple_choice", "question": "Pick the right sentence:", "options": ["A) Ella había salido.", "B) Ella habían salido.", "C) Ella ha salido antes.", "D) Ella habíamos salido."], "correct_answer": "A", "explanation": "haber must match ella: había salido." },
+        { "type": "fill_blank", "question": "Cuando llamaste, yo ya ___ la casa. (limpiar, pluperfect)", "options": [], "correct_answer": "había limpiado", "explanation": "Past before the past: había limpiado." },
+        { "type": "fill_blank", "question": "Ellos nunca ___ en avión antes. (volar, pluperfect)", "options": [], "correct_answer": "habían volado", "explanation": "haber imperfect + participle volado: habían volado." },
+        { "type": "fill_blank", "question": "Nosotros ya ___ la verdad. (decir, pluperfect)", "options": [], "correct_answer": "habíamos dicho", "explanation": "Irregular participle dicho: habíamos dicho." },
+        { "type": "fill_blank", "question": "Ella dijo que ___ las llaves. (perder, pluperfect)", "options": [], "correct_answer": "había perdido", "explanation": "Reported earlier action: había perdido." },
+        { "type": "correction", "question": "Cuando llegué, ya han comido.", "options": [], "correct_answer": "Cuando llegué, ya habían comido.", "explanation": "An action before a past event uses the pluperfect: habían comido." },
+        { "type": "correction", "question": "Nunca había ver algo así.", "options": [], "correct_answer": "Nunca había visto algo así.", "explanation": "Haber is followed by the past participle: había visto." },
+        { "type": "correction", "question": "Ella habíamos salido temprano.", "options": [], "correct_answer": "Ella había salido temprano.", "explanation": "haber must match the subject ella: había." },
+        { "type": "correction", "question": "Yo ya habían terminado el trabajo.", "options": [], "correct_answer": "Yo ya había terminado el trabajo.", "explanation": "With yo, use había, not habían." },
+        { "type": "translation", "question": "When I arrived, they had already eaten.", "options": [], "correct_answer": "Cuando llegué, ya habían comido.", "explanation": "pluperfect: habían comido." },
+        { "type": "translation", "question": "I had never seen that.", "options": [], "correct_answer": "Nunca había visto eso.", "explanation": "nunca + pluperfect (visto)." },
+        { "type": "translation", "question": "She had already left.", "options": [], "correct_answer": "Ella ya había salido.", "explanation": "ya + pluperfect: había salido." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_8",
+      "theory": {
+        "summary": "The impersonal and passive se uses se + a third-person verb to talk about general actions without saying who does them.",
+        "sections": [
+          {
+            "title": "Impersonal se",
+            "body": "se + a third-person singular verb makes a general statement ('one / you / people'): Aquí se vive bien; Se dice que va a llover; ¿Cómo se dice esto en español?"
+          },
+          {
+            "title": "Passive se",
+            "body": "se + a verb that agrees with the thing: singular with a singular noun, plural with a plural noun: Se vende casa; Se venden casas; Se habla español."
+          },
+          {
+            "title": "Contrast with reflexive se",
+            "body": "Reflexive se refers back to a subject acting on itself (Ella se lava), while impersonal/passive se has no specific doer (Se come bien aquí)."
+          }
+        ],
+        "examples": [
+          { "target": "Aquí se vive muy bien.", "translation": "One lives very well here.", "note": "impersonal se." },
+          { "target": "Se dice que es difícil.", "translation": "People say it's difficult.", "note": "impersonal se (se dice)." },
+          { "target": "Se vende coche.", "translation": "Car for sale.", "note": "passive se, singular." },
+          { "target": "Se venden pisos.", "translation": "Flats for sale.", "note": "passive se, plural (venden)." },
+          { "target": "Se habla español aquí.", "translation": "Spanish is spoken here.", "note": "passive se." },
+          { "target": "¿Cómo se dice esto en español?", "translation": "How do you say this in Spanish?", "note": "impersonal se." }
+        ],
+        "mistakes": [
+          { "wrong": "Se vende pisos en esta zona.", "right": "Se venden pisos en esta zona.", "why": "With a plural noun, the passive se verb is plural: se venden pisos." },
+          { "wrong": "Aquí vive bien.", "right": "Aquí se vive bien.", "why": "An impersonal statement needs se: se vive bien." },
+          { "wrong": "Se necesita dos camareros.", "right": "Se necesitan dos camareros.", "why": "With a plural noun, the verb is plural: se necesitan." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the correct form (passive se): Se ___ español en México.", "options": ["A) habla", "B) hablan", "C) hablas", "D) hablo"], "correct_answer": "A", "explanation": "español is singular: se habla." },
+        { "type": "multiple_choice", "question": "Which agrees? Se ___ apartamentos nuevos.", "options": ["A) vende", "B) venden", "C) vendes", "D) vendo"], "correct_answer": "B", "explanation": "apartamentos is plural: se venden." },
+        { "type": "multiple_choice", "question": "Select the impersonal se: En España ___ cena tarde.", "options": ["A) se", "B) le", "C) lo", "D) nos"], "correct_answer": "A", "explanation": "Impersonal se: se cena tarde." },
+        { "type": "multiple_choice", "question": "Pick the correct sentence:", "options": ["A) Se necesita camareros.", "B) Se necesitan camareros.", "C) Se necesitamos camareros.", "D) Necesita camareros se."], "correct_answer": "B", "explanation": "With a plural noun, the verb is plural: se necesitan camareros." },
+        { "type": "fill_blank", "question": "Aquí se ___ muy bien. (comer, impersonal se)", "options": [], "correct_answer": "come", "explanation": "Impersonal se + singular verb: se come." },
+        { "type": "fill_blank", "question": "Se ___ muchos libros en esa tienda. (vender, passive se)", "options": [], "correct_answer": "venden", "explanation": "libros is plural: se venden." },
+        { "type": "fill_blank", "question": "¿Cómo se ___ esta palabra? (escribir, impersonal se)", "options": [], "correct_answer": "escribe", "explanation": "Singular idea: se escribe." },
+        { "type": "fill_blank", "question": "En este país se ___ tres idiomas. (hablar, passive se)", "options": [], "correct_answer": "hablan", "explanation": "tres idiomas is plural: se hablan." },
+        { "type": "correction", "question": "Se vende pisos en esta zona.", "options": [], "correct_answer": "Se venden pisos en esta zona.", "explanation": "With a plural noun, the verb is plural: se venden." },
+        { "type": "correction", "question": "Aquí vive bien.", "options": [], "correct_answer": "Aquí se vive bien.", "explanation": "An impersonal statement needs se: se vive bien." },
+        { "type": "correction", "question": "Se necesita dos camareros.", "options": [], "correct_answer": "Se necesitan dos camareros.", "explanation": "dos camareros is plural: se necesitan." },
+        { "type": "correction", "question": "Se busca empleados nuevos.", "options": [], "correct_answer": "Se buscan empleados nuevos.", "explanation": "empleados is plural: se buscan." },
+        { "type": "translation", "question": "Spanish is spoken here.", "options": [], "correct_answer": "Aquí se habla español.", "explanation": "passive se, singular: se habla." },
+        { "type": "translation", "question": "Flats are sold here.", "options": [], "correct_answer": "Aquí se venden pisos.", "explanation": "passive se, plural: se venden." },
+        { "type": "translation", "question": "One lives well here.", "options": [], "correct_answer": "Aquí se vive bien.", "explanation": "impersonal se: se vive." }
+      ]
+    },
+    {
+      "topic_id": "es_b1_9",
+      "theory": {
+        "summary": "Time conjunctions like cuando take the subjunctive for future events but the indicative for past or habitual ones, and aunque uses the subjunctive for uncertainty.",
+        "sections": [
+          {
+            "title": "cuando and other time conjunctions",
+            "body": "cuando, mientras, hasta que and en cuanto take the subjunctive for a future, not-yet-realised action (Cuando llegues, llámame) but the indicative for past or habitual actions (Cuando llegué, te llamé; Cuando era niño, jugaba)."
+          },
+          {
+            "title": "antes de que",
+            "body": "antes de que always takes the subjunctive: Antes de que salgas, cierra la ventana. When the subject is the same, use antes de + infinitive instead: antes de salir."
+          },
+          {
+            "title": "aunque (although / even if)",
+            "body": "Use the subjunctive when the outcome is uncertain or hypothetical (Aunque llueva, saldré = even if it rains) and the indicative when the fact is acknowledged (Aunque llueve, salgo = although it's raining)."
+          }
+        ],
+        "examples": [
+          { "target": "Cuando llegues, llámame.", "translation": "When you arrive, call me.", "note": "future -> subjunctive: llegues." },
+          { "target": "Cuando era niño, jugaba mucho.", "translation": "When I was a child, I played a lot.", "note": "past/habit -> indicative." },
+          { "target": "En cuanto termine, te aviso.", "translation": "As soon as I finish, I'll let you know.", "note": "future -> subjunctive: termine." },
+          { "target": "Antes de que salgas, cierra la puerta.", "translation": "Before you leave, close the door.", "note": "antes de que + subjunctive." },
+          { "target": "Aunque llueva, iremos al parque.", "translation": "Even if it rains, we'll go to the park.", "note": "uncertain -> subjunctive: llueva." },
+          { "target": "Aunque está cansado, sigue trabajando.", "translation": "Although he's tired, he keeps working.", "note": "acknowledged fact -> indicative." }
+        ],
+        "mistakes": [
+          { "wrong": "Cuando llegas a casa esta noche, llámame.", "right": "Cuando llegues a casa esta noche, llámame.", "why": "A future, not-yet-realised action after cuando uses the subjunctive: llegues." },
+          { "wrong": "Antes de que sales, apaga la luz.", "right": "Antes de que salgas, apaga la luz.", "why": "antes de que always takes the subjunctive: salgas." },
+          { "wrong": "Aunque llueve mañana, saldré.", "right": "Aunque llueva mañana, saldré.", "why": "For an uncertain future event, aunque takes the subjunctive: llueva." }
+        ]
+      },
+      "exercises": [
+        { "type": "multiple_choice", "question": "Choose the correct form (future): Cuando ___ a casa, llámame.", "options": ["A) llegas", "B) llegues", "C) llegaste", "D) llegabas"], "correct_answer": "B", "explanation": "A future action after cuando uses the subjunctive: llegues." },
+        { "type": "multiple_choice", "question": "Which is correct (past habit)? Cuando ___ joven, viajaba mucho.", "options": ["A) sea", "B) era", "C) fuera", "D) seré"], "correct_answer": "B", "explanation": "A past habit uses the indicative imperfect: era." },
+        { "type": "multiple_choice", "question": "Select the right verb (salir, tú): Antes de que ___, cierra la ventana.", "options": ["A) sales", "B) salgas", "C) saliste", "D) salías"], "correct_answer": "B", "explanation": "antes de que always takes the subjunctive: salgas." },
+        { "type": "multiple_choice", "question": "Pick the correct form (llover, uncertain): Aunque ___ mañana, iremos de excursión.", "options": ["A) llueve", "B) llueva", "C) llovía", "D) llovió"], "correct_answer": "B", "explanation": "An uncertain future event after aunque uses the subjunctive: llueva." },
+        { "type": "fill_blank", "question": "En cuanto ___ el trabajo, te llamo. (terminar, yo, future)", "options": [], "correct_answer": "termine", "explanation": "A future action uses the subjunctive: termine." },
+        { "type": "fill_blank", "question": "Cuando ___ pequeño, vivía en el campo. (ser, yo, past habit)", "options": [], "correct_answer": "era", "explanation": "A past habit uses the indicative: era." },
+        { "type": "fill_blank", "question": "Antes de que ___ la película, compremos palomitas. (empezar, future)", "options": [], "correct_answer": "empiece", "explanation": "antes de que + subjunctive: empiece." },
+        { "type": "fill_blank", "question": "Aunque ___ cansado, voy a salir esta noche. (estar, yo, acknowledged fact)", "options": [], "correct_answer": "estoy", "explanation": "An acknowledged fact after aunque uses the indicative: estoy." },
+        { "type": "correction", "question": "Cuando llegas a casa esta noche, llámame.", "options": [], "correct_answer": "Cuando llegues a casa esta noche, llámame.", "explanation": "A future action after cuando uses the subjunctive: llegues." },
+        { "type": "correction", "question": "Antes de que sales, apaga la luz.", "options": [], "correct_answer": "Antes de que salgas, apaga la luz.", "explanation": "antes de que always takes the subjunctive: salgas." },
+        { "type": "correction", "question": "Te avisaré en cuanto llego.", "options": [], "correct_answer": "Te avisaré en cuanto llegue.", "explanation": "A future action uses the subjunctive: llegue." },
+        { "type": "correction", "question": "Cuando fuera niño, jugaba en la calle.", "options": [], "correct_answer": "Cuando era niño, jugaba en la calle.", "explanation": "A past habit uses the indicative imperfect: era." },
+        { "type": "translation", "question": "When you arrive, call me.", "options": [], "correct_answer": "Cuando llegues, llámame.", "explanation": "future after cuando -> subjunctive: llegues." },
+        { "type": "translation", "question": "As soon as I finish, I'll let you know.", "options": [], "correct_answer": "En cuanto termine, te aviso.", "explanation": "future -> subjunctive: termine." },
+        { "type": "translation", "question": "Even if it rains, we'll go out.", "options": [], "correct_answer": "Aunque llueva, saldremos.", "explanation": "uncertain future after aunque -> subjunctive: llueva." }
+      ]
+    }
+  ]
+}
