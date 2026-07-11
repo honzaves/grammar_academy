@@ -9,7 +9,7 @@ def test_mlx_config_defaults(monkeypatch):
     importlib.reload(config)
     assert config.LLM_BACKEND == "mlx"
     assert config.MLX_MODEL == "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8"
-    assert config.MLX_MAX_TOKENS == 8000
+    assert config.MLX_MAX_TOKENS == 24000
 
 
 def test_mlx_config_env_override(monkeypatch):

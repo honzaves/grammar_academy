@@ -195,7 +195,7 @@ async def call_mlx(prompt: str, model: str | None, system: str | None = None,
     repo_id = model if (model and "/" in model) else config.MLX_MODEL
     if system is None:
         system = _DEFAULT_SYSTEM
-    max_tokens = config.MLX_MAX_TOKENS if (num_predict is None or num_predict < 0) else num_predict
+    max_tokens = config.MLX_MAX_TOKENS if (num_predict is None or num_predict <= 0) else num_predict
     loop = asyncio.get_running_loop()
     return await loop.run_in_executor(
         _MLX_THREAD, _generate_on_mlx_thread, repo_id, system, prompt, max_tokens

@@ -50,7 +50,7 @@ All tests are self-contained:
 | `POOL_TARGET` | `15` | Target number of cached exercises per topic |
 | `LLM_BACKEND` | `mlx` | LLM backend: `mlx` (in-process, Apple silicon) or `ollama` (HTTP) |
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
-| `MLX_MAX_TOKENS` | `8000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
+| `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 
 ## Architecture overview
 
