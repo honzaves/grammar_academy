@@ -6,6 +6,9 @@ DB_PATH       = os.getenv("DB_PATH",       "course.db")
 POOL_TARGET    = int(os.getenv("POOL_TARGET",    "15"))
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "3000"))
 OLLAMA_RETRIES = int(os.getenv("OLLAMA_RETRIES",   "2"))
+LLM_BACKEND    = os.getenv("LLM_BACKEND", "mlx")
+MLX_MODEL      = os.getenv("MLX_MODEL", "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8")
+MLX_MAX_TOKENS = int(os.getenv("MLX_MAX_TOKENS", "8000"))
 
 LANG_NAMES = {
     "es": "Spanish",
