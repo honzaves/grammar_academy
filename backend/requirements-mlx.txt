@@ -1,0 +1,4 @@
+# Apple-silicon only. Install on top of requirements.txt for LLM_BACKEND=mlx:
+#   pip install -r requirements-mlx.txt
+mlx-lm>=0.31
+mlx-vlm>=0.6.1

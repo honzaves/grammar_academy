@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NATIVE_LANGS, ALL_TYPES, LANGS } from "../constants";
+import { NATIVE_LANGS, ALL_TYPES, LANGS, MLX_MODELS } from "../constants";
 
 export default function SettingsView({ cfg, onSave, onCancel, cacheStats }) {
   const [draft, setDraft] = useState({ ...cfg });
@@ -16,9 +16,10 @@ export default function SettingsView({ cfg, onSave, onCancel, cacheStats }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div>
           <label style={{ fontSize: 13, color: "var(--dim)", display: "block", marginBottom: 6 }}>Model</label>
-          <input value={draft.model} onChange={e => setDraft(d => ({ ...d, model: e.target.value }))}
-            placeholder="e.g. gemma3:27b, llama3.1:8b" />
-          <p style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>Any model you have pulled in Ollama.</p>
+          <select value={draft.model} onChange={e => setDraft(d => ({ ...d, model: e.target.value }))}>
+            {MLX_MODELS.map(m => (<option key={m} value={m}>{m}</option>))}
+          </select>
+          <p style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>Model for the mlx-lm backend (switching reloads the model).</p>
         </div>
 
         <div>

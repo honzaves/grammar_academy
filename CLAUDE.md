@@ -48,6 +48,9 @@ All tests are self-contained:
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (overridable per-request) |
 | `DB_PATH` | `course.db` | SQLite file path |
 | `POOL_TARGET` | `15` | Target number of cached exercises per topic |
+| `LLM_BACKEND` | `mlx` | LLM backend: `mlx` (in-process, Apple silicon) or `ollama` (HTTP) |
+| `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
+| `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 
 ## Architecture overview
 
@@ -117,6 +120,8 @@ grammar_academy/
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
+
+**LLM backend.** `LLM_BACKEND` selects the generation backend. `ollama` uses the HTTP path in `ollama_client.py`. `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon — install `backend/requirements-mlx.txt`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. `call_ollama` dispatches to `call_mlx` when `LLM_BACKEND=mlx`, so all callers and tests are unchanged; the mlx path returns the same raw string.
 
 ## API reference
 

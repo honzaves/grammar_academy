@@ -142,9 +142,10 @@ describe("Settings view", () => {
     await waitFor(() => screen.getByRole("heading", { name: /Settings/i }));
   }
 
-  it("shows model input field", async () => {
+  it("shows model dropdown with the mlx models", async () => {
     await openSettings();
-    expect(screen.getByPlaceholderText(/gemma3:27b/i)).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /gemma-4-26B-A4B-it-qat-mxfp8/i })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: /gemma-4-31B-it-qat-8bit/i })).toBeInTheDocument();
   });
 
   it("shows all four exercise type chips", async () => {

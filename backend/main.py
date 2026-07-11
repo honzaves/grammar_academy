@@ -505,7 +505,9 @@ class SettingsPayload(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "model": DEFAULT_MODEL, "ollama": OLLAMA_URL}
+    active_model = config.MLX_MODEL if config.LLM_BACKEND == "mlx" else DEFAULT_MODEL
+    return {"status": "ok", "backend": config.LLM_BACKEND,
+            "model": active_model, "ollama": OLLAMA_URL}
 
 
 @app.post("/api/theory")
