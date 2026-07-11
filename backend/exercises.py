@@ -4,7 +4,7 @@ import re
 
 from database import get_db
 from duplicate import is_near_duplicate
-from ollama_client import call_ollama, _pool_lock
+from llm import generate, _pool_lock
 
 
 def build_exercise_prompt(lang_name, level, topic_title, topic_desc, ex_type, native_lang,
@@ -85,7 +85,7 @@ async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic
         existing_questions=existing_questions,
     )
     try:
-        raw = await call_ollama(prompt, model)
+        raw = await generate(prompt, model)
         match = re.search(r"\{[\s\S]*\}", raw)
         if not match:
             print(f"[exercise] No JSON in output: {raw[:200]}")

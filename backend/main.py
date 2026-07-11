@@ -5,7 +5,7 @@ import random
 import re
 import sqlite3
 import traceback
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime
 from typing import List, Optional
 
@@ -26,11 +26,45 @@ log = logging.getLogger("course")
 
 import config
 from config import OLLAMA_URL, DEFAULT_MODEL, POOL_TARGET
-from ollama_client import call_ollama, _pool_lock
+from llm import generate_json, _pool_lock
+
+# ── Backend readiness (hard fail at startup) ──────────────────────────────────
+
+async def _validate_backend_at_startup() -> None:
+    """Verify the selected LLM backend is available; raise to abort boot if not."""
+    backend = config.LLM_BACKEND
+    if backend == "mlx":
+        log.info("[startup] LLM_BACKEND=mlx — loading %s (this may take a few seconds)…",
+                 config.MLX_MODEL)
+        import mlx_client
+        try:
+            await mlx_client.preload()
+        except Exception as exc:
+            raise RuntimeError(f"mlx backend unavailable at startup: {exc}") from exc
+        log.info("[startup] mlx model loaded — backend ready")
+    elif backend == "ollama":
+        base = OLLAMA_URL.split("/api/")[0]
+        log.info("[startup] LLM_BACKEND=ollama — checking server at %s …", base)
+        import httpx
+        try:
+            async with httpx.AsyncClient(timeout=5) as client:
+                (await client.get(base)).raise_for_status()
+        except Exception as exc:
+            raise RuntimeError(f"ollama backend unreachable at {base}: {exc}") from exc
+        log.info("[startup] ollama reachable — backend ready")
+    else:
+        raise RuntimeError(f"Invalid LLM_BACKEND={backend!r} — expected 'mlx' or 'ollama'")
+
+
+@asynccontextmanager
+async def lifespan(app: "FastAPI"):
+    await _validate_backend_at_startup()
+    yield
+
 
 # ── App ───────────────────────────────────────────────────────────────────────
 
-app = FastAPI(title="Language Course API")
+app = FastAPI(title="Language Course API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 # ── Database ──────────────────────────────────────────────────────────────────
@@ -164,15 +198,16 @@ Student's native language: {native_lang}
 Topic: {topic_title}
 Description: {topic_desc}
 
-Write a DETAILED, THOROUGH lesson — aim for at least 2000 words total. Be comprehensive and educational.
+Write a LONG, DETAILED, THOROUGH lesson — aim for at least 2500 words total. Write like a chapter of a grammar textbook: never terse. Explain the reasoning behind every rule, spell out patterns step by step, and illustrate each point with {lang_name} examples. Whenever a point covers a SET of situations, uses, triggers, or exceptions, lay them out as a bulleted list rather than burying them in a paragraph.
 
 Return ONLY a valid JSON object (no markdown, no text outside JSON):
 {{
-  "summary": "3-4 sentences: what the rule is, why it matters, and when it applies — in {native_lang}",
+  "summary": "4-5 sentences in {native_lang}: what the rule is, why it matters, when it applies, and how it compares to {native_lang}",
   "sections": [
     {{
       "title": "Section title in {native_lang}",
-      "body": "Comprehensive explanation (150+ words). Include {lang_name} examples inline with translations in (parentheses). Cover rules, patterns, exceptions, and nuances. Write in {native_lang}."
+      "body": "In-depth explanation (200+ words) in {native_lang}. Explain the rule fully — reasoning, patterns, exceptions, and nuances. Include {lang_name} examples inline with translations in (parentheses).",
+      "bullets": ["A situation or case — short explanation with a {lang_name} example (translation in {native_lang})", "Another situation — ..."]
     }}
   ],
   "examples": [
@@ -192,12 +227,13 @@ Return ONLY a valid JSON object (no markdown, no text outside JSON):
 }}
 
 Requirements:
-- sections: 5-8 sections covering as many as are relevant: (1) what the rule is and why it exists, (2) formation / conjugation patterns, (3) when and how to use it, (4) common patterns and collocations, (5) exceptions and irregular cases, (6) comparison with similar structures, (7) register / formality notes, (8) advanced usage at {level} level.
-- examples: 12-18 varied examples showing different contexts, registers, sentence positions, and edge cases.
-- mistakes: 5-8 typical learner errors at {level} level with thorough, detailed explanations.
-- All explanatory text (summary, body, translation, note, why) must be in {native_lang}.
+- sections: 6-9 sections, each with a substantial 200+ word body. Cover as many as are relevant: (1) what the rule is and why it exists, (2) formation / conjugation patterns, (3) when and how to use it, (4) common patterns and collocations, (5) exceptions and irregular cases, (6) comparison with similar structures, (7) register / formality notes, (8) comparison with {native_lang}, (9) advanced usage at {level} level.
+- bullets: whenever a section enumerates a set of situations, uses, triggers, exceptions, or cases, ALSO provide them as a "bullets" array — one entry per situation, each a short point with a {lang_name} example and its ({native_lang}) translation. Prefer bullets over cramming such lists into the body. For purely narrative sections, use an empty array: "bullets": [].
+- examples: 15-25 varied examples showing different contexts, registers, tenses, sentence positions, and edge cases.
+- mistakes: 6-10 typical learner errors at {level} level with thorough, detailed explanations.
+- All explanatory text (summary, body, bullets, translation, note, why) must be in {native_lang}, apart from the {lang_name} example fragments.
 - All {lang_name} sentences (target, wrong, right, and inline examples) must be in {lang_name}.
-- Be thorough — students use this as a comprehensive grammar reference.
+- Be exhaustive and pedagogical — students use this as their primary grammar reference.
 """
 
 async def get_or_generate_theory(lang, lang_name, level, topic_id, topic_title, topic_desc, native_lang, model):
@@ -214,32 +250,14 @@ async def get_or_generate_theory(lang, lang_name, level, topic_id, topic_title, 
         log.info("[theory] cache hit for %s/%s (%s)", lang, topic_id, native_lang)
         return {"source": "cache", **json.loads(row["content"])}
 
-    log.info("[theory] cache miss — generating via Ollama")
+    log.info("[theory] cache miss — generating via %s", config.LLM_BACKEND)
 
     # ── Build prompt ──────────────────────────────────────────────────────────
     prompt = build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang)
     log.debug("[theory] prompt length=%d chars", len(prompt))
 
-    # ── Call Ollama — unlimited token generation so long responses aren't truncated
-    raw = await call_ollama(prompt, model, num_predict=-1)
-    log.debug("[theory] raw response length=%d", len(raw))
-    log.debug("[theory] raw response preview: %r", raw[:400])
-
-    # ── Parse JSON ────────────────────────────────────────────────────────────
-    match = re.search(r"\{[\s\S]*\}", raw)
-    if not match:
-        log.error("[theory] No JSON object found in Ollama response. Full raw:\n%s", raw)
-        raise ValueError(f"Model returned no JSON. Full response was: {raw[:500]}")
-
-    json_str = match.group()
-    log.debug("[theory] extracted JSON length=%d", len(json_str))
-
-    try:
-        data = json.loads(json_str)
-    except json.JSONDecodeError as exc:
-        log.error("[theory] JSON parse failed: %s", exc)
-        log.error("[theory] Offending JSON (first 500 chars): %r", json_str[:500])
-        raise ValueError(f"JSON parse error: {exc} — raw JSON was: {json_str[:300]}")
+    # ── Generate + parse (unlimited tokens; retried on failure by generate_json) ──
+    data = await generate_json(prompt, model, num_predict=-1)
 
     # ── Validate expected keys ─────────────────────────────────────────────
     missing = [k for k in ("summary", "sections", "examples", "mistakes") if k not in data]
@@ -363,18 +381,7 @@ async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic
         existing_questions=existing_questions, scenario=scenario,
     )
     try:
-        raw = await call_ollama(prompt, model)
-
-        match = re.search(r"\{[\s\S]*\}", raw)
-        if not match:
-            log.warning("[exercise] No JSON in response. Raw: %r", raw[:300])
-            return None
-
-        try:
-            data = json.loads(match.group())
-        except json.JSONDecodeError as exc:
-            log.warning("[exercise] JSON parse error: %s — snippet: %r", exc, match.group()[:200])
-            return None
+        data = await generate_json(prompt, model)
 
         if not data.get("question") or not data.get("correct_answer"):
             log.warning("[exercise] Missing required fields. Got keys: %s", list(data.keys()))
@@ -597,7 +604,7 @@ async def get_exercise(req: ExerciseRequest, background_tasks: BackgroundTasks):
         existing_questions=existing_questions,
     )
     if not data:
-        raise HTTPException(500, "Ollama failed to produce a valid exercise. Is it running?")
+        raise HTTPException(500, f"The {config.LLM_BACKEND} backend failed to produce a valid exercise.")
     return {"source": "live", "pool_size": pool_size, **data}
 
 

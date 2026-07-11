@@ -2,7 +2,7 @@ import json
 import re
 
 from database import get_db
-from ollama_client import call_ollama
+from llm import generate
 
 MAX_RETRIES = 3          # how many times to ask the model before giving up
 REQUIRED_KEYS = {"summary", "sections", "examples", "mistakes"}
@@ -106,7 +106,7 @@ async def get_or_generate_theory(lang, lang_name, level, topic_id, topic_title,
 
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            raw = await call_ollama(prompt, model)
+            raw = await generate(prompt, model)
         except Exception as exc:
             last_error = f"Ollama request failed (attempt {attempt}): {exc}"
             print(f"[theory] {last_error}")

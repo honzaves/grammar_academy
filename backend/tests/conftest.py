@@ -29,7 +29,8 @@ def client(monkeypatch, tmp_path):
     • Uses a temp SQLite file so tests never share state.
     • Monkeypatches DB_PATH on the config module so database.py picks it up
       (database.py reads config.DB_PATH lazily, not at import time).
-    • Patches call_ollama everywhere it is imported to avoid real HTTP calls.
+    • Patches the llm generation entry points (generate_json / generate) so no
+      real backend is ever called.
     """
     import sys
 
@@ -37,7 +38,7 @@ def client(monkeypatch, tmp_path):
     for mod_name in list(sys.modules.keys()):
         if mod_name in (
             "main", "config", "database", "duplicate",
-            "ollama_client", "theory", "exercises", "models",
+            "llm", "ollama_client", "theory", "exercises", "models",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
         ):
@@ -55,20 +56,28 @@ def client(monkeypatch, tmp_path):
     import exercises as exercises_mod
     import main as app_module
 
-    # ── fake Ollama that never hits the network ───────────────────────────────
-    async def _fake_ollama(prompt, model, **kwargs):
+    # ── fakes that never hit a real backend ───────────────────────────────────
+    def _theory_or_exercise(prompt):
         # theory prompts describe grammar lessons
         if "grammar teacher" in prompt.lower() or "native language" in prompt.lower():
-            return json.dumps({
+            return {
                 "summary": "Test summary.",
                 "sections": [{"title": "Sec", "body": "Body text."}],
                 "examples": [{"target": "Ich bin.", "translation": "I am.", "note": ""}],
                 "mistakes": [{"wrong": "X", "right": "Y", "why": "Because."}],
-            })
-        return _make_exercise_json()
+            }
+        return json.loads(_make_exercise_json())
 
-    monkeypatch.setattr(app_module,    "call_ollama", _fake_ollama)
-    monkeypatch.setattr(theory_mod,    "call_ollama", _fake_ollama)
-    monkeypatch.setattr(exercises_mod, "call_ollama", _fake_ollama)
+    # main.py uses llm.generate_json (returns a parsed dict)
+    async def _fake_generate_json(prompt, model, **kwargs):
+        return _theory_or_exercise(prompt)
+
+    # the dormant theory.py / exercises.py modules use llm.generate (raw string)
+    async def _fake_generate(prompt, model, **kwargs):
+        return json.dumps(_theory_or_exercise(prompt))
+
+    monkeypatch.setattr(app_module,    "generate_json", _fake_generate_json)
+    monkeypatch.setattr(theory_mod,    "generate",      _fake_generate)
+    monkeypatch.setattr(exercises_mod, "generate",      _fake_generate)
 
     return TestClient(app_module.app)

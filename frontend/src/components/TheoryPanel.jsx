@@ -63,6 +63,13 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
               <div key={i}>
                 <h3 style={{ fontSize: 14, fontWeight: 600, color: "var(--gold)", marginBottom: 8, letterSpacing: ".02em" }}>{s.title}</h3>
                 <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--dim)" }}>{s.body}</p>
+                {s.bullets?.length > 0 && (
+                  <ul style={{ margin: "8px 0 0", paddingLeft: 20, display: "flex", flexDirection: "column", gap: 5 }}>
+                    {s.bullets.map((b, j) => (
+                      <li key={j} style={{ fontSize: 14, lineHeight: 1.7, color: "var(--dim)" }}>{b}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
 

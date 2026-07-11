@@ -35,7 +35,7 @@ npm test                           # alias for: vitest run
 ```
 
 All tests are self-contained:
-- Backend tests use a temp SQLite file per test and mock `call_ollama` so Ollama never needs to be running.
+- Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
 **Current test counts: 61 backend, 49 frontend (110 total). All must pass before merging.**
@@ -49,6 +49,7 @@ All tests are self-contained:
 | `DB_PATH` | `course.db` | SQLite file path |
 | `POOL_TARGET` | `15` | Target number of cached exercises per topic |
 | `LLM_BACKEND` | `mlx` | LLM backend: `mlx` (in-process, Apple silicon) or `ollama` (HTTP) |
+| `LLM_RETRIES` | `2` | Generation retries on runtime failure (both backends → up to 3 attempts) |
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 
@@ -61,7 +62,8 @@ grammar_academy/
 │   ├── config.py            # Env vars + LANG_NAMES map
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
-│   ├── ollama_client.py     # call_ollama() HTTP helper + per-topic asyncio locks
+│   ├── llm.py               # Backend-agnostic generate()/generate_json() — retry + dispatch + pool locks
+│   ├── ollama_client.py     # Ollama HTTP backend: call_ollama_http() (one round-trip)
 │   ├── theory.py            # build_theory_prompt() + get_or_generate_theory() with retry
 │   ├── exercises.py         # build_exercise_prompt() + generate_exercise() + fill_pool()
 │   ├── models.py            # All Pydantic request/response models
@@ -121,7 +123,7 @@ grammar_academy/
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
 
-**LLM backend.** `LLM_BACKEND` selects the generation backend. `ollama` uses the HTTP path in `ollama_client.py`. `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon — install `backend/requirements-mlx.txt`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. `call_ollama` dispatches to `call_mlx` when `LLM_BACKEND=mlx`, so all callers and tests are unchanged; the mlx path returns the same raw string.
+**LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: loads `MLX_MODEL` up front — ~7s and ~16GB resident, and `uvicorn --reload` reloads it each restart; ollama: pings the server). At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 
 ## API reference
 
@@ -169,7 +171,7 @@ npx vitest run src/__tests__/App.test.jsx
 ## Gotchas
 
 - `database.py` and `main.py` both read `config.DB_PATH` lazily (via the module reference, not a cached import-time value) so that test monkeypatching of the env var works correctly. Never change these to `from config import DB_PATH` — that would cache the value at import time and break tests.
-- `call_ollama` must be patched in **both** `theory` and `exercises` modules (not just `main`) when mocking in tests — the conftest does this already.
+- The `llm` generation functions must be patched in the modules that imported them: `main.generate_json` (live), plus `theory.generate` / `exercises.generate` (dormant duplicates) — the conftest does this already.
 - The DB-level `UNIQUE` index on `exercises(lang, topic_id, question)` means `INSERT OR IGNORE` silently discards exact duplicates. `cursor.lastrowid == 0` after such an insert signals the row was dropped.
 - `fill_pool()` is always called as a FastAPI `BackgroundTask` — it must not be awaited inline or it will block the response.
 - The frontend's `seenIds` list is passed as `exclude_ids` in each exercise request to avoid repeating questions within a single session. It is reset when a new session starts.

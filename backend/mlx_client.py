@@ -200,3 +200,14 @@ async def call_mlx(prompt: str, model: str | None, system: str | None = None,
     return await loop.run_in_executor(
         _MLX_THREAD, _generate_on_mlx_thread, repo_id, system, prompt, max_tokens
     )
+
+
+async def preload() -> None:
+    """Load config.MLX_MODEL on the mlx thread now, for startup readiness.
+
+    Propagates the load error (MlxError or the underlying failure) so the app
+    can hard-fail at startup instead of on the first request. The load runs on
+    _MLX_THREAD so the GPU stream is created where generation later runs.
+    """
+    loop = asyncio.get_running_loop()
+    await loop.run_in_executor(_MLX_THREAD, _get_runtime, config.MLX_MODEL)
