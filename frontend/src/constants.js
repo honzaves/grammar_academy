@@ -1,4 +1,8 @@
-export const DEFAULT_MODEL = "gemma4:31b";
+export const MLX_MODELS = [
+  "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8",
+  "mlx-community/gemma-4-31B-it-qat-8bit",
+];
+export const DEFAULT_MODEL = MLX_MODELS[0];
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
