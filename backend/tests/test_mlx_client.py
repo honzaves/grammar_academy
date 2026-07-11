@@ -98,3 +98,32 @@ def test_loader_failure_normalized_to_mlxerror(monkeypatch):
     monkeypatch.setattr(mlx_client, "_load_runtime", boom)
     with pytest.raises(mlx_client.MlxError):
         asyncio.run(mlx_client.call_mlx("hi", "mlx-community/a"))
+
+
+def test_call_ollama_dispatches_to_mlx(monkeypatch):
+    import config as cfg
+    import ollama_client
+    monkeypatch.setattr(cfg, "LLM_BACKEND", "mlx")
+
+    captured = {}
+    async def fake_call_mlx(prompt, model, system=None, num_predict=None):
+        captured["args"] = (prompt, model, system, num_predict)
+        return "MLX-RESULT"
+    monkeypatch.setattr(mlx_client, "call_mlx", fake_call_mlx)
+
+    out = asyncio.run(ollama_client.call_ollama("p", "mlx-community/a", num_predict=-1))
+    assert out == "MLX-RESULT"
+    # dispatch passes through the resolved system prompt + num_predict
+    assert captured["args"][0] == "p"
+    assert captured["args"][1] == "mlx-community/a"
+    assert "JSON" in captured["args"][2]
+    assert captured["args"][3] == -1
+
+
+def test_health_reports_backend_and_model(client, monkeypatch):
+    import config as cfg
+    monkeypatch.setattr(cfg, "LLM_BACKEND", "mlx")
+    monkeypatch.setattr(cfg, "MLX_MODEL", "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8")
+    body = client.get("/api/health").json()
+    assert body["backend"] == "mlx"
+    assert body["model"] == "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8"

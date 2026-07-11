@@ -3,6 +3,7 @@ import logging
 
 import httpx
 
+import config
 from config import OLLAMA_URL, OLLAMA_TIMEOUT, OLLAMA_RETRIES
 
 log = logging.getLogger("course")
@@ -25,6 +26,9 @@ async def call_ollama(prompt: str, model: str, system: str = None,
             "You are a professional language teaching assistant. "
             "Respond ONLY with a valid JSON object. No markdown fences, no text outside the JSON."
         )
+    if config.LLM_BACKEND == "mlx":
+        from mlx_client import call_mlx   # lazy: never imported on the ollama path
+        return await call_mlx(prompt, model, system=system, num_predict=num_predict)
     log.debug("[ollama] → model=%s url=%s prompt_chars=%d timeout=%.0fs",
               model, OLLAMA_URL, len(prompt), timeout)
 
