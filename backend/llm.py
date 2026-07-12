@@ -73,20 +73,53 @@ async def generate(prompt: str, model: str, *, system: str = None,
 
 
 def _extract_json(raw: str) -> Any:
-    """Pull the outermost {...} object out of `raw` and parse it. Raises on failure."""
+    """Pull a JSON object out of `raw` and parse it. Raises ValueError on failure.
+
+    Three strategies, in order: greedy outermost {...} match, markdown fence
+    stripping, and backwards scanning for the longest valid prefix of the
+    greedy match (handles truncated model output).
+    """
     match = re.search(r"\{[\s\S]*\}", raw)
-    if not match:
-        raise ValueError(f"no JSON object in model output: {raw[:300]!r}")
-    return json.loads(match.group())   # JSONDecodeError (a ValueError) → triggers a retry
+    if match:
+        try:
+            return json.loads(match.group())
+        except json.JSONDecodeError:
+            pass
+
+    fence = re.search(r"```(?:json)?\s*(\{[\s\S]*?\})\s*```", raw)
+    if fence:
+        try:
+            return json.loads(fence.group(1))
+        except json.JSONDecodeError:
+            pass
+
+    if match:
+        text = match.group()
+        for end in range(len(text), 0, -1):
+            try:
+                return json.loads(text[:end])
+            except json.JSONDecodeError:
+                continue
+
+    raise ValueError(f"no JSON object in model output: {raw[:300]!r}")
 
 
 async def generate_json(prompt: str, model: str, *, system: str = None,
-                        num_predict: int = None) -> Any:
-    """Generate and parse a JSON object, retrying the whole cycle on parse failure."""
+                        num_predict: int = None,
+                        required_keys: tuple[str, ...] = ()) -> Any:
+    """Generate and parse a JSON object, retrying the whole cycle on failure.
+
+    A missing or empty `required_keys` entry counts as a failure and is
+    retried like malformed JSON.
+    """
     system = system or _DEFAULT_SYSTEM
 
     async def attempt():
         raw = await _generate_once(prompt, model, system, num_predict)
-        return _extract_json(raw)
+        data = _extract_json(raw)
+        missing = [k for k in required_keys if not data.get(k)]
+        if missing:
+            raise ValueError(f"JSON missing or empty required keys: {missing}")
+        return data
 
     return await _retrying(attempt, label="generate_json")

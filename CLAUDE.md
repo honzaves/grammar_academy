@@ -38,7 +38,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 61 backend, 49 frontend (110 total). All must pass before merging.**
+**Current test counts: 90 backend, 49 frontend (139 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -58,26 +58,29 @@ All tests are self-contained:
 ```
 grammar_academy/
 ├── backend/
-│   ├── main.py              # FastAPI app entry point — thin orchestrator only
+│   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, CORS, include_router, /api/health
 │   ├── config.py            # Env vars + LANG_NAMES map
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
-│   ├── llm.py               # Backend-agnostic generate()/generate_json() — retry + dispatch + pool locks
+│   ├── llm.py               # Backend-agnostic generate()/generate_json() — retry + dispatch + JSON extraction + pool locks
+│   ├── mlx_client.py        # In-process mlx backend (mlx-lm, mlx-vlm fallback)
 │   ├── ollama_client.py     # Ollama HTTP backend: call_ollama_http() (one round-trip)
-│   ├── theory.py            # build_theory_prompt() + get_or_generate_theory() with retry
-│   ├── exercises.py         # build_exercise_prompt() + generate_exercise() + fill_pool()
+│   ├── theory.py            # build_theory_prompt() + get_or_generate_theory()
+│   ├── exercises.py         # build_exercise_prompt() + generate_exercise() + fill_pool() + SCENARIOS rotation
 │   ├── models.py            # All Pydantic request/response models
 │   ├── routes/
-│   │   ├── cache.py         # GET /api/cache/stats, DELETE /api/cache/{lang}/{topic_id}
+│   │   ├── cache.py         # GET /api/cache/stats, DELETE /api/cache + /api/theory (per-topic and per-lang)
 │   │   ├── db_viewer.py     # GET/DELETE /api/db/* (read-only viewer + safe deletes)
 │   │   ├── exercises.py     # POST /api/exercise, POST /api/pregenerate
 │   │   ├── progress.py      # GET/POST /api/progress, GET/POST /api/xp
-│   │   └── settings.py      # GET/POST /api/settings
+│   │   ├── settings.py      # GET/POST /api/settings
+│   │   └── theory.py        # POST /api/theory
 │   ├── requirements.txt
 │   └── tests/
-│       ├── conftest.py      # Fresh temp-DB + Ollama mock fixtures
+│       ├── conftest.py      # Fresh temp-DB + LLM mock fixtures
 │       ├── test_api.py      # Integration tests (every REST endpoint)
-│       └── test_utils.py    # Unit tests (pure utility functions)
+│       ├── test_llm.py      # Unit tests (JSON extraction strategies + required-key retry)
+│       └── test_utils.py    # Unit tests (pure utility functions, imported via main re-exports)
 │
 └── frontend/
     ├── src/
@@ -115,7 +118,7 @@ grammar_academy/
 
 **Near-duplicate detection.** Before inserting a new exercise, `is_near_duplicate()` computes normalised Levenshtein similarity against all existing questions for that topic. Anything ≥ 85% similar is discarded. There is also a DB-level `UNIQUE` constraint on `(lang, topic_id, question)` for exact duplicates as a safety net.
 
-**Theory retry.** `get_or_generate_theory()` retries up to 3 times. Each attempt uses `_extract_json()` which tries three strategies: greedy `{...}` extraction, markdown fence stripping, and backwards scanning for the longest valid JSON prefix (handles truncated model output). A response is only accepted if all four required keys (`summary`, `sections`, `examples`, `mistakes`) are present and non-empty.
+**Robust JSON extraction + theory validation.** `llm._extract_json()` tries three strategies: greedy `{...}` extraction, markdown fence stripping, and backwards scanning for the longest valid JSON prefix (handles truncated model output). `generate_json()` accepts a `required_keys` tuple — a missing or empty key counts as a failure and triggers a retry, exactly like malformed JSON. Theory generation passes `("summary", "sections", "examples", "mistakes")`, so a lesson is only accepted (and cached) when all four keys are present and non-empty.
 
 **Per-topic async locks.** `fill_pool()` acquires a per-topic `asyncio.Lock` before generating to prevent multiple concurrent fill tasks for the same topic from racing each other and producing duplicates.
 
@@ -140,7 +143,9 @@ grammar_academy/
 | GET | `/api/settings` | Load persisted settings |
 | POST | `/api/settings` | Save settings |
 | GET | `/api/cache/stats` | Per-topic exercise counts |
+| DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language |
 | DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic |
+| DELETE | `/api/theory/{lang}` | Clear theory cache for a whole language |
 | DELETE | `/api/theory/{lang}/{topic_id}` | Clear theory cache for a topic |
 | GET | `/api/db/overview` | Row counts + duplicate summary |
 | GET | `/api/db/exercises` | Paginated exercise rows (filterable) |
@@ -170,8 +175,9 @@ npx vitest run src/__tests__/App.test.jsx
 
 ## Gotchas
 
-- `database.py` and `main.py` both read `config.DB_PATH` lazily (via the module reference, not a cached import-time value) so that test monkeypatching of the env var works correctly. Never change these to `from config import DB_PATH` — that would cache the value at import time and break tests.
-- The `llm` generation functions must be patched in the modules that imported them: `main.generate_json` (live), plus `theory.generate` / `exercises.generate` (dormant duplicates) — the conftest does this already.
+- `database.py` reads `config.DB_PATH` lazily (via the module reference, not a cached import-time value) so that test monkeypatching of the env var works correctly. Never change this to `from config import DB_PATH` — that would cache the value at import time and break tests.
+- `generate_json` must be patched in the modules that imported it: `theory.generate_json` and `exercises.generate_json` — the conftest does this already.
+- `main.py` re-exports `_normalise` / `_levenshtein` / `_similarity` / `is_near_duplicate` / `build_theory_prompt` / `build_exercise_prompt` so `tests/test_utils.py` can import everything via `main`. Keep the re-exports when touching main.py.
 - The DB-level `UNIQUE` index on `exercises(lang, topic_id, question)` means `INSERT OR IGNORE` silently discards exact duplicates. `cursor.lastrowid == 0` after such an insert signals the row was dropped.
 - `fill_pool()` is always called as a FastAPI `BackgroundTask` — it must not be awaited inline or it will block the response.
 - The frontend's `seenIds` list is passed as `exclude_ids` in each exercise request to avoid repeating questions within a single session. It is reset when a new session starts.

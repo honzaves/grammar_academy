@@ -41,6 +41,7 @@ def client(monkeypatch, tmp_path):
             "llm", "ollama_client", "theory", "exercises", "models",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
+            "routes.theory",
         ):
             del sys.modules[mod_name]
 
@@ -68,16 +69,12 @@ def client(monkeypatch, tmp_path):
             }
         return json.loads(_make_exercise_json())
 
-    # main.py uses llm.generate_json (returns a parsed dict)
+    # theory.py and exercises.py both use llm.generate_json (returns a parsed
+    # dict); patch it in each module that imported it.
     async def _fake_generate_json(prompt, model, **kwargs):
         return _theory_or_exercise(prompt)
 
-    # the dormant theory.py / exercises.py modules use llm.generate (raw string)
-    async def _fake_generate(prompt, model, **kwargs):
-        return json.dumps(_theory_or_exercise(prompt))
-
-    monkeypatch.setattr(app_module,    "generate_json", _fake_generate_json)
-    monkeypatch.setattr(theory_mod,    "generate",      _fake_generate)
-    monkeypatch.setattr(exercises_mod, "generate",      _fake_generate)
+    monkeypatch.setattr(theory_mod,    "generate_json", _fake_generate_json)
+    monkeypatch.setattr(exercises_mod, "generate_json", _fake_generate_json)
 
     return TestClient(app_module.app)

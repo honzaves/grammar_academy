@@ -1,6 +1,6 @@
 # Grammar Academy
 
-AI-powered grammar practice app. Generates exercises and theory lessons on demand via a locally-running Ollama LLM, caches everything in SQLite, and tracks progress and XP per language.
+AI-powered grammar practice app. Generates exercises and theory lessons on demand via a locally-running LLM — in-process [mlx-lm](https://github.com/ml-explore/mlx-lm) on Apple silicon (default) or an Ollama server — caches everything in SQLite, and tracks progress and XP per language.
 
 Eight languages (Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Russian) across all six CEFR levels (A1–C2).
 
@@ -16,20 +16,24 @@ course.db   auto-created on first run
 
 ```
 backend/
-├── main.py              Entry point — wires app together, health + theory routes
+├── main.py              Entry point — thin orchestrator: startup checks, routers, /api/health
 ├── config.py            Env vars and language name map
 ├── database.py          SQLite context manager and schema init
 ├── duplicate.py         Near-duplicate exercise detection (Levenshtein)
-├── ollama_client.py     Ollama HTTP helper and per-topic async locks
-├── theory.py            Theory prompt builder and cache-or-generate (with retry)
-├── exercises.py         Exercise prompt builder, generator, and pool filler
+├── llm.py               Backend-agnostic generate()/generate_json() — retry, dispatch,
+│                        JSON extraction, per-topic async pool locks
+├── mlx_client.py        In-process mlx backend (mlx-lm, mlx-vlm fallback)
+├── ollama_client.py     Ollama HTTP backend (one round-trip)
+├── theory.py            Theory prompt builder and cache-or-generate
+├── exercises.py         Exercise prompt builder, generator, scenario rotation, pool filler
 ├── models.py            Pydantic request/response models
 └── routes/
-    ├── cache.py         Cache stats and clear endpoints
+    ├── cache.py         Cache stats and clear endpoints (per-topic and per-language)
     ├── db_viewer.py     Read-only DB viewer and safe delete endpoints
     ├── exercises.py     POST /api/exercise and POST /api/pregenerate
     ├── progress.py      Progress and XP endpoints
-    └── settings.py      Settings endpoints
+    ├── settings.py      Settings endpoints
+    └── theory.py        POST /api/theory
 ```
 
 ### Frontend modules
@@ -61,34 +65,38 @@ frontend/src/
 
 1. Frontend requests an exercise via `POST /api/exercise`
 2. Backend checks SQLite cache — serves instantly if available
-3. If pool is below `POOL_TARGET`, background task tops it up via Ollama
+3. If pool is below `POOL_TARGET`, a background task tops it up via the LLM backend, rotating through 18 scenario themes for variety
 4. If pool is empty, generates live, caches the result, and returns it
 
 Near-duplicate detection (Levenshtein similarity ≥ 85%) prevents the model from repeating semantically identical questions.
 
 ## Setup
 
-### 1. Ollama
-
-```bash
-ollama serve
-ollama pull gemma4:31b   # or whichever model you prefer
-```
-
-### 2. Backend
+### 1. Backend
 
 ```bash
 cd backend
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements-dev.txt   # use requirements.txt for production
+pip install -r requirements-mlx.txt   # mlx backend (default, Apple silicon only)
 uvicorn main:app --reload
+```
+
+The default backend is `mlx`: the model (`MLX_MODEL`) is loaded in-process at startup — expect a few seconds of load time and ~16 GB resident memory. Startup **hard-fails** if the selected backend isn't available. Note that `uvicorn --reload` reloads the model on every code change.
+
+To use Ollama instead (any platform, no mlx install needed):
+
+```bash
+ollama serve
+ollama pull gemma4:31b            # or whichever model you prefer
+LLM_BACKEND=ollama uvicorn main:app --reload
 ```
 
 API: http://localhost:8000  
 Interactive docs: http://localhost:8000/docs
 
-### 3. Frontend
+### 2. Frontend
 
 ```bash
 cd frontend
@@ -102,10 +110,10 @@ The Vite dev server proxies all `/api/*` requests to `localhost:8000`.
 
 ## Running tests
 
-Tests are fully self-contained — Ollama does not need to be running.
+Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (61 tests)
+# Backend (90 tests)
 cd backend
 python -m pytest tests/ -v
 
@@ -118,13 +126,17 @@ npm test
 
 | Variable | Default | Description |
 |---|---|---|
-| `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama endpoint |
+| `LLM_BACKEND` | `mlx` | LLM backend: `mlx` (in-process, Apple silicon) or `ollama` (HTTP) |
+| `LLM_RETRIES` | `2` | Generation retries on failure (both backends → up to 3 attempts) |
+| `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
+| `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
+| `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama endpoint (ollama backend only) |
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (also set in `frontend/src/constants.js`) |
 | `DB_PATH` | `course.db` | SQLite file path |
 | `POOL_TARGET` | `15` | Exercises to cache per topic |
 
 ```bash
-OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
+LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
 ```
 
 ## API endpoints
@@ -142,7 +154,9 @@ OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
 | GET | `/api/settings` | Load persisted settings |
 | POST | `/api/settings` | Save settings |
 | GET | `/api/cache/stats` | Per-topic exercise counts |
+| DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language |
 | DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic |
+| DELETE | `/api/theory/{lang}` | Clear theory cache for a whole language |
 | DELETE | `/api/theory/{lang}/{topic_id}` | Clear theory cache for a topic |
 | GET | `/api/db/overview` | Row counts and duplicate summary |
 | GET | `/api/db/exercises` | Paginated exercise rows |
@@ -155,6 +169,6 @@ OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
 
 - All data (progress, XP, exercises, theory, settings) lives in `course.db` — survives restarts and browser clears
 - Cached exercises are marked ⚡ cached in the UI; live-generated ones show ✦ live
-- Theory generation retries up to 3 times and handles malformed/truncated model output gracefully
+- All generation is retried up to 3 times (`LLM_RETRIES`) and handles malformed, fenced, or truncated model output gracefully; theory lessons are only cached once all required sections are present
 - The DB viewer page (`/db-viewer.html`) lets you inspect and clean the database without SQL
 - To refresh stale exercises for a topic: `DELETE /api/cache/{lang}/{topic_id}`

@@ -1,14 +1,26 @@
 import asyncio
 import json
-import re
+import logging
+import traceback
 
 from database import get_db
 from duplicate import is_near_duplicate
-from llm import generate, _pool_lock
+from llm import generate_json, _pool_lock
+
+log = logging.getLogger("course")
+
+SCENARIOS = [
+    "sports and fitness", "travel and tourism", "shopping and markets",
+    "news and current events", "home and furniture", "cooking and restaurants",
+    "school and education", "workplace and business", "family and relationships",
+    "technology and computers", "health and medicine", "nature and outdoors",
+    "entertainment and cinema", "personal finance", "public transport",
+    "art and culture", "weather and seasons", "social media",
+]
 
 
 def build_exercise_prompt(lang_name, level, topic_title, topic_desc, ex_type, native_lang,
-                           existing_questions: list[str] = None):
+                           existing_questions: list[str] = None, scenario: str = None):
     type_rules = {
         "multiple_choice": f"""Exercise type: multiple_choice
 - The question must be a {lang_name} grammar question (may be in {lang_name} or {native_lang})
@@ -36,13 +48,18 @@ def build_exercise_prompt(lang_name, level, topic_title, topic_desc, ex_type, na
 
     avoid_block = ""
     if existing_questions:
-        sampled = existing_questions[-40:]
+        sampled = existing_questions[-40:]   # last 40 is plenty of context
         lines = "\n".join(f"  - {q}" for q in sampled)
         avoid_block = f"""
 IMPORTANT — DO NOT REPEAT these already-existing questions.
 Your new question must test a DIFFERENT sentence, word, or scenario:
 {lines}
 """
+
+    scenario_block = (
+        f"\nSCENARIO: Frame this exercise in the context of **{scenario}**. "
+        f"Use vocabulary, situations, and characters related to {scenario}.\n"
+    ) if scenario else ""
 
     return f"""You are a professional {lang_name} teacher creating a grammar exercise.
 
@@ -52,7 +69,7 @@ CONTEXT:
 - Grammar topic: {topic_title}
 - Topic detail: {topic_desc}
 - Student's language for explanations: {native_lang}
-{avoid_block}
+{scenario_block}{avoid_block}
 {type_rules.get(ex_type, type_rules['fill_blank'])}
 
 EXPLANATION:
@@ -79,26 +96,26 @@ Return ONLY a valid JSON object. No markdown. No text outside the JSON:
 
 async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic_desc,
                              ex_type, native_lang, model,
-                             existing_questions: list[str] = None):
+                             existing_questions: list[str] = None, scenario: str = None):
+    log.debug("[exercise] generating lang=%s topic=%s type=%s pool_size=%d scenario=%s",
+              lang, topic_id, ex_type, len(existing_questions or []), scenario)
     prompt = build_exercise_prompt(
         lang_name, level, topic_title, topic_desc, ex_type, native_lang,
-        existing_questions=existing_questions,
+        existing_questions=existing_questions, scenario=scenario,
     )
     try:
-        raw = await generate(prompt, model)
-        match = re.search(r"\{[\s\S]*\}", raw)
-        if not match:
-            print(f"[exercise] No JSON in output: {raw[:200]}")
-            return None
-        data = json.loads(match.group())
+        data = await generate_json(prompt, model)
+
         if not data.get("question") or not data.get("correct_answer"):
-            print(f"[exercise] Missing fields: {list(data.keys())}")
+            log.warning("[exercise] Missing required fields. Got keys: %s", list(data.keys()))
             return None
 
+        # ── Near-duplicate check ─────────────────────────────────────────────
         if existing_questions and is_near_duplicate(data["question"], existing_questions):
-            print(f"[exercise] Near-duplicate detected, skipping: {data['question'][:80]}")
+            log.info("[exercise] Near-duplicate skipped: %r", data["question"][:80])
             return None
 
+        # ── Insert OR IGNORE ─────────────────────────────────────────────────
         with get_db() as conn:
             cursor = conn.execute(
                 """INSERT OR IGNORE INTO exercises
@@ -111,12 +128,15 @@ async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic
                  data["correct_answer"], data.get("explanation", ""), native_lang),
             )
             if cursor.lastrowid == 0:
-                print(f"[exercise] Exact duplicate ignored: {data['question'][:80]}")
+                log.info("[exercise] Exact duplicate ignored: %r", data["question"][:80])
                 return None
             data["id"] = cursor.lastrowid
+
+        log.debug("[exercise] saved id=%d q=%r", data["id"], data["question"][:60])
         return data
+
     except Exception as exc:
-        print(f"[exercise] Error: {exc}")
+        log.error("[exercise] Unexpected error: %s\n%s", exc, traceback.format_exc())
         return None
 
 
@@ -124,7 +144,7 @@ async def fill_pool(lang, lang_name, level, topic_id, topic_title, topic_desc,
                     ex_types, native_lang, model, target):
     """
     Generate exercises until `target` unique ones exist for this topic.
-    A per-topic lock prevents concurrent races that caused duplicates.
+    Per-topic lock prevents concurrent fill_pool calls from racing.
     """
     async with _pool_lock(lang, topic_id):
         with get_db() as conn:
@@ -136,24 +156,31 @@ async def fill_pool(lang, lang_name, level, topic_id, topic_title, topic_desc,
             ]
 
         needed = max(0, target - len(current_qs))
-        print(f"[fill_pool] {lang}/{topic_id}: have {len(current_qs)}, generating {needed} (target={target})")
+        log.info("[fill_pool] %s/%s: have=%d target=%d generating=%d",
+                 lang, topic_id, len(current_qs), target, needed)
 
         consecutive_failures = 0
         i = 0
         while i < needed:
             ex_type = ex_types[i % len(ex_types)]
+            scenario = SCENARIOS[i % len(SCENARIOS)]
             result = await generate_exercise(
                 lang, lang_name, level, topic_id, topic_title, topic_desc,
                 ex_type, native_lang, model,
-                existing_questions=current_qs,
+                existing_questions=current_qs, scenario=scenario,
             )
             if result:
                 current_qs.append(result["question"])
                 consecutive_failures = 0
                 i += 1
+                log.debug("[fill_pool] %s/%s: %d/%d done", lang, topic_id, i, needed)
             else:
                 consecutive_failures += 1
-                if consecutive_failures >= 5:
-                    print(f"[fill_pool] {lang}/{topic_id}: too many consecutive failures, stopping")
+                log.warning("[fill_pool] %s/%s: failure %d/10", lang, topic_id, consecutive_failures)
+                if consecutive_failures >= 10:
+                    log.error("[fill_pool] %s/%s: too many consecutive failures, stopping early at %d/%d",
+                              lang, topic_id, i, needed)
                     break
             await asyncio.sleep(0.5)
+
+        log.info("[fill_pool] %s/%s: done. Final pool size=%d", lang, topic_id, len(current_qs))

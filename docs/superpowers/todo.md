@@ -1,0 +1,3 @@
+- improve look & feel
+- button to regenreate theory (and only theory)
+- new exercise type: text comprehension at specific level

@@ -1,8 +1,10 @@
 import json
 import random
+from datetime import datetime
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 
+import config
 from config import DEFAULT_MODEL, LANG_NAMES, POOL_TARGET
 from database import get_db
 from exercises import fill_pool, generate_exercise
@@ -46,7 +48,6 @@ async def get_exercise(req: ExerciseRequest, background_tasks: BackgroundTasks):
         )
 
     if candidates:
-        from datetime import datetime
         row = random.choice(candidates)
         with get_db() as conn:
             conn.execute(
@@ -75,7 +76,7 @@ async def get_exercise(req: ExerciseRequest, background_tasks: BackgroundTasks):
         existing_questions=existing_questions,
     )
     if not data:
-        raise HTTPException(500, "Ollama failed to produce a valid exercise. Is it running?")
+        raise HTTPException(500, f"The {config.LLM_BACKEND} backend failed to produce a valid exercise.")
     return {"source": "live", "pool_size": pool_size, **data}
 
 

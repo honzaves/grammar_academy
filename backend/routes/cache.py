@@ -15,10 +15,24 @@ def cache_stats():
     return [dict(r) for r in rows]
 
 
+@router.delete("/api/cache/{lang}")
+def clear_lang_cache(lang: str):
+    with get_db() as conn:
+        conn.execute("DELETE FROM exercises WHERE lang=?", (lang,))
+    return {"ok": True}
+
+
 @router.delete("/api/cache/{lang}/{topic_id}")
 def clear_topic_cache(lang: str, topic_id: str):
     with get_db() as conn:
         conn.execute("DELETE FROM exercises WHERE lang=? AND topic_id=?", (lang, topic_id))
+    return {"ok": True}
+
+
+@router.delete("/api/theory/{lang}")
+def clear_lang_theory(lang: str):
+    with get_db() as conn:
+        conn.execute("DELETE FROM theory WHERE lang=?", (lang,))
     return {"ok": True}
 
 
