@@ -8,13 +8,19 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  const load = (force) => {
+    const prev = data;
     setLoading(true); setError(null); setData(null);
     api.post("/api/theory", {
       lang, level, topic_id: topic.id, topic_title: topic.title, topic_desc: topic.desc,
-      native_lang: NATIVE_LANGS[nativeLang] || "English", model,
-    }, THEORY_TIMEOUT).then(setData).catch(e => setError(e.message)).finally(() => setLoading(false));
-  }, [topic.id]);
+      native_lang: NATIVE_LANGS[nativeLang] || "English", model, force,
+    }, THEORY_TIMEOUT)
+      .then(setData)
+      .catch(e => { setError(e.message); if (force) setData(prev); })
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => { load(false); }, [topic.id]);
 
   return (
     <div style={{
@@ -36,6 +42,12 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
             </h2>
             <p style={{ fontSize: 13, color: "var(--dim)", marginTop: 4 }}>{topic.desc}</p>
           </div>
+          {data && !loading && (
+            <button className="btn btn-ghost" onClick={() => load(true)}
+                    style={{ fontSize: 13, padding: "6px 12px", whiteSpace: "nowrap" }}>
+              ↻ Regenerate
+            </button>
+          )}
           <button className="btn btn-ghost" onClick={onClose} style={{ fontSize: 18, padding: "4px 10px" }}>✕</button>
         </div>
 
