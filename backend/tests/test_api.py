@@ -265,6 +265,79 @@ def test_post_theory_cached_on_second_call(client):
     assert r2.json()["source"] == "cache"
 
 
+def _theory_payload(**overrides):
+    payload = {
+        "lang": "de",
+        "level": "A1",
+        "topic_id": "de_a1_1",
+        "topic_title": "Der/Die/Das",
+        "topic_desc": "Three grammatical genders",
+        "native_lang": "English",
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_post_theory_force_regenerates(client, monkeypatch):
+    """force=true skips the cache, returns fresh content, and overwrites the row."""
+    import theory as theory_mod
+
+    # Seed the cache with the conftest fake ("Test summary.")
+    r1 = client.post("/api/theory", json=_theory_payload())
+    assert r1.status_code == 200
+    assert r1.json()["summary"] == "Test summary."
+
+    # New fake returns different content
+    async def _regen(prompt, model, **kwargs):
+        return {
+            "summary": "Regenerated summary.",
+            "sections": [{"title": "Sec", "body": "New body."}],
+            "examples": [{"target": "Du bist.", "translation": "You are.", "note": ""}],
+            "mistakes": [{"wrong": "A", "right": "B", "why": "Because."}],
+        }
+    monkeypatch.setattr(theory_mod, "generate_json", _regen)
+
+    r2 = client.post("/api/theory", json=_theory_payload(force=True))
+    assert r2.status_code == 200
+    assert r2.json()["source"] == "live"
+    assert r2.json()["summary"] == "Regenerated summary."
+
+    # Cache row was overwritten: a normal request now serves the new content
+    r3 = client.post("/api/theory", json=_theory_payload())
+    assert r3.json()["source"] == "cache"
+    assert r3.json()["summary"] == "Regenerated summary."
+
+
+def test_post_theory_force_failure_keeps_old_cache(client, monkeypatch):
+    """A failed forced regeneration returns 500 and leaves the old row intact."""
+    import theory as theory_mod
+
+    r1 = client.post("/api/theory", json=_theory_payload())
+    assert r1.status_code == 200
+
+    async def _boom(prompt, model, **kwargs):
+        raise RuntimeError("model exploded")
+    monkeypatch.setattr(theory_mod, "generate_json", _boom)
+
+    r2 = client.post("/api/theory", json=_theory_payload(force=True))
+    assert r2.status_code == 500
+
+    # Old lesson still served from cache (generate_json is still broken,
+    # so this passing proves the cache row survived)
+    r3 = client.post("/api/theory", json=_theory_payload())
+    assert r3.status_code == 200
+    assert r3.json()["source"] == "cache"
+    assert r3.json()["summary"] == "Test summary."
+
+
+def test_post_theory_without_force_serves_cache(client):
+    """Omitting force (default False) keeps the existing cache behavior."""
+    r1 = client.post("/api/theory", json=_theory_payload())
+    r2 = client.post("/api/theory", json=_theory_payload())
+    assert r1.status_code == 200
+    assert r2.json()["source"] == "cache"
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # /api/exercise  (POST)
 # ─────────────────────────────────────────────────────────────────────────────

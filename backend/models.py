@@ -22,6 +22,7 @@ class TheoryRequest(BaseModel):
     topic_desc: str
     native_lang: str = "English"
     model: Optional[str] = None
+    force: bool = False
 
 
 class ProgressUpdate(BaseModel):

@@ -57,21 +57,22 @@ Requirements:
 
 
 async def get_or_generate_theory(lang, lang_name, level, topic_id, topic_title,
-                                  topic_desc, native_lang, model):
-    log.info("[theory] request lang=%s topic=%s level=%s native=%s model=%s",
-             lang, topic_id, level, native_lang, model)
+                                  topic_desc, native_lang, model, force=False):
+    log.info("[theory] request lang=%s topic=%s level=%s native=%s model=%s force=%s",
+             lang, topic_id, level, native_lang, model, force)
 
-    # ── Cache check ───────────────────────────────────────────────────────────
-    with get_db() as conn:
-        row = conn.execute(
-            "SELECT content FROM theory WHERE lang=? AND topic_id=? AND native_lang=?",
-            (lang, topic_id, native_lang),
-        ).fetchone()
-    if row:
-        log.info("[theory] cache hit for %s/%s (%s)", lang, topic_id, native_lang)
-        return {"source": "cache", **json.loads(row["content"])}
+    # ── Cache check (skipped when force-regenerating) ─────────────────────────
+    if not force:
+        with get_db() as conn:
+            row = conn.execute(
+                "SELECT content FROM theory WHERE lang=? AND topic_id=? AND native_lang=?",
+                (lang, topic_id, native_lang),
+            ).fetchone()
+        if row:
+            log.info("[theory] cache hit for %s/%s (%s)", lang, topic_id, native_lang)
+            return {"source": "cache", **json.loads(row["content"])}
 
-    log.info("[theory] cache miss — generating")
+    log.info("[theory] generating (force=%s)", force)
 
     # ── Build prompt ──────────────────────────────────────────────────────────
     prompt = build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang)

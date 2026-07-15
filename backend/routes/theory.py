@@ -22,7 +22,7 @@ async def get_theory(req: TheoryRequest):
         result = await get_or_generate_theory(
             req.lang, lang_name, req.level,
             req.topic_id, req.topic_title, req.topic_desc,
-            req.native_lang, model,
+            req.native_lang, model, force=req.force,
         )
         log.info("[/api/theory] success source=%s", result.get("source"))
         return result
