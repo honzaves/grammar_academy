@@ -38,7 +38,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 90 backend, 49 frontend (139 total). All must pass before merging.**
+**Current test counts: 93 backend, 53 frontend (146 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -133,7 +133,7 @@ grammar_academy/
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/health` | Liveness check, returns model + Ollama URL |
-| POST | `/api/theory` | Get or generate a theory lesson |
+| POST | `/api/theory` | Get or generate a theory lesson (`force: true` regenerates) |
 | POST | `/api/exercise` | Get next exercise (cache or live) |
 | POST | `/api/pregenerate` | Queue background exercise generation |
 | GET | `/api/progress` | All progress keyed by lang → topic_id |
