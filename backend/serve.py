@@ -39,10 +39,22 @@ def ui_is_stale(frontend: Path) -> bool:
     return any(path.is_file() and path.stat().st_mtime > built_at for path in sources)
 
 
+def _needs_install(frontend: Path) -> bool:
+    """True if node_modules is missing or older than the lock file.
+
+    npm rewrites node_modules/.package-lock.json on every install.
+    """
+    installed = frontend / "node_modules" / ".package-lock.json"
+    if not installed.is_file():
+        return True
+    lock = frontend / "package-lock.json"
+    return lock.is_file() and lock.stat().st_mtime > installed.stat().st_mtime
+
+
 def build_ui(frontend: Path) -> None:
     """`npm run build`, installing dependencies first if needed. Exits on failure."""
     commands = [["npm", "run", "build"]]
-    if not (frontend / "node_modules").is_dir():
+    if _needs_install(frontend):
         commands.insert(0, ["npm", "ci"])
     for command in commands:
         if subprocess.run(command, cwd=frontend).returncode != 0:
@@ -66,6 +78,8 @@ def _bind(port: int) -> socket.socket:
 def _announce(server: uvicorn.Server, port: int, open_browser: bool) -> None:
     while not server.started:
         time.sleep(0.1)
+    if server.should_exit:  # Ctrl+C during startup: uvicorn still finishes starting
+        return
     url = f"http://localhost:{port}"
     print(f"Grammar Academy: {url}  (Ctrl+C to quit)", flush=True)
     if open_browser:

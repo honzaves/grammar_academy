@@ -50,7 +50,7 @@ def client(monkeypatch, tmp_path):
     for mod_name in list(sys.modules.keys()):
         if mod_name in (
             "main", "config", "database", "duplicate",
-            "llm", "ollama_client", "theory", "exercises", "models", "ui",
+            "llm", "ollama_client", "theory", "exercises", "models", "ui", "serve",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
             "routes.theory",

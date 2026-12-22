@@ -32,14 +32,21 @@ class SlowRuntime:
         time.sleep(30)
         return "{}"
 
-mlx_client._load_runtime = lambda repo_id: SlowRuntime()
+def load(repo_id):
+    if "--slow-load" in sys.argv:
+        print("loading", flush=True)
+        time.sleep(3)
+    return SlowRuntime()
+
+mlx_client._load_runtime = load
 
 if "--crash" in sys.argv:  # the main loop runs only once the server has started
     async def crash(server):
         raise RuntimeError("boom after start")
     serve.uvicorn.Server.main_loop = crash
 
-serve.serve(int(sys.argv[1]), False)
+serve.webbrowser.open = lambda url: print("browser opened", flush=True)
+serve.serve(int(sys.argv[1]), "--browser" in sys.argv)
 """
 
 
@@ -86,8 +93,13 @@ def _fake_npm(monkeypatch, returncode: int) -> list:
     return commands
 
 
+def _installed(frontend: Path, lock_mtime: float, installed_mtime: float) -> None:
+    _touch(frontend / "package-lock.json", lock_mtime)
+    _touch(frontend / "node_modules" / ".package-lock.json", installed_mtime)
+
+
 def test_failed_build_stops_with_error(monkeypatch, tmp_path):
-    (tmp_path / "node_modules").mkdir()
+    _installed(tmp_path, lock_mtime=1000, installed_mtime=2000)
     _fake_npm(monkeypatch, returncode=1)
     with pytest.raises(SystemExit) as exc:
         serve.build_ui(tmp_path)
@@ -98,6 +110,20 @@ def test_missing_node_modules_installs_first(monkeypatch, tmp_path):
     commands = _fake_npm(monkeypatch, returncode=0)
     serve.build_ui(tmp_path)
     assert commands == [["npm", "ci"], ["npm", "run", "build"]]
+
+
+def test_changed_lock_file_reinstalls_first(monkeypatch, tmp_path):
+    _installed(tmp_path, lock_mtime=2000, installed_mtime=1000)
+    commands = _fake_npm(monkeypatch, returncode=0)
+    serve.build_ui(tmp_path)
+    assert commands == [["npm", "ci"], ["npm", "run", "build"]]
+
+
+def test_up_to_date_packages_are_not_reinstalled(monkeypatch, tmp_path):
+    _installed(tmp_path, lock_mtime=1000, installed_mtime=2000)
+    commands = _fake_npm(monkeypatch, returncode=0)
+    serve.build_ui(tmp_path)
+    assert commands == [["npm", "run", "build"]]
 
 
 # ── running (real processes) ─────────────────────────────────────────────────
@@ -155,6 +181,29 @@ def _server(tmp_path, port: int, name: str = "server"):
         if proc.poll() is None:
             proc.kill()
         proc.wait()
+
+
+def test_ctrl_c_during_startup_announces_nothing(tmp_path):
+    helper = tmp_path / "helper.py"
+    helper.write_text(HELPER)
+    output = tmp_path / "startup.log"
+    with output.open("w") as log:
+        proc = subprocess.Popen(
+            [sys.executable, str(helper), str(_free_port()), "--slow-load", "--browser"],
+            cwd=tmp_path, env=_env(tmp_path), stdout=log, stderr=subprocess.STDOUT,
+        )
+    try:
+        _wait_for(lambda: "\nloading\n" in "\n" + output.read_text(), proc, output)
+        proc.send_signal(signal.SIGINT)
+        assert proc.wait(timeout=15) == 0
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+    text = output.read_text()
+    assert "Application startup complete" in text  # it did get as far as `started`
+    assert "Grammar Academy:" not in text
+    assert "browser opened" not in text
 
 
 def test_server_crash_is_reported_and_exits_1(tmp_path):

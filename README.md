@@ -95,7 +95,7 @@ Node 18+ is needed to build the UI.
 
 This starts one process on http://localhost:8001 and opens it in the browser. Quit with Ctrl+C.
 
-- The UI is built first (`npm run build`, plus `npm ci` if `node_modules` is missing) when `frontend/dist` is missing or older than the frontend sources. If the build fails, nothing starts.
+- The UI is built first (`npm run build`, plus `npm ci` if `node_modules` is missing or older than `package-lock.json`) when `frontend/dist` is missing or older than the frontend sources. If the build fails, nothing starts.
 - `./run.sh --no-browser` skips opening the browser; `PORT=9000 ./run.sh` uses another port.
 - The server listens on `127.0.0.1` only, and the Mac is kept awake (`caffeinate`) while it runs.
 
@@ -131,7 +131,7 @@ App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (105 tests)
+# Backend (108 tests)
 cd backend
 python -m pytest tests/ -v
 
