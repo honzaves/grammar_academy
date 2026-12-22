@@ -69,8 +69,10 @@ describe("serverData", () => {
   });
 
   it("one failing request does not spoil the others", async () => {
-    failing = ["/api/progress"];
-    expect(await serverData.load()).toMatchObject({ ok: true, progress: {}, xp: { from: "/api/xp" } });
+    failing = ["/api/progress", "/api/settings"];
+    expect(await serverData.load()).toEqual({
+      ok: true, progress: null, xp: { from: "/api/xp" }, settings: null, status: null,
+    });
     failing = ["/api/health"];
     expect(await serverData.load()).toMatchObject({ ok: false, progress: { from: "/api/progress" } });
   });
@@ -126,9 +128,30 @@ describe("serverData", () => {
     expect(posts()).toEqual([["/api/settings", { data: { perSession: 5 } }]]);
   });
 
-  it("has nothing to start or to follow", () => {
+  it("has nothing to start", () => {
     serverData.start()();
-    serverData.subscribe(() => {})();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("calls a subscriber whenever the tab becomes visible, until it is stopped", () => {
+    const visibility = vi.spyOn(document, "visibilityState", "get");
+    const become = (state) => {
+      visibility.mockReturnValue(state);
+      document.dispatchEvent(new Event("visibilitychange"));
+    };
+    const listener = vi.fn();
+    const stop = serverData.subscribe(listener);
+    expect(listener).not.toHaveBeenCalled();
+    become("hidden");
+    expect(listener).not.toHaveBeenCalled();
+    become("visible");
+    expect(listener).toHaveBeenCalledTimes(1);
+    become("hidden");
+    become("visible");
+    expect(listener).toHaveBeenCalledTimes(2);
+    stop();
+    become("visible");
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(fetch).not.toHaveBeenCalled();       // asking is up to the subscriber
   });
 });

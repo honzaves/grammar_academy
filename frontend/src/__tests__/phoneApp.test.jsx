@@ -1,6 +1,7 @@
 /**
  * The whole app in phone mode, against a fake IndexedDB and a fake Mac: what the user sees and
- * which requests are made. The last part checks what must stay as it was on the Mac.
+ * which requests are made. The last part checks the Mac: what must stay as it was there, and
+ * what a tab reads again when the user comes back to it.
  *
  * Every test starts the app anew. It fails on any request but the two offline ones, on React
  * warnings and on console warnings not listed in `expectedWarnings`. Only Date is faked:
@@ -875,18 +876,24 @@ describe("on the phone", () => {
 
 describe("on the Mac", () => {
   let failing;      // urls that fail
+  let stored;       // what the Mac has, by url
+  let held;         // promises that answers wait for, by "METHOD url"
+  let stopped;      // whether the server is
 
   beforeEach(async () => {
-    failing = [];
+    [failing, held, stopped] = [[], {}, false];
+    stored = { "/api/progress": { es: { es_a1_2: { attempts: 4, correct: 3, best_streak: 2 } } } };
     let served = 0;
-    global.fetch = vi.fn(async (url) => {
+    global.fetch = vi.fn(async (url, { method = "GET" } = {}) => {
+      if (stopped) throw new TypeError("Failed to fetch");
       if (failing.includes(url)) return new Response("{}", { status: 500, statusText: "Server Error" });
       if (url === "/api/exercise") {
         served += 1;
         return json({ exercise_id: served, pool_size: 3, source: "live", ...exercise(served) });
       }
-      if (url === "/api/progress") return json({ es: { es_a1_2: { attempts: 4, correct: 3, best_streak: 2 } } });
-      return json(url === "/api/cache/stats" ? [] : {});
+      const reply = json(stored[url] ?? (url === "/api/cache/stats" ? [] : {}));    // as of now
+      await held[`${method} ${url}`];
+      return reply;
     });
     App = (await import("../App")).default;
   });
@@ -987,5 +994,121 @@ describe("on the Mac", () => {
     click("✕ End");
     expect(await screen.findByText("2/2")).toBeInTheDocument();
     expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+  });
+
+  describe("coming back to the tab", () => {
+    const comeBack = async () => {
+      fireEvent(document, new Event("visibilitychange"));
+      await settle();
+    };
+    /** The phone has synced: one more attempt at es_a1_2 (EMPTY), the first at es_a1_1 (FULL). */
+    const phoneSynced = () => {
+      stored["/api/progress"] = { es: {
+        es_a1_1: { attempts: 1, correct: 1, best_streak: 1 },
+        es_a1_2: { attempts: 5, correct: 4, best_streak: 2 },
+      } };
+      stored["/api/xp"] = { es: 30 };
+    };
+
+    it("shows what the phone has synced meanwhile", async () => {
+      await openHome();
+      click("Spanish");
+      expect(card(EMPTY).getByText("4 tries · 75% correct")).toBeInTheDocument();
+      expect(screen.getByText("0/100 xp")).toBeInTheDocument();
+      phoneSynced();
+      await comeBack();
+      expect(card(EMPTY).getByText("5 tries · 80% correct")).toBeInTheDocument();
+      expect(card(FULL).getByText("1 tries · 100% correct")).toBeInTheDocument();
+      expect(screen.getByText("30/100 xp")).toBeInTheDocument();
+    });
+
+    it("keeps everything on screen while the server is stopped, and says so", async () => {
+      phoneSynced();
+      await openHome();
+      const before = body();
+      expect(before).toMatch(/2\/\d+ topics started/);
+      stopped = true;
+      await comeBack();
+      expect(screen.getByText(/Cannot reach the backend/)).toBeInTheDocument();
+      expect(body()).toBe(before.replace(/(?=Grammar AcademyAI-powered)/, "⚠ Cannot reach the backend. Start it with ./run.sh"));
+      stopped = false;
+      await comeBack();
+      expect(body()).toBe(before);
+    });
+
+    it("takes over what could be read when a request fails", async () => {
+      phoneSynced();
+      await openHome();
+      click("Spanish");
+      stored["/api/progress"] = { es: { es_a1_2: { attempts: 6, correct: 6, best_streak: 2 } } };
+      failing = ["/api/xp"];
+      await comeBack();
+      expect(card(EMPTY).getByText("6 tries · 100% correct")).toBeInTheDocument();
+      expect(screen.getByText("30/100 xp")).toBeInTheDocument();
+    });
+
+    it("starts from the stored settings once they can be read", async () => {
+      stopped = true;
+      await openHome();
+      stopped = false;
+      stored["/api/settings"] = { perSession: 7 };
+      await comeBack();
+      await openSettings();
+      expect(screen.getByRole("slider")).toHaveValue("7");
+    });
+
+    it("leaves the settings alone, whether saved or being changed", async () => {
+      stored["/api/settings"] = { perSession: 5, nativeLang: "de" };
+      await openHome();
+      await openSettings();
+      slide(7);
+      const before = body();
+      stored["/api/settings"] = { perSession: 20, nativeLang: "fr" };     // saved in another tab
+      await comeBack();
+      expect(screen.getByRole("slider")).toHaveValue("7");
+      expect(body()).toBe(before);
+      click("Cancel");
+      await openSettings();
+      expect(screen.getByRole("slider")).toHaveValue("5");
+    });
+
+    it("does not disturb a session", async () => {
+      stored["/api/settings"] = { perSession: 3 };
+      await openSession();
+      await waitFor(() => expect(screen.getByPlaceholderText(/Type the missing word/)).toHaveFocus());
+      fireEvent.change(document.activeElement, { target: { value: "respu" } });
+      const [before, asked] = [body(), urls().filter(url => url === "/api/exercise").length];
+      phoneSynced();
+      stored["/api/settings"] = { perSession: 1 };
+      for (const down of [false, true]) {
+        stopped = down;
+        await comeBack();
+        expect(body()).toBe(before);
+        expect(screen.getByPlaceholderText(/Type the missing word/)).toHaveValue("respu");
+        expect(screen.getByPlaceholderText(/Type the missing word/)).toHaveFocus();
+      }
+      expect(urls().filter(url => url === "/api/exercise")).toHaveLength(asked);
+    });
+
+    // Either way the totals first read are those without the result just given.
+    it.each([
+      ["given while the totals are being read", ["GET /api/progress", "GET /api/xp"], () => [comeBack, answer]],
+      ["still being saved", ["POST /api/progress"], () => [answer, comeBack]],
+    ])("does not lose a result %s", async (_, waiting, steps) => {
+      await openSession();
+      const reply = deferred();
+      for (const request of waiting) held[request] = reply.promise;
+      for (const step of steps()) await step();
+      await settle();
+      phoneSynced();        // the Mac's totals once it has stored this first attempt at FULL
+      held = {};
+      reply.resolve();
+      await settle();
+      click("✕ End");
+      click("← Topics");
+      expect(card(FULL).getByText("1 tries · 100% correct")).toBeInTheDocument();
+      expect(card(EMPTY).getByText("5 tries · 80% correct")).toBeInTheDocument();
+      expect(screen.getByText("30/100 xp")).toBeInTheDocument();
+    });
   });
 });

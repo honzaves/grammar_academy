@@ -91,7 +91,7 @@ export default function App() {
   });
   const [cacheStats, setCacheStats] = useState([]);
   const [dataOk, setDataOk] = useState(true);   // Mac: backend reachable; phone: storage readable
-  const settingsChosen = useRef(false);         // the user has saved settings since the app was opened
+  const settingsFixed = useRef(false);          // load() no longer changes them until the app is reopened
 
   // Phone only
   const [status, setStatus] = useState(null);   // of its copy; a new object after every load()
@@ -104,14 +104,25 @@ export default function App() {
     let started = 0, shown = 0;
     const load = async () => {
       const turn = ++started;
-      const stored = await data.load();
+      let stored, saved;
+      do {
+        saved = saving.current;
+        if (!data.phone) await saved;
+        stored = await data.load();
+      } while (!data.phone && saved !== saving.current);    // it may lack a result given meanwhile
       if (turn < shown) return;       // a newer answer is on screen, or the app is closed
       shown = turn;
       setDataOk(stored.ok);
       if (data.phone && !stored.ok) return;     // nothing was read: keep what is on screen
-      setProgress(stored.progress); setXp(stored.xp); setStatus(stored.status);
-      // Settings chosen here win: storing them may have failed, or not be finished yet.
-      if (!settingsChosen.current) setCfg(v=>({...v,...stored.settings}));
+      setStatus(stored.status);
+      // null: that request failed
+      if (stored.progress) setProgress(stored.progress);
+      if (stored.xp) setXp(stored.xp);
+      if (stored.settings && !settingsFixed.current) {
+        setCfg(v=>({...v,...stored.settings}));
+        // The Mac's are read once: another tab must not change a session under way in this one.
+        settingsFixed.current = !data.phone;
+      }
     };
     load();
     const unsubscribe = data.subscribe(load);
@@ -243,7 +254,7 @@ export default function App() {
   const handleRetry = () => newSession(topic,level,lang);
 
   const saveSettings = async nc => {
-    settingsChosen.current = true;
+    settingsFixed.current = true;       // storing them may fail, or not be finished at the next load()
     setCfg(nc);
     await data.saveSettings(nc).catch(e=>console.warn("The settings could not be saved", e));
     setView(lang?"curriculum":"home");

@@ -13,11 +13,20 @@ export const serverData = {
   phone: false,
 
   start: () => () => {},
-  subscribe: () => () => {},
 
-  /** Never rejects: what could not be loaded is empty. `ok` is the health check. */
+  /**
+   * Call `listener` whenever the tab becomes visible again: the phone may have synced
+   * meanwhile. Returns a function that stops it.
+   */
+  subscribe(listener) {
+    const onVisible = () => { if (document.visibilityState === "visible") listener(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  },
+
+  /** Never rejects: what could not be loaded is null. `ok` is the health check. */
   async load() {
-    const get = (url) => api.get(url).catch(() => ({}));
+    const get = (url) => api.get(url).catch(() => null);
     const [ok, progress, xp, settings] = await Promise.all([
       api.get("/api/health").then(() => true, () => false),
       get("/api/progress"),
