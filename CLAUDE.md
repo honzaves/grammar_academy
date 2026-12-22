@@ -10,19 +10,28 @@ The curriculum topics (titles, descriptions, CEFR levels) are hardcoded in the f
 
 ## Running the project
 
-**Prerequisites:** Python 3.12+, Node 18+, Ollama running locally with at least one model pulled.
+**Prerequisites:** Python 3.12+, Node 18+, and for `LLM_BACKEND=ollama` a running Ollama with at least one model pulled. `run.sh` uses `backend/venv`.
+
+```bash
+# Run the app (from the repo root): one process, UI + API on http://localhost:8001
+./run.sh                           # --no-browser to skip opening it
+```
+
+`run.sh` runs `backend/serve.py`, which binds the port, builds `frontend/dist` if it is stale, and serves it with the API.
+
+Development with hot reload stays two processes:
 
 ```bash
 # Backend (from backend/)
 pip install -r requirements-dev.txt   # includes test deps; use requirements.txt for production
-uvicorn main:app --reload             # listens on http://localhost:8000
+uvicorn main:app --reload --port 8001
 
 # Frontend (from frontend/)
 npm install
 npm run dev                        # listens on http://localhost:5173
 ```
 
-The Vite dev server proxies `/api/*` requests to `localhost:8000`, so the frontend talks to the backend transparently.
+The Vite dev server proxies `/api/*` requests to `localhost:8001` (or `$PORT`), so the frontend talks to the backend transparently. Ports 8000 and 8080 belong to other apps on this Mac.
 
 ## Running tests
 
@@ -38,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 93 backend, 53 frontend (146 total). All must pass before merging.**
+**Current test counts: 104 backend, 53 frontend (157 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -46,7 +55,9 @@ All tests are self-contained:
 |---|---|---|
 | `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama chat endpoint |
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (overridable per-request) |
-| `DB_PATH` | `course.db` | SQLite file path |
+| `DB_PATH` | `backend/course.db` | SQLite file path |
+| `PORT` | `8001` | Port for `./run.sh` (and the Vite dev proxy target) |
+| `UI_DIST` | `frontend/dist` | Built UI served at `/`, if the folder exists |
 | `POOL_TARGET` | `15` | Target number of cached exercises per topic |
 | `LLM_BACKEND` | `mlx` | LLM backend: `mlx` (in-process, Apple silicon) or `ollama` (HTTP) |
 | `LLM_RETRIES` | `2` | Generation retries on runtime failure (both backends → up to 3 attempts) |
@@ -57,8 +68,11 @@ All tests are self-contained:
 
 ```
 grammar_academy/
+├── run.sh                   # Start everything: backend/venv's Python runs serve.py (under caffeinate)
 ├── backend/
-│   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, CORS, include_router, /api/health
+│   ├── serve.py             # Bind port → build UI if stale → uvicorn; forced exit on quit
+│   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, include_router, /api/health, mount_ui (last)
+│   ├── ui.py                # mount_ui(): serves frontend/dist at / (no-cache outside assets/)
 │   ├── config.py            # Env vars + LANG_NAMES map
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
@@ -80,6 +94,8 @@ grammar_academy/
 │       ├── conftest.py      # Fresh temp-DB + LLM mock fixtures
 │       ├── test_api.py      # Integration tests (every REST endpoint)
 │       ├── test_llm.py      # Unit tests (JSON extraction strategies + required-key retry)
+│       ├── test_serve.py    # UI staleness/build + real server processes (port in use, restart, Ctrl+C)
+│       ├── test_ui.py       # Static serving, no CORS, DB_PATH default
 │       └── test_utils.py    # Unit tests (pure utility functions, imported via main re-exports)
 │
 └── frontend/
@@ -108,7 +124,7 @@ grammar_academy/
     │       ├── App.test.jsx      # Integration tests (render + navigate)
     │       ├── constants.test.js # Unit tests for constants module
     │       └── fuzzyGrade.test.js # Unit tests for grading logic
-    ├── vite.config.js       # Includes vitest config + /api proxy
+    ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer)
     └── package.json
 ```
 
@@ -124,7 +140,7 @@ grammar_academy/
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
-**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
+**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
 
 **LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: loads `MLX_MODEL` up front — ~7s and ~16GB resident, and `uvicorn --reload` reloads it each restart; ollama: pings the server). At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 
@@ -176,6 +192,9 @@ npx vitest run src/__tests__/App.test.jsx
 ## Gotchas
 
 - `database.py` reads `config.DB_PATH` lazily (via the module reference, not a cached import-time value) so that test monkeypatching of the env var works correctly. Never change this to `from config import DB_PATH` — that would cache the value at import time and break tests.
+- There is deliberately no CORS middleware: UI and API share one address, and an open rule would let any website call the delete endpoints.
+- Quitting `serve.py` ends with `os._exit`, because a normal exit waits for the generation running on the mlx thread.
+- `tests/conftest.py` sets `DB_PATH` and `UI_DIST` before any app import so tests never touch the real database or a local build. Keep that at the top.
 - `generate_json` must be patched in the modules that imported it: `theory.generate_json` and `exercises.generate_json` — the conftest does this already.
 - `main.py` re-exports `_normalise` / `_levenshtein` / `_similarity` / `is_near_duplicate` / `build_theory_prompt` / `build_exercise_prompt` so `tests/test_utils.py` can import everything via `main`. Keep the re-exports when touching main.py.
 - The DB-level `UNIQUE` index on `exercises(lang, topic_id, question)` means `INSERT OR IGNORE` silently discards exact duplicates. `cursor.lastrowid == 0` after such an insert signals the row was dropped.

@@ -1,8 +1,8 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 
@@ -23,6 +23,8 @@ from config import OLLAMA_URL, DEFAULT_MODEL
 from duplicate import _normalise, _levenshtein, _similarity, is_near_duplicate  # noqa: F401
 from theory import build_theory_prompt  # noqa: F401
 from exercises import build_exercise_prompt  # noqa: F401
+
+from ui import mount_ui
 
 # ── Backend readiness (hard fail at startup) ──────────────────────────────────
 
@@ -61,7 +63,6 @@ async def lifespan(app: "FastAPI"):
 # ── App ───────────────────────────────────────────────────────────────────────
 
 app = FastAPI(title="Language Course API", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 # ── Database ──────────────────────────────────────────────────────────────────
 
@@ -86,3 +87,8 @@ def health():
     active_model = config.MLX_MODEL if config.LLM_BACKEND == "mlx" else DEFAULT_MODEL
     return {"status": "ok", "backend": config.LLM_BACKEND,
             "model": active_model, "ollama": OLLAMA_URL}
+
+
+# ── Built web app (keep last: the mount at "/" catches every path not matched above) ──
+
+mount_ui(app, Path(config.UI_DIST))

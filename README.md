@@ -7,16 +7,19 @@ Eight languages (Spanish, French, German, Portuguese, Chinese, Japanese, Korean,
 ## Architecture
 
 ```
-frontend/   React + Vite         (port 5173)
-backend/    FastAPI + SQLite      (port 8000)
-course.db   auto-created on first run
+run.sh      starts everything as one process on http://localhost:8001
+frontend/   React + Vite          (built into frontend/dist, served by the backend)
+backend/    FastAPI + SQLite
+backend/course.db   auto-created on first run
 ```
 
 ### Backend modules
 
 ```
 backend/
-├── main.py              Entry point — thin orchestrator: startup checks, routers, /api/health
+├── serve.py             What run.sh runs: build the UI if stale, serve it with the API, open the browser
+├── main.py              FastAPI app — thin orchestrator: startup checks, routers, /api/health, built UI
+├── ui.py                Serves frontend/dist at /
 ├── config.py            Env vars and language name map
 ├── database.py          SQLite context manager and schema init
 ├── duplicate.py         Near-duplicate exercise detection (Levenshtein)
@@ -72,52 +75,67 @@ Near-duplicate detection (Levenshtein similarity ≥ 85%) prevents the model fro
 
 ## Setup
 
-### 1. Backend
+Once:
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+python -m venv venv             # run.sh uses backend/venv
+source venv/bin/activate
 pip install -r requirements-dev.txt   # use requirements.txt for production
 pip install -r requirements-mlx.txt   # mlx backend (default, Apple silicon only)
-uvicorn main:app --reload
 ```
 
-The default backend is `mlx`: the model (`MLX_MODEL`) is loaded in-process at startup — expect a few seconds of load time and ~16 GB resident memory. Startup **hard-fails** if the selected backend isn't available. Note that `uvicorn --reload` reloads the model on every code change.
+Node 18+ is needed to build the UI.
+
+## Running
+
+```bash
+./run.sh                 # from the repo root
+```
+
+This starts one process on http://localhost:8001 and opens it in the browser. Quit with Ctrl+C.
+
+- The UI is built first (`npm run build`, plus `npm ci` if `node_modules` is missing) when `frontend/dist` is missing or older than the frontend sources. If the build fails, nothing starts.
+- `./run.sh --no-browser` skips opening the browser; `PORT=9000 ./run.sh` uses another port.
+- The server listens on `127.0.0.1` only, and the Mac is kept awake (`caffeinate`) while it runs.
+
+The default backend is `mlx`: the model (`MLX_MODEL`) is loaded in-process at startup — expect a few seconds of load time and ~16 GB resident memory. Startup **hard-fails** if the selected backend isn't available.
 
 To use Ollama instead (any platform, no mlx install needed):
 
 ```bash
 ollama serve
 ollama pull gemma4:31b            # or whichever model you prefer
-LLM_BACKEND=ollama uvicorn main:app --reload
+LLM_BACKEND=ollama ./run.sh
 ```
 
-API: http://localhost:8000  
-Interactive docs: http://localhost:8000/docs
+Interactive API docs: http://localhost:8001/docs
 
-### 2. Frontend
+## Development
+
+Two processes, with hot reload:
 
 ```bash
-cd frontend
+# from backend/ (venv active)
+uvicorn main:app --reload --port 8001
+
+# from frontend/
 npm install
 npm run dev
 ```
 
-App: http://localhost:5173
-
-The Vite dev server proxies all `/api/*` requests to `localhost:8000`.
+App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to `localhost:8001` (or `$PORT`). Note that `uvicorn --reload` reloads the model on every code change.
 
 ## Running tests
 
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (90 tests)
+# Backend (104 tests)
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (49 tests)
+# Frontend (53 tests)
 cd frontend
 npm test
 ```
@@ -132,11 +150,13 @@ npm test
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 | `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama endpoint (ollama backend only) |
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (also set in `frontend/src/constants.js`) |
-| `DB_PATH` | `course.db` | SQLite file path |
+| `DB_PATH` | `backend/course.db` | SQLite file path |
+| `PORT` | `8001` | Port for `./run.sh` (and the dev proxy target) |
+| `UI_DIST` | `frontend/dist` | Built UI served at `/`, if the folder exists |
 | `POOL_TARGET` | `15` | Exercises to cache per topic |
 
 ```bash
-LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
+LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b ./run.sh
 ```
 
 ## API endpoints
@@ -167,7 +187,7 @@ LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b uvicorn main:app --reload
 
 ## Notes
 
-- All data (progress, XP, exercises, theory, settings) lives in `course.db` — survives restarts and browser clears
+- All data (progress, XP, exercises, theory, settings) lives in `backend/course.db` — survives restarts and browser clears
 - Cached exercises are marked ⚡ cached in the UI; live-generated ones show ✦ live
 - All generation is retried up to 3 times (`LLM_RETRIES`) and handles malformed, fenced, or truncated model output gracefully; theory lessons are only cached once all required sections are present
 - The DB viewer page (`/db-viewer.html`) lets you inspect and clean the database without SQL

@@ -2,8 +2,20 @@
 Test configuration: temporary per-test SQLite file + Ollama mock.
 All tests import `client` from here via fixture injection.
 """
-import os
+import atexit
 import json
+import os
+import shutil
+import tempfile
+
+# Before any app import: config reads these once. Without them, tests that import main
+# outside the client fixture would run init_db() on the real course.db, and a local
+# frontend build would be mounted into the app under test.
+_TMP = tempfile.mkdtemp(prefix="grammar-tests-")
+atexit.register(shutil.rmtree, _TMP, ignore_errors=True)
+os.environ["DB_PATH"] = os.path.join(_TMP, "course.db")
+os.environ["UI_DIST"] = os.path.join(_TMP, "no-dist")
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -38,7 +50,7 @@ def client(monkeypatch, tmp_path):
     for mod_name in list(sys.modules.keys()):
         if mod_name in (
             "main", "config", "database", "duplicate",
-            "llm", "ollama_client", "theory", "exercises", "models",
+            "llm", "ollama_client", "theory", "exercises", "models", "ui",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
             "routes.theory",

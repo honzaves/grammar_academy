@@ -1,8 +1,12 @@
 import os
+from pathlib import Path
+
+_BACKEND = Path(__file__).resolve().parent
 
 OLLAMA_URL    = os.getenv("OLLAMA_URL",    "http://localhost:11434/api/chat")
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL",  "gemma4:31b")
-DB_PATH       = os.getenv("DB_PATH",       "course.db")
+DB_PATH       = os.getenv("DB_PATH",       str(_BACKEND / "course.db"))
+UI_DIST       = os.getenv("UI_DIST",       str(_BACKEND.parent / "frontend" / "dist"))
 POOL_TARGET    = int(os.getenv("POOL_TARGET",    "15"))
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "3000"))
 OLLAMA_RETRIES = int(os.getenv("OLLAMA_RETRIES",   "2"))

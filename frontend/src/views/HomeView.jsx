@@ -10,7 +10,7 @@ export default function HomeView({ onSelect, progress, xp, backendOk }) {
           margin: "16px 0", padding: "12px 16px", background: "#3d1014",
           border: "1px solid var(--err)", borderRadius: 8, fontSize: 13, color: "var(--err)",
         }}>
-          ⚠ Cannot reach the backend at <code>localhost:8000</code>. Run: <code>uvicorn main:app --reload</code>
+          ⚠ Cannot reach the backend. Start it with <code>./run.sh</code>
         </div>
       )}
       <div style={{ textAlign: "center", padding: "48px 0 40px" }}>
