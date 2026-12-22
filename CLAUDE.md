@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 125 backend, 72 frontend (197 total). All must pass before merging.**
+**Current test counts: 125 backend, 81 frontend (206 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -120,7 +120,7 @@ grammar_academy/
     │   │   ├── ResultsView.jsx   # End-of-session grade + stats
     │   │   └── SettingsView.jsx  # Model, language, exercise types, cache table
     │   ├── utils/
-    │   │   ├── bulkGenerate.js   # runBulk() + waitForFill()
+    │   │   ├── bulkGenerate.js   # runBulk() + waitForFill() + the one bulk run's state
     │   │   └── fuzzyGrade.js     # levenshtein + norm + fuzzyGrade
     │   └── __tests__/
     │       ├── setup.js
@@ -144,7 +144,7 @@ grammar_academy/
 
 **Per-topic async locks.** `fill_pool()` acquires a per-topic `asyncio.Lock` before generating to prevent multiple concurrent fill tasks for the same topic from racing each other and producing duplicates.
 
-**Following generation.** The frontend never infers that generation finished from the exercise count. `POST /api/pregenerate` counts a fill as running (`fill_queued` → `tracked_fill_pool`) and `GET /api/pregenerate/{lang}/{topic_id}` reports it; `waitForFill()` polls that. `/api/exercise` queues plain `fill_pool` on purpose: when the request raises, its background task never runs, so a tracked fill would stay "running" forever. The counter is in memory.
+**Following generation.** The frontend never infers that generation finished from the exercise count. `POST /api/pregenerate` counts a fill as running (`fill_queued` → `tracked_fill_pool`) and `GET /api/pregenerate/{lang}/{topic_id}` reports it; `waitForFill()` polls that. Generation errors are swallowed by the backend, so a bulk fill that adds nothing is treated as failed. The one bulk run is module state in `utils/bulkGenerate.js` (read with `useSyncExternalStore`), so it survives leaving the view; tests clear it with `resetBulk()`. `/api/exercise` queues plain `fill_pool` on purpose: when the request raises, its background task never runs, so a tracked fill would stay "running" forever. The counter is in memory.
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 

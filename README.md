@@ -120,7 +120,7 @@ The curriculum page of a language has two bulk buttons:
 - **＋ Generate missing** keeps everything, adds a lesson to each topic that has none, and tops each topic up to 50 exercises. Script topics get a lesson only. Running it again continues where it stopped.
 - **⟳ Reset & Generate All** deletes the language's exercises and lessons first, then generates them again (script topics are left alone).
 
-Either can take hours, and the tab must stay open. A topic that fails is marked in the progress list and the run goes on. Going to another page of the app does not stop a run, but its progress list is not shown again when you come back.
+Either can take hours, and the tab must stay open. A topic that fails (including one that gained no exercises) is marked in the progress list and the run goes on; the summary also counts topics that ended below 50. Only one run can be active at a time. Going to another page does not stop it: the progress list is on every language's curriculum page until you close it, and Cancel works from there. Reloading or closing the tab ends the run.
 
 ## Development
 
@@ -146,7 +146,7 @@ Tests are fully self-contained — no LLM backend needs to be running or install
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (72 tests)
+# Frontend (81 tests)
 cd frontend
 npm test
 ```

@@ -4,6 +4,8 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import CurriculumView from "../views/CurriculumView";
+import BulkProgress from "../components/BulkProgress";
+import { resetBulk } from "../utils/bulkGenerate";
 
 const ok = (body) => Promise.resolve({ ok: true, statusText: "OK", json: () => Promise.resolve(body) });
 
@@ -15,6 +17,7 @@ const view = (lang = "es") => render(
 const tick = (ms) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 afterEach(() => {
+  resetBulk();
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -92,8 +95,93 @@ describe("Curriculum generation", () => {
     expect(screen.getByText("＋ Generate missing")).toBeDisabled();
     expect(screen.getByText("⟳ Reset & Generate All")).toBeDisabled();
     await tick(60_000);
-    expect(screen.getByText(/Finished with failures/)).toBeInTheDocument();
+    expect(screen.getByText(/Generation finished with gaps/)).toBeInTheDocument();
     expect(screen.queryByText("✓ Generation complete")).not.toBeInTheDocument();
     expect(screen.getByText("＋ Generate missing")).toBeEnabled();
+  });
+});
+
+describe("A bulk run outlives the view", () => {
+  const start = () => {
+    vi.useFakeTimers();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    // the first fill never finishes
+    global.fetch = vi.fn((url, opts) => ok(
+      opts?.method === "POST" ? { new_target: 50 } : { running: true, cached: 3 }
+    ));
+    const first = view("es");
+    fireEvent.click(screen.getByText("＋ Generate missing"));
+    return first;
+  };
+  const bulkButtons = () => [
+    screen.getByText("＋ Generate missing"), screen.getByText("⟳ Reset & Generate All"),
+  ];
+
+  it("is shown again on return, can be cancelled, and stays until closed", async () => {
+    const first = start();
+    await tick(1_000);
+    first.unmount();
+    await tick(10_000);
+
+    const second = view("es");
+    expect(screen.getByText("Generating Spanish…")).toBeInTheDocument();
+    bulkButtons().forEach(b => expect(b).toBeDisabled());
+
+    fireEvent.click(screen.getByText("Cancel"));
+    expect(screen.getByText("Cancelling…")).toBeDisabled();
+    await tick(5_000);
+    expect(screen.getByText("Generation cancelled")).toBeInTheDocument();
+    bulkButtons().forEach(b => expect(b).toBeEnabled());
+    const requests = global.fetch.mock.calls.length;
+    await tick(60_000);
+    expect(global.fetch.mock.calls.length).toBe(requests);
+
+    second.unmount();
+    view("es");
+    expect(screen.getByText("Generation cancelled")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Close"));
+    expect(screen.queryByText("Generation cancelled")).not.toBeInTheDocument();
+  });
+
+  it("blocks the bulk buttons of other languages and says which one is running", async () => {
+    const first = start();
+    await tick(1_000);
+    first.unmount();
+
+    view("fr");
+    expect(screen.getByText("Generating Spanish…")).toBeInTheDocument();
+    expect(screen.getByText(/Only one bulk run at a time\. This one is for Spanish\./)).toBeInTheDocument();
+    bulkButtons().forEach(b => expect(b).toBeDisabled());
+  });
+});
+
+describe("BulkProgress", () => {
+  const topic = (id, extra) => ({
+    id, title: `T ${id}`, level: "A1", theoryStatus: "done", exerciseStatus: "done",
+    exerciseCount: 50, exerciseTarget: 50, ...extra,
+  });
+  const panel = (topics, extra) => render(
+    <BulkProgress run={{ running: false, cancelled: false, topics, ...extra }}
+      langName="Japanese" onCancel={() => {}} onClose={() => {}} />
+  );
+
+  it("says complete only when nothing failed or fell short", () => {
+    panel([topic("a"), topic("b", { writing_system: true, exerciseCount: 0 })]);
+    expect(screen.getByText("✓ Generation complete")).toBeInTheDocument();
+    expect(screen.getByText("theory ✓")).toBeInTheDocument();
+    expect(screen.queryByText(/below 50|failed/)).not.toBeInTheDocument();
+  });
+
+  it("counts topics below the target", () => {
+    panel([topic("a", { exerciseCount: 15 }), topic("b", { exerciseCount: 30 })]);
+    expect(screen.getByText("Generation finished with gaps")).toBeInTheDocument();
+    expect(screen.getByText("2 / 2 topics done · 2 topics below 50")).toBeInTheDocument();
+    expect(screen.getByText("theory ✓ · 15 / 50 exercises")).toBeInTheDocument();
+  });
+
+  it("counts failed topics", () => {
+    panel([topic("a"), topic("b", { exerciseStatus: "error", exerciseCount: 12 })]);
+    expect(screen.getByText("Generation finished with gaps")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2 topics done · 1 failed")).toBeInTheDocument();
   });
 });

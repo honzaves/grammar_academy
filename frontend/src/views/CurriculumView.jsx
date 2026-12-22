@@ -1,7 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { LEVELS, LEVEL_INFO, LANGS, EXERCISE_BULK_TARGET } from "../constants";
 import { getTopics } from "../topics";
-import { requestExercises, runBulk, waitForFill } from "../utils/bulkGenerate";
+import {
+  requestExercises, waitForFill,
+  subscribeBulk, getBulkRun, startBulk, cancelBulk, closeBulk,
+} from "../utils/bulkGenerate";
 import BulkProgress from "../components/BulkProgress";
 import XpBar from "../components/XpBar";
 import TopicRing from "../components/TopicRing";
@@ -12,9 +15,8 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
   const [theoryTopic, setTheoryTopic] = useState(null);
   // pregenning[topic.id] = { count: N, target: N } while generating, absent/null otherwise
   const [pregenning, setPregenning] = useState({});
-  const [bulk, setBulk] = useState(null);
+  const bulk = useSyncExternalStore(subscribeBulk, getBulkRun);
   const leftRef = useRef(false);
-  const cancelRef = useRef(false);
 
   const langInfo = LANGS[lang];
   const topics = getTopics(lang);
@@ -22,7 +24,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
   const getTP = (id) => progress[lang]?.[id] || { attempts: 0, correct: 0, best_streak: 0 };
 
   // Stops "Generate more" from polling after the view is left. A bulk run is
-  // deliberately left going: it takes hours and only its panel is lost.
+  // deliberately left going: it takes hours.
   useEffect(() => {
     leftRef.current = false;
     return () => { leftRef.current = true; };
@@ -44,7 +46,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
     }
   };
 
-  const handleBulk = async (wipe) => {
+  const handleBulk = (wipe) => {
     const all = LEVELS.flatMap(lv => (topics[lv] || []).map(t => ({ ...t, level: lv })));
     const selected = wipe ? all.filter(t => !t.writing_system) : all;
 
@@ -61,24 +63,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
         `This can take hours. The tab must stay open.`
     )) return;
 
-    cancelRef.current = false;
-    setBulk({
-      running: true, cancelled: false,
-      topics: selected.map(t => ({
-        ...t, theoryStatus: "pending", exerciseStatus: "pending",
-        exerciseCount: 0, exerciseTarget: EXERCISE_BULK_TARGET,
-      })),
-    });
-
-    await runBulk({
-      lang, topics: selected, cfg, wipe,
-      cancelled: () => cancelRef.current,
-      onUpdate: (topicId, patch) => setBulk(b => ({
-        ...b, topics: b.topics.map(t => t.id === topicId ? { ...t, ...patch } : t),
-      })),
-    });
-
-    setBulk(b => ({ ...b, running: false, cancelled: cancelRef.current }));
+    startBulk({ lang, topics: selected, cfg, wipe });
   };
 
   return (
@@ -96,11 +81,12 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
         <div style={{ marginLeft: "auto", minWidth: 160 }}><XpBar xp={langXp} size="md" /></div>
       </div>
 
-      {/* Bulk generation progress — persists until the user closes it */}
+      {/* The app's one bulk run, whatever its language — persists until closed */}
       {bulk && (
-        <BulkProgress run={bulk} langName={langInfo.name}
-          onCancel={() => { cancelRef.current = true; }}
-          onClose={() => setBulk(null)} />
+        <BulkProgress run={bulk} langName={LANGS[bulk.lang].name}
+          note={bulk.running && bulk.lang !== lang &&
+            `Only one bulk run at a time. This one is for ${LANGS[bulk.lang].name}.`}
+          onCancel={cancelBulk} onClose={closeBulk} />
       )}
 
       <div style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap", alignItems: "center" }}>

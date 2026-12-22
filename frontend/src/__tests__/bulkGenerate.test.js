@@ -1,7 +1,7 @@
 /**
  * The bulk generation loop against a fake backend. `interval: 0` so polls are instant.
  */
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { runBulk, waitForFill } from "../utils/bulkGenerate";
 
 const CFG = { model: "m", nativeLang: "en", types: ["fill_blank"] };
@@ -10,12 +10,16 @@ const topic = (id, extra = {}) => ({ id, title: `T ${id}`, desc: "d", level: "A1
 let calls;    // ["METHOD url", body]
 let cached;   // topic id -> exercise count
 let status;   // (topicId) => {running, cached} | throws
+let failDelete;   // urls whose DELETE answers 500
+let warn;
 
 const ok = (body) => Promise.resolve({ ok: true, statusText: "OK", json: () => Promise.resolve(body) });
 
 beforeEach(() => {
   calls = [];
   cached = {};
+  failDelete = [];
+  warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   status = (id) => ({ running: false, cached: cached[id] ?? 0 });
   global.fetch = vi.fn((url, opts = {}) => {
     const method = opts.method || "GET";
@@ -25,6 +29,13 @@ beforeEach(() => {
       try { return ok(status(url.split("/").pop())); }
       catch (e) { return Promise.reject(e); }
     }
+    if (method === "DELETE") {
+      if (failDelete.includes(url)) {
+        return Promise.resolve({ ok: false, statusText: "Server Error", json: () => Promise.resolve({ detail: "x" }) });
+      }
+      if (url.startsWith("/api/cache/")) delete cached[url.split("/").pop()];
+      return ok({ ok: true });
+    }
     if (url === "/api/pregenerate") {
       const current = cached[body.topic_id] ?? 0;
       cached[body.topic_id] = current + body.count;
@@ -33,6 +44,8 @@ beforeEach(() => {
     return ok({});
   });
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 const urls = () => calls.map(c => c[0]);
 const posts = (url) => calls.filter(c => c[0] === `POST ${url}`).map(c => c[1]);
@@ -72,6 +85,7 @@ describe("runBulk", () => {
   });
 
   it("reset deletes first, then asks for 50", async () => {
+    cached = { a: 12, b: 50 };
     await run([topic("a"), topic("b")], { wipe: true });
     expect(urls().slice(0, 4)).toEqual([
       "DELETE /api/cache/es/a", "DELETE /api/theory/es/a",
@@ -93,11 +107,29 @@ describe("runBulk", () => {
     expect(state.a).toMatchObject({ exerciseStatus: "done", exerciseCount: 7 });
   });
 
-  it("marks a topic failed when its fill ends with no exercises", async () => {
-    status = () => ({ running: false, cached: 0 });
+  it.each([0, 12])("marks a topic failed when its fill adds nothing to %i", async (n) => {
+    status = () => ({ running: false, cached: n });
     const state = await run([topic("a")]);
-    expect(state.a).toMatchObject({ exerciseStatus: "error", exerciseCount: 0 });
+    expect(state.a).toMatchObject({ exerciseStatus: "error", exerciseCount: n });
   });
+
+  it("marks a topic done with its real count when its fill stops short", async () => {
+    status = () => ({ running: false, cached: posts("/api/pregenerate").length ? 30 : 12 });
+    const state = await run([topic("a")]);
+    expect(state.a).toMatchObject({ exerciseStatus: "done", exerciseCount: 30 });
+  });
+
+  it.each(["/api/cache/es/a", "/api/theory/es/a"])(
+    "reset marks a topic failed when DELETE %s fails, and goes on", async (url) => {
+      cached = { a: 50, b: 50 };
+      failDelete = [url];
+      const state = await run([topic("a"), topic("b")], { wipe: true });
+      expect(state.a).toMatchObject({ theoryStatus: "error", exerciseStatus: "error", deleteFailed: true });
+      expect(posts("/api/theory").map(p => p.topic_id)).toEqual(["b"]);
+      expect(posts("/api/pregenerate").map(p => p.topic_id)).toEqual(["b"]);
+      expect(state.b.exerciseStatus).toBe("done");
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("a"), expect.any(Error));
+    });
 
   it("marks the topic failed after 5 failed status checks in a row", async () => {
     let failed = 0;
@@ -107,6 +139,7 @@ describe("runBulk", () => {
     };
     const state = await run([topic("a"), topic("b")]);
     expect(failed).toBe(5);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("exercises"), expect.any(Error));
     expect(state.a.exerciseStatus).toBe("error");
     expect(state.b.exerciseStatus).toBe("done");
   });
@@ -117,6 +150,7 @@ describe("runBulk", () => {
       url === "/api/theory" ? Promise.reject(new Error("bad lesson")) : realFetch(url, opts));
     const state = await run([topic("a")]);
     expect(state.a).toMatchObject({ theoryStatus: "error", exerciseStatus: "done" });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("lesson"), expect.any(Error));
   });
 
   it("cancel stops before the next topic", async () => {

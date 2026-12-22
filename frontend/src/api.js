@@ -8,7 +8,7 @@ const api = {
                           body: JSON.stringify(b),
                           signal: AbortSignal.timeout(ms),
                         }).then(r => { if (!r.ok) throw new Error(r.statusText); return r.json(); }),
-  del:  (p)           => fetch(p, { method: "DELETE" }).then(r => r.json()),
+  del:  (p)           => fetch(p, { method: "DELETE" }).then(r => { if (!r.ok) throw new Error(r.statusText); return r.json(); }),
 };
 
 export default api;

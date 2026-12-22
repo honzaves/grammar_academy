@@ -1,7 +1,9 @@
-import { LEVELS, LEVEL_INFO } from "../constants";
+import { LEVELS, LEVEL_INFO, EXERCISE_BULK_TARGET } from "../constants";
 
 const isDone = (t) => t.theoryStatus === "done" && t.exerciseStatus === "done";
 const hasError = (t) => t.theoryStatus === "error" || t.exerciseStatus === "error";
+const isShort = (t) =>
+  !t.writing_system && t.exerciseStatus === "done" && t.exerciseCount < EXERCISE_BULK_TARGET;
 
 function TopicRow({ t, active }) {
   const isRunning = active && (t.theoryStatus === "running" || t.exerciseStatus === "running");
@@ -13,8 +15,9 @@ function TopicRow({ t, active }) {
   if (t.theoryStatus === "running") detail = "generating theory…";
   else if (t.exerciseStatus === "running") detail = `exercises ${t.exerciseCount} / ${t.exerciseTarget}`;
   else if (done) detail = t.writing_system ? "theory ✓"
-    : t.exerciseCount < t.exerciseTarget ? `theory ✓ · ${t.exerciseCount} / ${t.exerciseTarget} exercises`
+    : isShort(t) ? `theory ✓ · ${t.exerciseCount} / ${EXERCISE_BULK_TARGET} exercises`
     : `theory ✓ · ${t.exerciseCount} exercises`;
+  else if (t.deleteFailed) detail = "delete failed";
   else if (failed) detail = [
     t.theoryStatus === "error" && "theory failed",
     t.exerciseStatus === "error" && "exercises failed",
@@ -29,13 +32,17 @@ function TopicRow({ t, active }) {
   );
 }
 
-/** Progress of a bulk generation run: {running, cancelled, topics}. */
-export default function BulkProgress({ run, langName, onCancel, onClose }) {
+/**
+ * Progress of a bulk generation run: {running, cancelling, cancelled, topics}.
+ * `note` is shown under the heading.
+ */
+export default function BulkProgress({ run, langName, note, onCancel, onClose }) {
   const failed = run.topics.filter(hasError).length;
+  const short = run.topics.filter(isShort).length;
   const title =
     run.running ? `Generating ${langName}…` :
     run.cancelled ? "Generation cancelled" :
-    failed ? "Finished with failures" :
+    failed || short ? "Generation finished with gaps" :
     "✓ Generation complete";
 
   return (
@@ -46,13 +53,16 @@ export default function BulkProgress({ run, langName, onCancel, onClose }) {
           <span style={{ marginLeft: 10, fontSize: 12, color: "var(--dim)" }}>
             {run.topics.filter(isDone).length} / {run.topics.length} topics done
             {failed > 0 && ` · ${failed} failed`}
+            {short > 0 && ` · ${short} ${short === 1 ? "topic" : "topics"} below ${EXERCISE_BULK_TARGET}`}
           </span>
         </div>
         <button className="btn" style={{ fontSize: 12, padding: "4px 10px" }}
+          disabled={run.cancelling}
           onClick={run.running ? onCancel : onClose}>
-          {run.running ? "Cancel" : "Close"}
+          {run.cancelling ? "Cancelling…" : run.running ? "Cancel" : "Close"}
         </button>
       </div>
+      {note && <div style={{ fontSize: 12, color: "var(--dim)", marginBottom: 8 }}>{note}</div>}
       <div style={{ maxHeight: 280, overflowY: "auto", display: "flex", flexDirection: "column", gap: 1 }}>
         {LEVELS.map(lv => {
           const lvTopics = run.topics.filter(t => t.level === lv);
