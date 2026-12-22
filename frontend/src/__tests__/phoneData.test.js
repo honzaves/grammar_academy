@@ -34,7 +34,7 @@ let mac;            // the fake Mac; replace mac.onSync / mac.onContent to make 
 let phone;          // the app's phoneData
 let connections;    // every connection the app has opened
 let realOpen;
-let warn;
+let expectedWarnings;   // the console warnings a test causes on purpose
 
 function fakeMac() {
   const self = {
@@ -52,10 +52,13 @@ function fakeMac() {
         if (self.counted.has(r.id)) continue;
         self.counted.add(r.id);
         const topics = self.progress[r.lang] ??= {};
-        const row = topics[r.topic_id] ??= { attempts: 0, correct: 0, best_streak: 0 };
-        row.attempts += 1;
-        row.correct += r.correct ? 1 : 0;
-        row.best_streak = Math.max(row.best_streak, r.streak);
+        const old = topics[r.topic_id];
+        topics[r.topic_id] = {
+          attempts: (old?.attempts ?? 0) + 1,
+          correct: (old?.correct ?? 0) + (r.correct ? 1 : 0),
+          // As in store.record_attempt: a first attempt that is wrong stores no streak.
+          best_streak: old ? Math.max(old.best_streak, r.streak) : r.correct ? r.streak : 0,
+        };
         self.xp[r.lang] = (self.xp[r.lang] ?? 0) + r.xp;
         self.uses[r.exercise_id] = (self.uses[r.exercise_id] ?? 0) + 1;
       }
@@ -95,7 +98,8 @@ async function record(over = {}) {
 
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ["Date"], now: NOW });
-  warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  expectedWarnings = [];
 
   globalThis.indexedDB = new IDBFactory();
   connections = [];
@@ -116,10 +120,13 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-  expect(urls().filter(url => url !== SYNC && url !== CONTENT)).toEqual([]);
+  const otherUrls = urls().filter(url => url !== SYNC && url !== CONTENT);
+  const warnings = [...new Set(console.warn.mock.calls.map(([message]) => message))];
   vi.restoreAllMocks();
   vi.useRealTimers();
   delete navigator.storage;
+  expect(otherUrls).toEqual([]);
+  expect(warnings).toEqual(expectedWarnings);
 });
 
 // ── syncing ───────────────────────────────────────────────────────────────────
@@ -193,11 +200,16 @@ describe("sync", () => {
     await phone.sync();
     await record({ streak: 3, xp: 20 });
     await record({ correct: false, streak: 0, xp: 0 });
+    await record({ topicId: "es_a1_2", correct: false, streak: 4, xp: 0 });
 
     const expected = {
-      progress: { es: { es_a1_1: { attempts: 6, correct: 4, best_streak: 3 } } }, xp: { es: 65 },
+      progress: { es: {
+        es_a1_1: { attempts: 6, correct: 4, best_streak: 3 },
+        es_a1_2: { attempts: 1, correct: 0, best_streak: 0 },
+      } },
+      xp: { es: 65 },
     };
-    expect(await phone.load()).toMatchObject({ ...expected, status: { waiting: 2 } });
+    expect(await phone.load()).toMatchObject({ ...expected, status: { waiting: 3 } });
     expect(await phone.sync()).toBe(true);
     expect(await phone.load()).toMatchObject({ ...expected, status: { waiting: 0 } });
   });
@@ -311,6 +323,57 @@ describe("sync", () => {
     expect(await stored("outbox")).toEqual([]);
   });
 
+  it("a sync asked for during a failing sync runs after it", async () => {
+    await record();
+    let fail;
+    mac.onSync = () => new Promise((_, reject) => { fail = () => reject(new TypeError("Failed to fetch")); });
+    const first = phone.sync();
+    await vi.waitFor(() => expect(mac.batches).toHaveLength(1));
+
+    mac.onSync = (answer) => json(answer);      // the Mac can be reached now
+    const second = phone.sync();
+    fail();
+    expect(await Promise.all([first, second])).toEqual([true, true]);
+    expect(mac.batches.map(batch => batch.length)).toEqual([1, 1]);
+    expect(await stored("outbox")).toEqual([]);
+    expect((await phone.load()).status).toMatchObject({ waiting: 0, reachable: true });
+    expect(await attempts()).toBe(1);
+  });
+
+  it("a sync asked for while the content download fails runs after it", async () => {
+    expectedWarnings = ["The sync did not finish"];
+    let fail;
+    mac.onContent = () => new Promise((_, reject) => { fail = () => reject(new TypeError("Failed to fetch")); });
+    const first = phone.sync();
+    await vi.waitFor(() => expect(urls()).toEqual([SYNC, CONTENT]));
+    mac.onContent = () => json(mac.content);
+    phone.sync();
+    fail();
+    expect(await first).toBe(true);
+    expect(urls()).toEqual([SYNC, CONTENT, SYNC, CONTENT]);
+  });
+
+  it("a sync asked for while the storage fails runs after it", async () => {
+    expectedWarnings = ["The sync could not use the phone's storage"];
+    const fail = () => { throw new Error("no storage"); };
+    indexedDB.open.mockImplementationOnce(fail).mockImplementationOnce(fail);   // the attempt and its retry
+    const first = phone.sync();
+    phone.sync();
+    expect(await first).toBe(true);
+    expect(urls()).toEqual([SYNC, CONTENT]);
+  });
+
+  it("asking again while the Mac is down sends one more request, not an endless number", async () => {
+    await record();
+    mac.onSync = networkError;
+    expect(await phone.sync()).toBe(false);
+    expect(mac.batches).toHaveLength(1);
+    expect(await Promise.all([phone.sync(), phone.sync(), phone.sync()])).toEqual([false, false, false]);
+    await phone.load();
+    expect(mac.batches).toHaveLength(3);
+    expect((await phone.load()).status).toMatchObject({ waiting: 1, reachable: false });
+  });
+
   it("two sync calls at once send one request", async () => {
     expect(await Promise.all([phone.sync(), phone.sync()])).toEqual([true, true]);
     expect(urls()).toEqual([SYNC, CONTENT]);
@@ -319,6 +382,7 @@ describe("sync", () => {
   });
 
   it("a failed content download keeps the old copy and is retried by the next sync", async () => {
+    expectedWarnings = ["The sync did not finish"];
     await phone.sync();
     await record();
     const old = mac.content;
@@ -342,6 +406,7 @@ describe("sync", () => {
   });
 
   it("a failed first download is not shown as a copy", async () => {
+    expectedWarnings = ["The sync did not finish"];
     mac.xp = { es: 45 };
     mac.onContent = networkError;
     expect(await phone.sync()).toBe(false);
@@ -358,6 +423,7 @@ describe("sync", () => {
     ["no exercises", () => json({ version: "1-b", theory: [] })],
     ["no lessons", () => json({ version: "1-b", exercises: [] })],
   ])("does not store content that is %s", async (_, onContent) => {
+    expectedWarnings = ["The sync did not finish"];
     await phone.sync();
     const old = mac.content;
     mac.content = contentOf("1-b", []);
@@ -379,6 +445,7 @@ describe("sync", () => {
   });
 
   it("gives up after 15 seconds, or 5 minutes for the content", async () => {
+    expectedWarnings = ["The sync did not finish"];
     const controllers = [];
     const timeout = vi.spyOn(AbortSignal, "timeout").mockImplementation(() => {
       controllers.push(new AbortController());
@@ -446,6 +513,7 @@ describe("load", () => {
   });
 
   it("is not ok when the stored data cannot be read", async () => {
+    expectedWarnings = ["The phone's storage could not be read"];
     indexedDB.open.mockImplementation(() => { throw new Error("no storage"); });
     expect(await phone.load()).toEqual({
       ok: false, progress: {}, xp: {}, settings: {},
@@ -492,6 +560,7 @@ describe("nextExercise", () => {
   });
 
   it("still serves an exercise when the use cannot be stored", async () => {
+    expectedWarnings = ["The exercise's use was not counted"];
     await phone.sync();
     vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => { throw new Error("full"); });
     expect(await next()).toMatchObject({ source: "cache" });
@@ -567,14 +636,35 @@ describe("record", () => {
 
   it("rejects when the write succeeds but its transaction does not", async () => {
     const put = IDBObjectStore.prototype.put;
-    vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(function (...args) {
+    const broken = vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(function (...args) {
       const request = put.apply(this, args);
       request.addEventListener("success", () => this.transaction.abort());
       return request;
     });
     await expect(record()).rejects.toThrow();
-    vi.restoreAllMocks();
+    broken.mockRestore();
     expect(await stored("outbox")).toEqual([]);
+  });
+
+  it("asks for a result to be on disk before it counts as saved", async () => {
+    await phone.sync();
+    const transaction = vi.spyOn(IDBDatabase.prototype, "transaction");
+    const durability = () => transaction.mock.results.map(({ value }) => value.durability);
+    await record();
+    expect(durability()).toEqual(["strict"]);
+    transaction.mockClear();
+    await phone.saveSettings({ perSession: 5 });
+    await phone.sync();
+    expect(new Set(durability())).toEqual(new Set(["default"]));
+  });
+
+  it("saves a result in a browser that does not know the durability option", async () => {
+    const transaction = IDBDatabase.prototype.transaction;
+    vi.spyOn(IDBDatabase.prototype, "transaction").mockImplementation(function (stores, mode) {
+      return transaction.call(this, stores, mode);
+    });
+    await record();
+    expect(await stored("outbox")).toHaveLength(1);
   });
 
   it("stores null when there is no exercise id", async () => {
@@ -618,6 +708,7 @@ describe("record", () => {
 
 describe("storage failing during a sync", () => {
   it("keeps the results and the old state together, and counts once in the end", async () => {
+    expectedWarnings = ["The sync did not finish"];
     await phone.sync();
     await record();
     const [before] = await stored("state");
@@ -637,6 +728,7 @@ describe("storage failing during a sync", () => {
   });
 
   it("removes nothing when one of the answered ids is unusable", async () => {
+    expectedWarnings = ["The sync did not finish"];
     await record();
     mac.onSync = (answer) => json({ ...answer, applied: [...answer.applied, null] });
     expect(await phone.sync()).toBe(false);
@@ -645,6 +737,7 @@ describe("storage failing during a sync", () => {
   });
 
   it("resolves false without a request when the outbox cannot be read", async () => {
+    expectedWarnings = ["The sync could not use the phone's storage"];
     indexedDB.open.mockImplementation(() => { throw new Error("no storage"); });
     expect(await phone.sync()).toBe(false);
     expect(fetch).not.toHaveBeenCalled();
@@ -707,6 +800,19 @@ describe("start and subscribe", () => {
     unsubscribe();
     await phone.saveSettings({ perSession: 6 });
     expect(listener).toHaveBeenCalledTimes(calls + 1);
+  });
+
+  it("a subscriber that throws does not make a saved result look unsaved", async () => {
+    expectedWarnings = ["A subscriber failed"];
+    const other = vi.fn();
+    phone.subscribe(() => { throw new Error("broken screen"); });
+    phone.subscribe(other);
+    await record();                                 // would reject
+    expect(await stored("outbox")).toHaveLength(1);
+    expect(other).toHaveBeenCalledTimes(1);
+    await phone.saveSettings({ perSession: 5 });    // the same
+    expect(await phone.sync()).toBe(true);
+    expect(await stored("outbox")).toEqual([]);
   });
 
   it("shows synced results before a long content download has ended", async () => {

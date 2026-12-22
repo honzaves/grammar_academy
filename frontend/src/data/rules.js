@@ -1,6 +1,7 @@
 /**
  * The phone's rules, without storage or network. `pickExercise` and `overlay` repeat what the
- * Mac does (routes/exercises.py, store.py), because the phone has to do it alone.
+ * Mac does (routes/exercises.py, store.py), because the phone has to do it alone. Except for
+ * `last_played`: nothing shows it, so it is just the UTC time of the last result.
  */
 
 const LEAST_USED = 20;

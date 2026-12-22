@@ -36,9 +36,9 @@ function drop(connection) {
 }
 
 /** Run `work(tx)` in one transaction. It may return a function that gives the result. */
-function runOnce(db, stores, mode, work) {
+function runOnce(db, stores, mode, work, options) {
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(stores, mode);
+    const tx = db.transaction(stores, mode, options);
     let result;
     tx.oncomplete = () => resolve(result?.());
     tx.onabort = () => reject(tx.error ?? new Error("The storage transaction was aborted."));
@@ -56,11 +56,11 @@ function runOnce(db, stores, mode, work) {
  * of an app in the background, and only the next use shows it. The error it gives varies, so
  * any failure is retried. A failed transaction has changed nothing, so that is safe.
  */
-async function transact(stores, mode, work) {
+async function transact(stores, mode, work, options) {
   for (let retried = false; ; retried = true) {
     const connection = open();
     try {
-      return await runOnce(await connection, stores, mode, work);
+      return await runOnce(await connection, stores, mode, work, options);
     } catch (e) {
       drop(connection);
       if (retried) throw e;
@@ -96,8 +96,12 @@ export function readContent() {
   return reading;
 }
 
+/**
+ * Store a result. "strict" means complete only once it is on disk: nothing else has it yet.
+ * Browsers that don't know the option ignore it.
+ */
 export const addResult = (result) =>
-  transact("outbox", "readwrite", tx => { tx.objectStore("outbox").put(result); });
+  transact("outbox", "readwrite", tx => { tx.objectStore("outbox").put(result); }, { durability: "strict" });
 
 export const updateState = (change) =>
   transact("state", "readwrite", tx => { changeState(tx, change); });

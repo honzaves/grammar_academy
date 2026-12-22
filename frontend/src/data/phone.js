@@ -21,7 +21,16 @@ let reachable = null;       // whether the last sync request worked; null before
 let askedToPersist = false;
 const listeners = new Set();
 
-const notify = () => listeners.forEach(listener => listener());
+/** Tell every subscriber. One that throws must not make saved data look unsaved. */
+function notify() {
+  for (const listener of listeners) {
+    try {
+      listener();
+    } catch (e) {
+      console.warn("A subscriber failed", e);
+    }
+  }
+}
 
 // ── syncing ───────────────────────────────────────────────────────────────────
 
@@ -84,27 +93,27 @@ async function exchange(results) {
 }
 
 async function runSync() {
-  try {
-    let ok, unsent;
-    do {
-      askedAgain = false;
+  let ok, unsent;
+  do {
+    askedAgain = false;
+    try {
       const { outbox } = await db.read();
       ok = await exchange(inOrder(outbox));
       const sent = new Set(outbox.map(result => result.id));
       unsent = (await db.read()).outbox.some(result => !sent.has(result.id));
-    } while (askedAgain && unsent);
-    return ok;
-  } catch (e) {
-    console.warn("The sync could not use the phone's storage", e);
-    return false;
-  } finally {
-    running = null;
-  }
+    } catch (e) {
+      console.warn("The sync could not use the phone's storage", e);
+      ok = false;
+    }
+  } while (askedAgain && (unsent || !ok));
+  running = null;       // in the same step as the check above, so no call is missed
+  return ok;
 }
 
 /**
- * Sync with the Mac; true if everything worked, never rejects. A call during a sync joins it,
- * and the sync then also sends what was recorded since it began.
+ * Sync with the Mac; true if everything worked, never rejects. A call during a sync joins it;
+ * the sync then runs once more if it failed or if results were recorded since it began. After
+ * a failure that matters: the Mac may have become reachable since the request was made.
  */
 function sync() {
   if (running) askedAgain = true;
