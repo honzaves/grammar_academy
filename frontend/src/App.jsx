@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import api from "./api.js";
-import { DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, ALL_TYPES, SELF_GRADE_TYPES, XP_BASE, XP_STREAK_BONUS } from "./constants.js";
+import { DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, ALL_TYPES, SELF_GRADE_TYPES, XP_BASE, XP_STREAK_BONUS, STORAGE_UNREADABLE } from "./constants.js";
 import TOPICS, { getTopics } from "./topics.js";
 import { getData } from "./data/index.js";
 import { describeCopy } from "./data/rules.js";
@@ -61,8 +61,6 @@ select:focus{border-color:var(--gold)}
 `;
 
 
-const STORAGE_UNREADABLE = "This phone's storage could not be read.";
-
 export default function App() {
   const data = useMemo(getData, []);
   const [view, setView] = useState("home");
@@ -79,8 +77,9 @@ export default function App() {
   const [session, setSession] = useState({correct:0,total:0,streak:0,maxStreak:0,xp:0});
   const [questionNum, setQuestionNum] = useState(0);
   const [seenIds, setSeenIds] = useState([]);   // exercise IDs seen this session
-  const [saveFailed, setSaveFailed] = useState(false);
   const asked = useRef(0);                      // number of the latest question request
+  const sessionNo = useRef(0);                  // number of the latest session
+  const [saveFailedAt, setSaveFailedAt] = useState(null);   // `asked` when a result of this session could not be saved
   const saving = useRef(Promise.resolve());     // settles once every result so far is saved or has failed
 
   const [showTheory, setShowTheory] = useState(false);
@@ -147,7 +146,6 @@ export default function App() {
     const turn = ++asked.current;
     const isLate = () => turn !== asked.current;    // another question has been asked for since
     setLoading(true); setError(null); setAnswerState(null); setAnswer(""); setExercise(null); setRetryCount(0);
-    setSaveFailed(false);
     try {
       const next = await data.nextExercise({
         lang: langCode, level: levelCode, topic: topicData, cfg, seenIds: currentSeenIds,
@@ -158,21 +156,30 @@ export default function App() {
         return;
       }
       setExercise(next);
+      // Not a failure since this question was asked for: the user has hardly seen that one.
+      setSaveFailedAt(at => at < turn ? null : at);
       // Track this exercise ID so we don't repeat it this session
       if (next.exercise_id) setSeenIds(ids => [...new Set([...ids, next.exercise_id])]);
       setTimeout(()=>answerRef.current?.focus(), 100);
     } catch(e) {
+      console.warn("The next exercise could not be read", e);
       if (!isLate()) setError(data.phone ? STORAGE_UNREADABLE : e.message || "Could not reach backend. Is it running?");
     } finally {
       if (!isLate()) setLoading(false);
     }
   };
 
-  const startSession = (topicData, levelCode, langCode) => {
-    setTopic(topicData); setLevel(levelCode); setLang(langCode);
+  const newSession = (topicData, levelCode, langCode) => {
+    sessionNo.current++;
+    setSaveFailedAt(null);
     setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0});
     setQuestionNum(0); setSeenIds([]); setView("session");
     genExercise(topicData, langCode, levelCode, []);
+  };
+
+  const startSession = (topicData, levelCode, langCode) => {
+    setTopic(topicData); setLevel(levelCode); setLang(langCode);
+    newSession(topicData, levelCode, langCode);
   };
 
   const recordResult = (correct, newStreak) => {
@@ -183,9 +190,13 @@ export default function App() {
       streak: newStreak, maxStreak: Math.max(session.maxStreak,newStreak), xp: session.xp+xpEarned,
     };
     setSession(ns);
+    const recordedIn = sessionNo.current;
     const saved = data.record({
       lang, topicId: topic.id, exerciseId: exercise.exercise_id, correct, streak: newStreak, xp: xpEarned,
-    }).catch(()=>setSaveFailed(true));
+    }).catch(e=>{
+      console.warn("A result could not be saved", e);
+      if(recordedIn===sessionNo.current) setSaveFailedAt(asked.current);
+    });
     saving.current = Promise.all([saving.current, saved]);
     if(!data.phone){    // the phone's next load() includes the result
       setProgress(p=>{
@@ -228,7 +239,7 @@ export default function App() {
 
   const handleSelfGrade = (wasCorrect) => { recordResult(wasCorrect, wasCorrect?session.streak+1:0); setAnswerState(wasCorrect?"correct":"wrong"); };
   const handleNext = () => { if(questionNum>=cfg.perSession) setView("results"); else genExercise(topic,lang,level,seenIds); };
-  const handleRetry = () => { setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0}); setQuestionNum(0); setSeenIds([]); setView("session"); genExercise(topic,lang,level,[]); };
+  const handleRetry = () => newSession(topic,level,lang);
 
   const saveSettings = async nc => {
     settingsChosen.current = true;
@@ -284,11 +295,12 @@ export default function App() {
             onNext={handleNext} onRegenerate={()=>genExercise(topic,lang,level,seenIds)}
             onQuit={()=>setView("results")}
             onTheory={()=>setShowTheory(true)}
-            answerRef={answerRef} saveFailed={saveFailed} phone={data.phone}/>
+            answerRef={answerRef} saveFailed={saveFailedAt!==null} phone={data.phone}/>
         )}
         {view==="results"&&(
           <ResultsView session={session} topic={topic} level={level} lang={lang}
-            onRetry={handleRetry} onCurriculum={()=>setView("curriculum")} onHome={()=>setView("home")}/>
+            onRetry={handleRetry} onCurriculum={()=>setView("curriculum")} onHome={()=>setView("home")}
+            saveFailed={saveFailedAt!==null}/>
         )}
         {view==="settings"&&(
           <SettingsView cfg={cfg} onSave={saveSettings} onCancel={()=>setView(lang?"curriculum":"home")} cacheStats={cacheStats}

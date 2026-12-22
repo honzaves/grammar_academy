@@ -1,6 +1,7 @@
 import { LANGS, GRADE_THRESHOLDS } from "../constants";
+import SaveError from "../components/SaveError";
 
-export default function ResultsView({ session, topic, level, lang, onRetry, onCurriculum, onHome }) {
+export default function ResultsView({ session, topic, level, lang, onRetry, onCurriculum, onHome, saveFailed }) {
   const pct = session.total > 0 ? Math.round((session.correct / session.total) * 100) : 0;
   const { S, A, B, C } = GRADE_THRESHOLDS;
   const grade = pct >= S ? "S" : pct >= A ? "A" : pct >= B ? "B" : pct >= C ? "C" : "D";
@@ -8,6 +9,7 @@ export default function ResultsView({ session, topic, level, lang, onRetry, onCu
 
   return (
     <div className="fade-in" style={{ maxWidth: 480, margin: "0 auto", textAlign: "center", padding: "40px 0" }}>
+      {saveFailed && <SaveError />}
       <div style={{ fontSize: 80, fontFamily: "'Cormorant Garamond',serif", fontWeight: 600, color: gc, lineHeight: 1 }}>{grade}</div>
       <div style={{ fontSize: 14, color: "var(--dim)", marginBottom: 24, marginTop: 4 }}>
         {LANGS[lang]?.name} · {level} · {topic?.title}

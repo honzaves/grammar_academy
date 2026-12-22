@@ -56,6 +56,7 @@ frontend/src/
 │   ├── TopicRing.jsx    SVG accuracy ring
 │   ├── BulkProgress.jsx Progress list of a bulk generation run
 │   ├── SourceBadge.jsx  "⚡ cached" / "✦ live" pill
+│   ├── SaveError.jsx    "A result could not be saved."
 │   └── TheoryPanel.jsx  Full-screen theory overlay
 ├── views/
 │   ├── HomeView.jsx     Language selection grid
@@ -155,7 +156,7 @@ Tests are fully self-contained — no LLM backend needs to be running or install
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (216 tests)
+# Frontend (228 tests)
 cd frontend
 npm test
 ```

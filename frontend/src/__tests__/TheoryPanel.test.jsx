@@ -19,7 +19,7 @@ const OLD_THEORY = {
 const NEW_THEORY = { ...OLD_THEORY, source: "live", summary: "New summary." };
 
 const ok  = (body) => Promise.resolve({ ok: true,  statusText: "OK",    json: () => Promise.resolve(body) });
-const err = ()     => Promise.resolve({ ok: false, statusText: "Boom",  json: () => Promise.resolve({}) });
+const err = (statusText = "Boom") => Promise.resolve({ ok: false, statusText, json: () => Promise.resolve({}) });
 
 function renderPanel() {
   return render(
@@ -80,5 +80,19 @@ describe("TheoryPanel regenerate", () => {
     fireEvent.click(screen.getByText(/Regenerate/));
     await waitFor(() => expect(screen.getByText(/Could not load theory/)).toBeInTheDocument());
     expect(screen.getByText("Old summary.")).toBeInTheDocument();
+  });
+});
+
+describe("TheoryPanel errors", () => {
+  it("shows the reason", async () => {
+    global.fetch = vi.fn(() => err());
+    renderPanel();
+    expect(await screen.findByText("Could not load theory: Boom")).toBeInTheDocument();
+  });
+
+  it("is not blank when the error has no message", async () => {
+    global.fetch = vi.fn(() => err(""));
+    renderPanel();
+    expect(await screen.findByText("Could not load theory.")).toBeInTheDocument();
   });
 });

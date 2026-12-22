@@ -49,7 +49,10 @@ export const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 
 /** `status` in words, for the home and settings screens. */
 export function describeCopy({ exercises, lessons, syncedAt, waiting, reachable }) {
-  if (syncedAt === null) return "Open this once with the Mac running to download your exercises.";
+  if (syncedAt === null) {
+    return "Open this once with the Mac running to download your exercises."
+      + (reachable === false ? " The Mac is not reachable right now." : "");
+  }
   const date = new Date(syncedAt);
   return [
     `${count(exercises, "exercise")}, ${count(lessons, "lesson")}`,

@@ -32,6 +32,10 @@ export const NATIVE_LANGS = {
   zh: "Chinese", ja: "Japanese", ko: "Korean",
 };
 
+// Shown on the phone
+export const STORAGE_UNREADABLE = "This phone's storage could not be read.";
+export const LESSON_MISSING = "This lesson isn't on this phone yet.";
+
 export const ALL_TYPES = [
   { id: "multiple_choice", label: "Multiple Choice",    icon: "◉" },
   { id: "fill_blank",      label: "Fill in the Blank",  icon: "▭" },

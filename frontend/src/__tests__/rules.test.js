@@ -117,7 +117,8 @@ describe("describeCopy", () => {
   it("says how to download before the first sync", () => {
     const text = "Open this once with the Mac running to download your exercises.";
     expect(describeCopy(status({ syncedAt: null }))).toBe(text);
-    expect(describeCopy(status({ syncedAt: null, reachable: false }))).toBe(text);
+    expect(describeCopy(status({ syncedAt: null, reachable: null }))).toBe(text);
+    expect(describeCopy(status({ syncedAt: null, reachable: false }))).toBe(`${text} The Mac is not reachable right now.`);
   });
 
   it("names the month in three English letters", () => {

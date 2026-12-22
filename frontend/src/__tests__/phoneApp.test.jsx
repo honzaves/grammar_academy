@@ -16,7 +16,9 @@ const SYNC = "/api/offline/sync";
 const CONTENT = "/api/offline/content";
 const HOW_TO_DOWNLOAD = "Open this once with the Mac running to download your exercises.";
 const UNREADABLE = "This phone's storage could not be read.";
-const NOT_SAVED = "This result could not be saved.";
+const NOT_REACHABLE = "The Mac is not reachable right now.";
+const NOT_SAVED = "A result could not be saved.";
+const DISK_FULL = new Error("disk full");
 const NOT_HERE = "Not on this phone yet";
 
 // Titles of es_a1_1 to es_a1_4
@@ -129,6 +131,12 @@ async function next() {
   await waitFor(() => expect(body()).toMatch(/Question \d|XP Earned/));
 }
 
+/** Make the next result fail to be saved, once `when` is resolved. */
+const failRecord = (when) => {
+  expectedWarnings = ["A result could not be saved"];
+  vi.spyOn(phone, "record").mockImplementationOnce(async () => { await when; throw DISK_FULL; });
+};
+
 async function openSettings() {
   click(/⚙ Settings/);
   await screen.findByRole("heading", { name: "Settings" });
@@ -184,9 +192,12 @@ describe("on the phone", () => {
   });
 
   it("before the first sync it says how to download", async () => {
-    mac.down = true;
+    const answering = deferred();
+    Object.assign(mac, { down: true, hold: answering.promise });
     render(<App />);
     expect(await screen.findByText(HOW_TO_DOWNLOAD)).toBeInTheDocument();
+    answering.resolve();
+    expect(await screen.findByText(`${HOW_TO_DOWNLOAD} ${NOT_REACHABLE}`)).toBeInTheDocument();
     await settle();
     expect(screen.queryByText(/Cannot reach the backend/)).not.toBeInTheDocument();
     click("Spanish");
@@ -486,9 +497,10 @@ describe("on the phone", () => {
     await settle();
     await startSession();
     const requests = mac.batches.length;
-    vi.spyOn(phone, "record").mockRejectedValueOnce(new Error("disk full"));
+    failRecord();
     answer();
     expect(await screen.findByText(NOT_SAVED)).toBeInTheDocument();
+    expect(console.warn).toHaveBeenCalledWith("A result could not be saved", DISK_FULL);
     expect(screen.getByText("Next Question →")).toBeInTheDocument();
     await next();
     expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
@@ -497,6 +509,7 @@ describe("on the phone", () => {
     expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
     click("✕ End");
     expect(await screen.findByText("2/2")).toBeInTheDocument();     // the session's own score
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
     await waitFor(() => expect(mac.batches).toHaveLength(requests + 1));
     expect(mac.batches.at(-1)).toHaveLength(1);
     await settle();
@@ -506,7 +519,7 @@ describe("on the phone", () => {
     await openSynced();
     await settle();
     await startSession();
-    vi.spyOn(phone, "record").mockRejectedValueOnce(new Error("disk full"));
+    failRecord();
     answer();
     await screen.findByText(NOT_SAVED);
     click(/Curriculum/);
@@ -518,7 +531,7 @@ describe("on the phone", () => {
     await openSynced();
     await startSession();
     const saving = deferred();
-    vi.spyOn(phone, "record").mockImplementationOnce(() => saving.promise.then(() => { throw new Error("disk full"); }));
+    failRecord(saving.promise);
     answer();
     await next();
     expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
@@ -526,6 +539,81 @@ describe("on the phone", () => {
     expect(await screen.findByText(NOT_SAVED)).toBeInTheDocument();
     await next();
     expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+  });
+
+  it("a save that fails while the next question loads is not hidden by its arrival", async () => {
+    await openSynced();
+    await startSession();
+    const saving = deferred(), reading = deferred(), nextExercise = phone.nextExercise;
+    failRecord(saving.promise);
+    vi.spyOn(phone, "nextExercise").mockImplementationOnce(async (q) => { await reading.promise; return nextExercise(q); });
+    answer();
+    click("Next Question →");
+    saving.resolve();
+    expect(await screen.findByText(NOT_SAVED)).toBeInTheDocument();
+    expect(screen.getByText("Fetching question…")).toBeInTheDocument();
+    reading.resolve();
+    await screen.findByText(/^Question \d/);
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    await next();
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["ended early", "✕ End", 10, [1, 2]],
+    ["no exercise left", "Next Question →", 10, [1]],
+    ["all questions answered", "See Results →", 1, [1, 2]],
+  ])("the results page says that a result could not be saved: %s", async (_, button, perSession, ids) => {
+    mac.settings = { perSession };
+    mac.content.exercises = ids.map(id => exercise(id));
+    await openSynced();
+    await startSession();
+    failRecord();
+    answer();
+    await screen.findByText(NOT_SAVED);
+    click(button);
+    await screen.findByText("XP Earned");
+    await settle();
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    click("↺ Retry Topic");
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    await screen.findByText(/^Question \d/);
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+  });
+
+  it("the results page also says so when the save fails after it has opened", async () => {
+    await openSynced();
+    await startSession();
+    const saving = deferred();
+    failRecord(saving.promise);
+    answer();
+    click("✕ End");
+    await screen.findByText("XP Earned");
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    saving.resolve();
+    expect(await screen.findByText(NOT_SAVED)).toBeInTheDocument();
+    await settle();
+  });
+
+  it.each([
+    ["Retry Topic", () => click("↺ Retry Topic")],
+    ["the topics", () => { click("← Topics"); fireEvent.click(card(FULL).getByText(/Start →|Practice →/)); }],
+  ])("a failure from an earlier session does not appear in a new one, started from %s", async (_, restart) => {
+    await openSynced();
+    await startSession();
+    const saving = deferred();
+    failRecord(saving.promise);
+    answer();
+    click("✕ End");
+    restart();
+    await screen.findByText(/^Question \d/);
+    saving.resolve();
+    await settle();
+    expect(console.warn).toHaveBeenCalledWith("A result could not be saved", DISK_FULL);
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    click("✕ End");
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    await settle();
   });
 
   it("running out late does not take the user out of another screen", async () => {
@@ -563,9 +651,12 @@ describe("on the phone", () => {
   it("says in its own words when an exercise cannot be read", async () => {
     await openSynced();
     await openTopics();
-    vi.spyOn(phone, "nextExercise").mockRejectedValueOnce(new Error("Connection to Indexed Database server lost"));
+    const lost = new Error("Connection to Indexed Database server lost");
+    vi.spyOn(phone, "nextExercise").mockRejectedValueOnce(lost);
+    expectedWarnings = ["The next exercise could not be read"];
     fireEvent.click(card(FULL).getByText("Start →"));
     expect(await screen.findByText(UNREADABLE)).toBeInTheDocument();
+    expect(console.warn).toHaveBeenCalledWith("The next exercise could not be read", lost);
     click("↺ Try Again");
     expect(await screen.findByText(/^Question \d/)).toBeInTheDocument();
   });
@@ -591,6 +682,17 @@ describe("on the phone", () => {
     await startSession();
     click("📖 theory");
     expect(await screen.findByText("This lesson isn't on this phone yet.")).toBeInTheDocument();
+  });
+
+  it.each(["Connection to Indexed Database server lost", ""])("says in its own words when a lesson cannot be read (%j)", async (message) => {
+    await openSynced();
+    await openTopics();
+    const lost = new Error(message);
+    vi.spyOn(phone, "theory").mockRejectedValueOnce(lost);
+    expectedWarnings = ["The lesson could not be read"];
+    fireEvent.click(card(FULL).getByText("📖 Theory"));
+    expect(await screen.findByText(UNREADABLE)).toBeInTheDocument();
+    expect(console.warn).toHaveBeenCalledWith("The lesson could not be read", lost);
   });
 
   it("offers no generation", async () => {
@@ -631,6 +733,21 @@ describe("on the phone", () => {
     click("Sync now");
     await waitFor(() => expect(screen.getByText("Sync now")).toBeEnabled());
     expect(urls().slice(before)).toEqual([SYNC]);
+  });
+
+  it("Sync now says so when the first sync fails, and downloads once it works", async () => {
+    mac.down = true;
+    render(<App />);
+    await screen.findByText(HOW_TO_DOWNLOAD, { exact: false });
+    await settle();
+    await openSettings();
+    click("Sync now");
+    await waitFor(() => expect(screen.getByText("Sync now")).toBeEnabled());
+    expect(screen.getByText(`${HOW_TO_DOWNLOAD} ${NOT_REACHABLE}`)).toBeInTheDocument();
+    mac.down = false;
+    click("Sync now");
+    expect(await screen.findByText("3 exercises, 1 lesson · synced 22 Dec")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("Sync now")).toBeEnabled());
   });
 
   it("starts from the Mac's settings and saves its own", async () => {
@@ -811,7 +928,10 @@ describe("on the Mac", () => {
     await next();
     expect(screen.getByText("Question 2")).toBeInTheDocument();
     expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    answer();
+    await screen.findByText(NOT_SAVED);
     click("✕ End");
-    expect(await screen.findByText("1/1")).toBeInTheDocument();
+    expect(await screen.findByText("2/2")).toBeInTheDocument();
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
   });
 });

@@ -6,7 +6,7 @@
  * These two endpoints are the only ones the phone may call: the others can load the model.
  */
 import api from "../api";
-import { NATIVE_LANGS } from "../constants";
+import { LESSON_MISSING, NATIVE_LANGS } from "../constants";
 import * as db from "./db";
 import { inOrder, overlay, pickExercise } from "./rules";
 
@@ -193,7 +193,7 @@ export const phoneData = {
 
   async theory({ lang, topic, nativeLang }) {
     const lesson = lessonsIn(await db.readContent(), lang, nativeLang).find(t => t.topic_id === topic.id);
-    if (!lesson) throw new Error("This lesson isn't on this phone yet.");
+    if (!lesson) throw new Error(LESSON_MISSING);
     return { source: "cache", ...lesson.content };
   },
 

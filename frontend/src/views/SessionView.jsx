@@ -1,6 +1,7 @@
 import { ALL_TYPES, SELF_GRADE_TYPES, LANGS, LEVEL_INFO } from "../constants";
 import Spinner from "../components/Spinner";
 import SourceBadge from "../components/SourceBadge";
+import SaveError from "../components/SaveError";
 
 export default function SessionView({
   lang, topic, level, exercise, answer, setAnswer, answerState,
@@ -38,14 +39,7 @@ export default function SessionView({
         <div style={{ width: `${(questionNum / perSession) * 100}%`, height: "100%", background: "var(--gold)", transition: "width .3s" }} />
       </div>
 
-      {saveFailed && (
-        <div role="alert" style={{
-          marginBottom: 14, padding: "10px 16px", background: "#3d1014",
-          border: "1px solid var(--err)", borderRadius: 8, fontSize: 13, color: "var(--err)",
-        }}>
-          This result could not be saved.
-        </div>
-      )}
+      {saveFailed && <SaveError />}
 
       {/* Exercise card */}
       <div className="card fade-in" style={{ marginBottom: 14 }}>

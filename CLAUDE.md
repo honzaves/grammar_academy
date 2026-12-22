@@ -49,7 +49,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 167 backend, 216 frontend (383 total). All must pass before merging.**
+**Current test counts: 167 backend, 228 frontend (395 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -118,6 +118,7 @@ grammar_academy/
     │   │   ├── TopicRing.jsx     # SVG accuracy ring per topic
     │   │   ├── BulkProgress.jsx  # Progress list of a bulk generation run
     │   │   ├── SourceBadge.jsx   # "⚡ cached" / "✦ live" pill
+    │   │   ├── SaveError.jsx     # "A result could not be saved." (session and results)
     │   │   └── TheoryPanel.jsx   # Full-screen theory overlay
     │   ├── views/
     │   │   ├── HomeView.jsx      # Language selection grid
@@ -169,7 +170,7 @@ grammar_academy/
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount. The phone also keeps its own copy in IndexedDB (see "Phone data").
 
-**Phone mode.** The screens get exercises, lessons, progress, XP and settings from `getData()`; `App` asks once, and only `TheoryPanel` asks itself. Views get a `phone` prop where they differ (`CurriculumView` also `counts`, null until known). `App` reads again with `load()` whenever `subscribe` reports a change, and drops an answer older than the one on screen. A subscriber must never call `sync()`: each sync notifies, so that would loop while the Mac is unreachable. On the phone:
+**Phone mode.** The screens get exercises, lessons, progress, XP and settings from `getData()`; `App` asks once, and only `TheoryPanel` asks itself. Views get a `phone` prop where they differ (`CurriculumView` also `counts`, null until known). `App` reads again with `load()` whenever `subscribe` reports a change, and drops an answer older than the one on screen. When a `record()` fails, also late, `App` says so on the session and results pages until the next question arrives, and never in a later session. A subscriber must never call `sync()`: each sync notifies, so that would loop while the Mac is unreachable. On the phone:
 - Totals come only from `load()`, which already includes the outbox. `recordResult` adds to them on the Mac only.
 - `ok: false` means the storage could not be read: `App` says so and keeps what is on screen.
 - `nextExercise` gives null when none are left, which ends the session.

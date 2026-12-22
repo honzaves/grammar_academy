@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { LANGS } from "../constants";
+import { LANGS, LESSON_MISSING, STORAGE_UNREADABLE } from "../constants";
 import { getData } from "../data/index";
 import Spinner from "./Spinner";
 
@@ -9,6 +9,13 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
   const [error, setError] = useState(null);
   const { phone, theory } = getData();
 
+  const errorText = (e) => {
+    if (!phone) return e.message ? `Could not load theory: ${e.message}` : "Could not load theory.";
+    if (e.message === LESSON_MISSING) return LESSON_MISSING;
+    console.warn("The lesson could not be read", e);
+    return STORAGE_UNREADABLE;
+  };
+
   /** Returns a function that makes a late answer count for nothing. */
   const load = (force) => {
     const prev = data;
@@ -16,7 +23,7 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
     const show = (apply) => (value) => { if (current) { apply(value); setLoading(false); } };
     setLoading(true); setError(null); setData(null);
     theory({ lang, level, topic, nativeLang, model, force })
-      .then(show(setData), show(e => { setError(e.message); if (force) setData(prev); }));
+      .then(show(setData), show(e => { setError(errorText(e)); if (force) setData(prev); }));
     return () => { current = false; };
   };
 
@@ -61,7 +68,7 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
 
         {error && !loading && (
           <div style={{ color: "var(--err)", padding: "16px", background: "#2b0d10", borderRadius: 8, fontSize: 14 }}>
-            {!phone && "Could not load theory: "}{error}
+            {error}
           </div>
         )}
 
