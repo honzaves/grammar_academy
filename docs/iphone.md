@@ -36,14 +36,15 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
 
 ## Before a trip
 
-The phone can only practise what the Mac has generated.
+The phone can only practise what is on the Mac. Spanish is ready: its 81 topics come with a lesson
+and 30 exercises each (`backend/seed`), so steps 1 and 2 are only for the other languages.
 
 1. On the Mac, pick the explanation language in Settings, then open each language you want
    and press **＋ Generate missing**. It adds missing lessons and tops topics up to
    50 exercises (script topics get a lesson only). Only one run can go at a time (the button
    is greyed out meanwhile), so do the languages one after another.
 2. **Allow hours.** This is an estimate, not a measured run: from the exercises generated so
-   far, all of Spanish (47 topics) takes 5 hours or more, so give each language a night.
+   far, a language with 47 topics takes 5 hours or more, so give each language a night.
    Keep the browser tab open and the Mac plugged in, with the lid open. Running it again
    continues where it stopped.
 3. Open the app on the phone while the Mac is still running (or use **Settings → Sync now**)

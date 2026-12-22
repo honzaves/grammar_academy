@@ -251,7 +251,7 @@ def open_topics(page):
 
 
 def topic_card(page):
-    return page.locator(".card", has_text="Articles (el/la/un/una)")
+    return page.locator(".card", has_text="Subject Pronouns & Tú / Usted")
 
 
 def mac_totals(server):

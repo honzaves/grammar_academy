@@ -24,7 +24,7 @@ const NOT_HERE = "Not on this phone yet";
 
 // Titles of es_a1_1 to es_a1_4
 const [FULL, EMPTY, LESSON_ONLY, EXERCISE_ONLY] = [
-  "Articles (el/la/un/una)", "Ser vs Estar", "Present Tense (-ar/-er/-ir)", "Noun Gender & Adjective Agreement",
+  "Subject Pronouns & Tú / Usted", "Ser vs Estar", "Articles (el/la/un/una)", "Noun Gender & Adjective Agreement",
 ];
 
 const exercise = (id, topic_id = "es_a1_1") => ({
@@ -238,7 +238,7 @@ describe("on the phone", () => {
     fireEvent(document, new Event("visibilitychange"));
     expect(await screen.findByText(UNREADABLE)).toBeInTheDocument();
     expect(screen.queryByText(/synced|Open this once/)).not.toBeInTheDocument();
-    expect(screen.getByText("1/47 topics started")).toBeInTheDocument();
+    expect(screen.getByText("1/81 topics started")).toBeInTheDocument();
     await openTopics();
     expect(card(FULL).getByText("4 tries · 75% correct")).toBeInTheDocument();
 

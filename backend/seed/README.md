@@ -1,19 +1,24 @@
 # Spanish curriculum seed data
 
-Pre-baked theory lessons and exercises for the full Spanish curriculum (47 topics,
-A1–C2), so the app can serve content instantly without calling Ollama.
+Theory lessons and exercises for the full Spanish curriculum (81 topics, A1–C2), so the
+app can serve content instantly without generating anything. The Spanish is the Spanish of
+Spain: vosotros, the present perfect for today, coche, ordenador, móvil.
 
-**Totals:** 47 theory lessons, 705 exercises (15 per topic), `native_lang = English`.
+**Totals:** 81 theory lessons, 2,430 exercises (30 per topic: 8 multiple choice, 8 fill in the
+blank, 7 correction, 7 translation), `native_lang = English`.
+
+The topics are the `es` part of `frontend/src/topics.js`; the topic ids must be the same there
+and here.
 
 | Level | Topics | Theory | Exercises |
 |-------|-------:|-------:|----------:|
-| A1 | 10 | 10 | 150 |
-| A2 | 13 | 13 | 195 |
-| B1 |  9 |  9 | 135 |
-| B2 |  7 |  7 | 105 |
-| C1 |  5 |  5 |  75 |
-| C2 |  3 |  3 |  45 |
-| **Total** | **47** | **47** | **705** |
+| A1 | 17 | 17 | 510 |
+| A2 | 18 | 18 | 540 |
+| B1 | 16 | 16 | 480 |
+| B2 | 15 | 15 | 450 |
+| C1 |  9 |  9 | 270 |
+| C2 |  6 |  6 | 180 |
+| **Total** | **81** | **81** | **2,430** |
 
 ## Layout
 
@@ -51,7 +56,7 @@ DB_PATH=/path/to/course.db python3 seed_loader.py sql/seed_es_a1.sql
 
 ```bash
 python3 generate_sql.py data/es_a1.json          # -> sql/seed_es_a1.sql
-python3 verify_seed.py  sql/seed_es_a1.sql --expect-topics 10 --per-topic 15
+python3 verify_seed.py  sql/seed_es_a1.sql --expect-topics 17 --per-topic 30
 ```
 
 `verify_seed.py` checks: zero SQL errors, the per-row content contract
