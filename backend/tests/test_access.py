@@ -7,7 +7,6 @@ import pytest
 from ui import mount_ui
 
 PHONE = "mac.example.ts.net:8444"
-LOCAL = "localhost:8001"
 PHONE_ENDPOINTS = {("POST", "/api/offline/sync"), ("GET", "/api/offline/content")}
 RESULT = {"lang": "de", "topic_id": "de_a1_1", "correct": True, "streak": 1}
 

@@ -154,7 +154,7 @@ grammar_academy/
     │   └── __tests__/
     │       ├── setup.js
     │       ├── App.test.jsx      # Integration tests (render + navigate)
-    │       ├── phoneApp.test.jsx # The whole app in phone mode, and what must stay the same on the Mac
+    │       ├── phoneApp.test.jsx # The whole app in phone mode; the Mac: what must stay the same, returning to the tab
     │       ├── TheoryPanel.test.jsx # Lesson overlay
     │       ├── session.test.jsx  # Practice session (no extra queueing, question counter)
     │       ├── bulkGenerate.test.js # Bulk generation loop against a fake backend

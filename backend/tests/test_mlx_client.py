@@ -429,6 +429,6 @@ def test_app_runs_unload_loop_while_up(client, monkeypatch, idle_unload, expecte
             raise
 
     monkeypatch.setattr(mlx_client, "unload_loop", loop)
-    with TestClient(main.app) as running:
+    with TestClient(main.app, base_url="http://localhost") as running:
         running.get("/api/health")      # gives the task a turn on the app's loop
     assert events == expected
