@@ -99,7 +99,7 @@ This starts one process on http://localhost:8001 and opens it in the browser. Qu
 - `./run.sh --no-browser` skips opening the browser; `PORT=9000 ./run.sh` uses another port.
 - The server listens on `127.0.0.1` only, and the Mac is kept awake (`caffeinate`) while it runs.
 
-The default backend is `mlx`: the model (`MLX_MODEL`) is loaded in-process at startup — expect a few seconds of load time and ~16 GB resident memory. Startup **hard-fails** if the selected backend isn't available.
+The default backend is `mlx`: the model (`MLX_MODEL`) runs in-process. It is loaded on the first generation, not at startup — expect a few seconds of load time then, and ~26 GB of memory while it is loaded (default model). After 15 minutes without a generation (`MLX_IDLE_UNLOAD`) it is released, and the next generation loads it again. Startup **hard-fails** if the selected backend isn't available (mlx: the packages aren't installed; Ollama: the server can't be reached).
 
 To use Ollama instead (any platform, no mlx install needed):
 
@@ -124,14 +124,14 @@ npm install
 npm run dev
 ```
 
-App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to `localhost:8001` (or `$PORT`). Note that `uvicorn --reload` reloads the model on every code change.
+App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to `localhost:8001` (or `$PORT`). Note that `uvicorn --reload` restarts the process on every code change, so the next generation loads the model again.
 
 ## Running tests
 
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (108 tests)
+# Backend (119 tests)
 cd backend
 python -m pytest tests/ -v
 
@@ -148,6 +148,7 @@ npm test
 | `LLM_RETRIES` | `2` | Generation retries on failure (both backends → up to 3 attempts) |
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
+| `MLX_IDLE_UNLOAD` | `900` | Idle seconds before the mlx model is released (`0` = never) |
 | `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama endpoint (ollama backend only) |
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (also set in `frontend/src/constants.js`) |
 | `DB_PATH` | `backend/course.db` | SQLite file path |

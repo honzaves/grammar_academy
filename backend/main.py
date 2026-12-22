@@ -1,5 +1,6 @@
+import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -32,14 +33,13 @@ async def _validate_backend_at_startup() -> None:
     """Verify the selected LLM backend is available; raise to abort boot if not."""
     backend = config.LLM_BACKEND
     if backend == "mlx":
-        log.info("[startup] LLM_BACKEND=mlx — loading %s (this may take a few seconds)…",
-                 config.MLX_MODEL)
         import mlx_client
         try:
-            await mlx_client.preload()
-        except Exception as exc:
+            mlx_client.check_installed()
+        except mlx_client.MlxError as exc:
             raise RuntimeError(f"mlx backend unavailable at startup: {exc}") from exc
-        log.info("[startup] mlx model loaded — backend ready")
+        log.info("[startup] LLM_BACKEND=mlx — backend ready, %s loads on first use",
+                 config.MLX_MODEL)
     elif backend == "ollama":
         base = OLLAMA_URL.split("/api/")[0]
         log.info("[startup] LLM_BACKEND=ollama — checking server at %s …", base)
@@ -57,7 +57,18 @@ async def _validate_backend_at_startup() -> None:
 @asynccontextmanager
 async def lifespan(app: "FastAPI"):
     await _validate_backend_at_startup()
-    yield
+    unloader = None
+    if config.LLM_BACKEND == "mlx" and config.MLX_IDLE_UNLOAD > 0:
+        import mlx_client
+        unloader = asyncio.create_task(mlx_client.unload_loop(
+            config.MLX_IDLE_UNLOAD, min(60, config.MLX_IDLE_UNLOAD)))
+    try:
+        yield
+    finally:
+        if unloader:
+            unloader.cancel()
+            with suppress(asyncio.CancelledError):
+                await unloader
 
 
 # ── App ───────────────────────────────────────────────────────────────────────

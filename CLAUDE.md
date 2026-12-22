@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 108 backend, 53 frontend (161 total). All must pass before merging.**
+**Current test counts: 119 backend, 53 frontend (172 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -63,6 +63,7 @@ All tests are self-contained:
 | `LLM_RETRIES` | `2` | Generation retries on runtime failure (both backends → up to 3 attempts) |
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
+| `MLX_IDLE_UNLOAD` | `900` | Idle seconds before the mlx model is released (`0` = never) |
 
 ## Architecture overview
 
@@ -142,7 +143,7 @@ grammar_academy/
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
 
-**LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: loads `MLX_MODEL` up front — ~7s and ~16GB resident, and `uvicorn --reload` reloads it each restart; ollama: pings the server). At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
+**LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: only checks that the packages are installed; ollama: pings the server). The mlx model is loaded on the first generation (7–15s; ~26GB with the default model) and released after `MLX_IDLE_UNLOAD` idle seconds by `mlx_client.unload_loop`, which `lifespan` runs; load, generate and release all happen on the one mlx thread, so they can't overlap. At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 
 ## API reference
 

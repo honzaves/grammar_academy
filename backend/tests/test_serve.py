@@ -17,6 +17,7 @@ import serve
 BACKEND = Path(__file__).resolve().parents[1]
 
 # Runs serve.serve() with a fake mlx runtime: it loads at once and takes 30 s to generate.
+# --slow-startup holds the startup check for 3 s.
 HELPER = """
 import signal, sys, time
 
@@ -32,13 +33,13 @@ class SlowRuntime:
         time.sleep(30)
         return "{}"
 
-def load(repo_id):
-    if "--slow-load" in sys.argv:
-        print("loading", flush=True)
+def check_installed():
+    if "--slow-startup" in sys.argv:
+        print("starting", flush=True)
         time.sleep(3)
-    return SlowRuntime()
 
-mlx_client._load_runtime = load
+mlx_client.check_installed = check_installed
+mlx_client._load_runtime = lambda repo_id: SlowRuntime()
 
 if "--crash" in sys.argv:  # the main loop runs only once the server has started
     async def crash(server):
@@ -189,11 +190,11 @@ def test_ctrl_c_during_startup_announces_nothing(tmp_path):
     output = tmp_path / "startup.log"
     with output.open("w") as log:
         proc = subprocess.Popen(
-            [sys.executable, str(helper), str(_free_port()), "--slow-load", "--browser"],
+            [sys.executable, str(helper), str(_free_port()), "--slow-startup", "--browser"],
             cwd=tmp_path, env=_env(tmp_path), stdout=log, stderr=subprocess.STDOUT,
         )
     try:
-        _wait_for(lambda: "\nloading\n" in "\n" + output.read_text(), proc, output)
+        _wait_for(lambda: "\nstarting\n" in "\n" + output.read_text(), proc, output)
         proc.send_signal(signal.SIGINT)
         assert proc.wait(timeout=15) == 0
     finally:

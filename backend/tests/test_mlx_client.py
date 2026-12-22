@@ -1,7 +1,9 @@
 import asyncio
 import threading
+import time
 
 import pytest
+from fastapi.testclient import TestClient
 
 import mlx_client
 
@@ -212,29 +214,39 @@ def test_generate_json_raises_after_all_attempts_malformed(monkeypatch):
 
 # ── startup readiness (hard fail) ─────────────────────────────────────────────
 
-def test_preload_loads_default_model(monkeypatch):
-    made = _patch_loader(monkeypatch)
-    monkeypatch.setattr(mlx_client.config, "MLX_MODEL", "mlx-community/preload")
-    asyncio.run(mlx_client.preload())
-    assert made[0].repo_id == "mlx-community/preload"
+def test_check_installed_names_missing_package(monkeypatch):
+    monkeypatch.setattr(mlx_client.importlib.util, "find_spec",
+                        lambda name: None if name == "mlx_vlm" else object())
+    with pytest.raises(mlx_client.MlxError, match="mlx_vlm"):
+        mlx_client.check_installed()
 
 
-def test_preload_propagates_load_failure(monkeypatch):
-    def boom(repo_id):
-        raise mlx_client.MlxError("no mlx_vlm")
-    monkeypatch.setattr(mlx_client, "_load_runtime", boom)
-    with pytest.raises(mlx_client.MlxError):
-        asyncio.run(mlx_client.preload())
-
-
-def test_startup_hardfails_when_mlx_unavailable(client, monkeypatch):
+def test_startup_fails_when_packages_missing(client, monkeypatch):
     import main
     import config as cfg
     monkeypatch.setattr(cfg, "LLM_BACKEND", "mlx")
-    monkeypatch.setattr(mlx_client, "_load_runtime",
-                        lambda repo_id: (_ for _ in ()).throw(mlx_client.MlxError("no mlx_vlm")))
-    with pytest.raises(RuntimeError):
+
+    def missing():
+        raise mlx_client.MlxError("no mlx_vlm")
+
+    monkeypatch.setattr(mlx_client, "check_installed", missing)
+    with pytest.raises(RuntimeError, match="no mlx_vlm"):
         asyncio.run(main._validate_backend_at_startup())
+
+
+def test_startup_does_not_load_the_model(client, monkeypatch):
+    import main
+    import config as cfg
+    monkeypatch.setattr(cfg, "LLM_BACKEND", "mlx")
+    monkeypatch.setattr(mlx_client, "check_installed", lambda: None)
+
+    def load(repo_id):
+        raise AssertionError("model loaded at startup")
+
+    monkeypatch.setattr(mlx_client, "_load_runtime", load)
+    with TestClient(main.app):
+        pass
+    assert mlx_client._runtime is None
 
 
 def test_startup_rejects_invalid_backend(client, monkeypatch):
@@ -243,3 +255,147 @@ def test_startup_rejects_invalid_backend(client, monkeypatch):
     monkeypatch.setattr(cfg, "LLM_BACKEND", "bogus")
     with pytest.raises(RuntimeError):
         asyncio.run(main._validate_backend_at_startup())
+
+
+# ── release when idle ─────────────────────────────────────────────────────────
+
+def _record_cache_clears(monkeypatch) -> list:
+    cleared = []
+    monkeypatch.setattr(mlx_client, "_clear_metal_cache", lambda: cleared.append(True))
+    return cleared
+
+
+def _generate():
+    asyncio.run(mlx_client.call_mlx("hi", "mlx-community/a"))
+
+
+def _make_idle():
+    mlx_client._last_used = time.monotonic() - 1000
+
+
+def test_idle_model_is_released(monkeypatch):
+    _patch_loader(monkeypatch)
+    cleared = _record_cache_clears(monkeypatch)
+    _generate()
+    _make_idle()
+    assert asyncio.run(mlx_client.unload_if_idle(900)) is True
+    assert mlx_client._runtime is None and cleared == [True]
+
+
+def test_recent_model_is_kept(monkeypatch):
+    _patch_loader(monkeypatch)
+    cleared = _record_cache_clears(monkeypatch)
+    _generate()
+    assert asyncio.run(mlx_client.unload_if_idle(900)) is False
+    assert mlx_client._runtime is not None and cleared == []
+
+
+def test_nothing_to_release_before_first_use(monkeypatch):
+    cleared = _record_cache_clears(monkeypatch)
+    _make_idle()
+    assert asyncio.run(mlx_client.unload_if_idle(900)) is False
+    assert cleared == []
+
+
+def test_failed_generation_counts_as_use(monkeypatch):
+    made = _patch_loader(monkeypatch)
+    cleared = _record_cache_clears(monkeypatch)
+    _generate()
+    made[0].generate_text = lambda system, user, max_tokens: ""
+    _make_idle()
+    with pytest.raises(mlx_client.MlxError):
+        _generate()
+    assert asyncio.run(mlx_client.unload_if_idle(900)) is False
+    assert cleared == []
+
+
+def test_model_in_use_is_not_released(monkeypatch):
+    started, finish = threading.Event(), threading.Event()
+
+    def blocked(system, user, max_tokens):
+        started.set()
+        finish.wait(timeout=5)
+        return "{}"
+
+    def load(repo_id):
+        rt = FakeRuntime(repo_id)
+        rt.generate_text = blocked
+        return rt
+
+    monkeypatch.setattr(mlx_client, "_load_runtime", load)
+    cleared = _record_cache_clears(monkeypatch)
+
+    async def scenario():
+        generation = asyncio.create_task(mlx_client.call_mlx("hi", "mlx-community/a"))
+        assert await asyncio.to_thread(started.wait, 5)
+        _make_idle()                    # old timestamp while the model is busy
+        release = asyncio.create_task(mlx_client.unload_if_idle(900))
+        await asyncio.sleep(0)          # let it queue behind the generation
+        finish.set()
+        await generation
+        return await release
+
+    assert asyncio.run(scenario()) is False
+    assert mlx_client._runtime is not None and cleared == []
+
+
+def test_model_reloads_after_release(monkeypatch):
+    made = _patch_loader(monkeypatch)
+    _record_cache_clears(monkeypatch)
+    _generate()
+    _make_idle()
+    assert asyncio.run(mlx_client.unload_if_idle(900)) is True
+    _generate()
+    assert [rt.repo_id for rt in made] == ["mlx-community/a", "mlx-community/a"]
+
+
+def test_unload_loop_survives_a_failed_check(monkeypatch):
+    async def scenario():
+        checked_again = asyncio.Event()
+        calls = []
+
+        async def check(max_idle):
+            calls.append(max_idle)
+            if len(calls) == 1:
+                raise RuntimeError("metal hiccup")
+            checked_again.set()
+            return False
+
+        monkeypatch.setattr(mlx_client, "unload_if_idle", check)
+        loop = asyncio.create_task(mlx_client.unload_loop(900, 0))
+        try:
+            await asyncio.wait_for(checked_again.wait(), 5)
+        finally:
+            loop.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await loop
+        assert calls[:2] == [900, 900]
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("idle_unload, expected", [
+    (900, [(900, 60), "cancelled"]),
+    (30, [(30, 30), "cancelled"]),
+    (0, []),
+])
+def test_app_runs_unload_loop_while_up(client, monkeypatch, idle_unload, expected):
+    import main
+    import config as cfg
+    monkeypatch.setattr(cfg, "LLM_BACKEND", "mlx")
+    monkeypatch.setattr(cfg, "MLX_IDLE_UNLOAD", idle_unload)
+    monkeypatch.setattr(mlx_client, "check_installed", lambda: None)
+    events = []
+
+    async def loop(max_idle, interval):
+        events.append((max_idle, interval))
+        try:
+            await asyncio.Event().wait()
+        except asyncio.CancelledError:
+            events.append("cancelled")
+            raise
+
+    monkeypatch.setattr(mlx_client, "unload_loop", loop)
+    with TestClient(main.app) as running:
+        running.get("/api/health")      # gives the task a turn on the app's loop
+    assert events == expected

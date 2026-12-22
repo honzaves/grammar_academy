@@ -21,3 +21,13 @@ def test_mlx_config_env_override(monkeypatch):
     assert config.LLM_BACKEND == "ollama"
     assert config.MLX_MODEL == "mlx-community/gemma-4-31B-it-qat-8bit"
     assert config.MLX_MAX_TOKENS == 1234
+
+
+def test_idle_unload_default_and_override(monkeypatch):
+    import config
+    monkeypatch.delenv("MLX_IDLE_UNLOAD", raising=False)
+    importlib.reload(config)
+    assert config.MLX_IDLE_UNLOAD == 900
+    monkeypatch.setenv("MLX_IDLE_UNLOAD", "0")
+    importlib.reload(config)
+    assert config.MLX_IDLE_UNLOAD == 0

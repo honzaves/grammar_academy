@@ -14,6 +14,7 @@ LLM_BACKEND    = os.getenv("LLM_BACKEND", "mlx")
 LLM_RETRIES    = int(os.getenv("LLM_RETRIES", "2"))
 MLX_MODEL      = os.getenv("MLX_MODEL", "mlx-community/gemma-4-26B-A4B-it-qat-mxfp8")
 MLX_MAX_TOKENS = int(os.getenv("MLX_MAX_TOKENS", "24000"))
+MLX_IDLE_UNLOAD = int(os.getenv("MLX_IDLE_UNLOAD", "900"))  # seconds; 0 = never release
 
 LANG_NAMES = {
     "es": "Spanish",

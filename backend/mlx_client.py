@@ -1,7 +1,8 @@
 """In-process MLX backend (mlx-lm / mlx-vlm), selected via LLM_BACKEND=mlx.
 
-The model is loaded lazily on first use and cached for the process lifetime,
-one model resident at a time (reload-on-change). MLX has no grammar-constrained
+The model is loaded on first use and stays resident until it has been idle long
+enough for unload_loop to release it; the next generation loads it again. One
+model is resident at a time (reload-on-change). MLX has no grammar-constrained
 decoding, so JSON is produced by prompting; this client returns the RAW model
 string and callers extract the JSON object themselves — the same contract as
 ollama_client.call_ollama.
@@ -13,6 +14,8 @@ _load_runtime.
 from __future__ import annotations
 
 import asyncio
+import gc
+import importlib.util
 import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -23,7 +26,7 @@ log = logging.getLogger("course")
 
 # MLX binds its GPU stream to the loading thread; generating from another thread
 # crashes with "There is no Stream(gpu, N) in current thread". Confine ALL load
-# + generate work to this one thread. max_workers=1 also serializes access —
+# + generate + release work to this one thread. max_workers=1 also serializes access —
 # MLX generation is not thread-safe.
 _MLX_THREAD = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mlx")
 
@@ -46,6 +49,7 @@ class MlxError(RuntimeError):
 
 _runtime = None
 _loaded_repo_id: str | None = None
+_last_used = 0.0   # monotonic time of the last load or generation end; set on the mlx thread
 
 
 def _template(tokenizer, messages) -> str:
@@ -140,8 +144,15 @@ def _load_runtime(repo_id: str):
         raise MlxError(_INSTALL_HINT.format(reason=str(e))) from e
 
 
+def check_installed() -> None:
+    """Raise MlxError if an mlx package is missing, without importing or loading."""
+    for name in ("mlx_lm", "mlx_vlm"):
+        if importlib.util.find_spec(name) is None:
+            raise MlxError(_INSTALL_HINT.format(reason=f"No module named {name!r}"))
+
+
 def reset() -> None:
-    """Drop the cached runtime (used by tests)."""
+    """Drop the cached runtime."""
     global _runtime, _loaded_repo_id
     _runtime = None
     _loaded_repo_id = None
@@ -152,7 +163,7 @@ def _get_runtime(repo_id: str):
 
     Only ever called on the _MLX_THREAD worker, so no lock is needed.
     """
-    global _runtime, _loaded_repo_id
+    global _runtime, _loaded_repo_id, _last_used
     if _runtime is None or _loaded_repo_id != repo_id:
         if _runtime is not None:
             log.info("[mlx] reloading %s → %s", _loaded_repo_id, repo_id)
@@ -162,6 +173,7 @@ def _get_runtime(repo_id: str):
         _loaded_repo_id = None
         _runtime = _load_runtime(repo_id)
         _loaded_repo_id = repo_id
+        _last_used = time.monotonic()
     return _runtime
 
 
@@ -174,9 +186,13 @@ def _strip_thinking(text: str) -> str:
 
 def _generate_on_mlx_thread(repo_id: str, system: str | None, prompt: str, max_tokens: int) -> str:
     """Body of call_mlx; runs ONLY on the _MLX_THREAD worker."""
+    global _last_used
     runtime = _get_runtime(repo_id)
     t0 = time.monotonic()
-    text = runtime.generate_text(system, prompt, max_tokens)
+    try:
+        text = runtime.generate_text(system, prompt, max_tokens)
+    finally:
+        _last_used = time.monotonic()
     log.info("[mlx] ← %s response=%d chars elapsed=%.1fs",
              repo_id, len(text or ""), time.monotonic() - t0)
     if not text or not text.strip():
@@ -202,12 +218,39 @@ async def call_mlx(prompt: str, model: str | None, system: str | None = None,
     )
 
 
-async def preload() -> None:
-    """Load config.MLX_MODEL on the mlx thread now, for startup readiness.
+def _clear_metal_cache() -> None:
+    """Return the Metal buffers MLX keeps for reuse to the system."""
+    import mlx.core as mx
 
-    Propagates the load error (MlxError or the underlying failure) so the app
-    can hard-fail at startup instead of on the first request. The load runs on
-    _MLX_THREAD so the GPU stream is created where generation later runs.
+    mx.clear_cache()
+
+
+def _unload_if_idle_on_mlx_thread(max_idle: float) -> bool:
+    """Body of unload_if_idle; runs ONLY on the _MLX_THREAD worker."""
+    if _runtime is None or time.monotonic() - _last_used < max_idle:
+        return False
+    log.info("[mlx] releasing %s after %.0fs idle", _loaded_repo_id, time.monotonic() - _last_used)
+    reset()
+    gc.collect()
+    _clear_metal_cache()
+    return True
+
+
+async def unload_if_idle(max_idle: float) -> bool:
+    """Release the model if no generation ended in the last `max_idle` seconds.
+
+    Queued on the mlx thread, so it runs after any generation already waiting
+    there and judges idleness then. True if the model was released.
     """
     loop = asyncio.get_running_loop()
-    await loop.run_in_executor(_MLX_THREAD, _get_runtime, config.MLX_MODEL)
+    return await loop.run_in_executor(_MLX_THREAD, _unload_if_idle_on_mlx_thread, max_idle)
+
+
+async def unload_loop(max_idle: float, interval: float = 60.0) -> None:
+    """Every `interval` seconds, release the model if idle. Runs until cancelled."""
+    while True:
+        await asyncio.sleep(interval)
+        try:
+            await unload_if_idle(max_idle)
+        except Exception:
+            log.exception("[mlx] releasing the idle model failed")
