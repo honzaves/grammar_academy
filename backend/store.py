@@ -92,10 +92,24 @@ def read_uses(conn: sqlite3.Connection) -> dict:
     return {str(r["id"]): r["used_count"] for r in rows}
 
 
+def _sendable(value):
+    """`value` with every character UTF-8 can't encode (a lone surrogate) replaced by "?".
+
+    Model output can hold half an emoji. Left in, one such row fails the whole download.
+    """
+    if isinstance(value, str):
+        return value.encode("utf-8", "replace").decode("utf-8")
+    if isinstance(value, list):
+        return [_sendable(v) for v in value]
+    if isinstance(value, dict):
+        return {_sendable(k): _sendable(v) for k, v in value.items()}
+    return value
+
+
 def _options(stored: str) -> list[str]:
     """The model writes this column, and it is not always the list it was asked for."""
     value = json.loads(stored or "[]")
-    return [str(v) for v in value] if isinstance(value, list) else []
+    return [_sendable(str(v)) for v in value] if isinstance(value, list) else []
 
 
 def read_content(conn: sqlite3.Connection) -> dict:
@@ -109,7 +123,7 @@ def read_content(conn: sqlite3.Connection) -> dict:
         ).fetchall()
     ]
     theory = [
-        {**dict(r), "content": json.loads(r["content"])}
+        {**dict(r), "content": _sendable(json.loads(r["content"]))}
         for r in conn.execute(
             """SELECT lang, topic_id, native_lang, content FROM theory
                ORDER BY lang, topic_id, native_lang""",

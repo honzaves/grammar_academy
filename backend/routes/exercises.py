@@ -5,6 +5,7 @@ from datetime import datetime
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 
 import config
+import store
 from config import DEFAULT_MODEL, LANG_NAMES, POOL_TARGET
 from database import get_db
 from exercises import (
@@ -52,10 +53,7 @@ async def get_exercise(req: ExerciseRequest, background_tasks: BackgroundTasks):
     if candidates:
         row = random.choice(candidates)
         with get_db() as conn:
-            conn.execute(
-                "UPDATE exercises SET used_count=used_count+1, last_used=? WHERE id=?",
-                (datetime.now().isoformat(), row["id"]),
-            )
+            store.mark_used(conn, row["id"], datetime.now().isoformat())
         return {
             "source": "cache", "exercise_id": row["id"], "pool_size": pool_size,
             "type": row["type"], "question": row["question"],

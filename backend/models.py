@@ -63,7 +63,7 @@ class OfflineResult(BaseModel):
     id: str = Field(min_length=1)
     lang: str
     topic_id: str = Field(min_length=1)
-    exercise_id: Optional[int] = Field(ge=-_SQLITE_MAX - 1, le=_SQLITE_MAX)
+    exercise_id: Optional[int] = Field(None, ge=-_SQLITE_MAX - 1, le=_SQLITE_MAX)
     correct: bool
     streak: int = Field(ge=0, le=_SQLITE_MAX)
     xp: int = Field(ge=0, le=_SQLITE_MAX)

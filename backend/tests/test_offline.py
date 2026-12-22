@@ -343,3 +343,56 @@ def test_content_is_gzipped(client):
 
     assert response.headers["content-encoding"] == "gzip"
     assert response.json()["theory"][0]["content"]["summary"].startswith("long ")
+
+
+def test_result_without_exercise_id_still_counts(client):
+    """JSON.stringify drops undefined keys, and a rejected result is deleted by the phone."""
+    item = _result()
+    del item["exercise_id"]
+    body = _sync(client, item)
+
+    assert body["applied"] == ["r1"]
+    assert body["rejected"] == []
+    assert _progress_row()["attempts"] == 1
+    assert body["xp"] == {"de": 10}
+
+
+def test_lone_surrogates_do_not_block_the_content(client):
+    """Model output can hold half an emoji: stored as ASCII JSON, it can't be sent as it is."""
+    bad_ex = _add_exercise(options=json.dumps(["A) \ud83d", "B) del"]))
+    good_ex = _add_exercise("Ich ___ Deutsch.", options='["C) \U0001f600"]')
+    _execute(
+        "INSERT INTO theory (lang, topic_id, content) VALUES ('de','de_a1_1',?)",
+        (json.dumps({"summary": "S \ud83d", "sections": [{"bullets": ["b \ude00"], "\ud83d": 1}]}),),
+    )
+    _add_theory("de_a1_2", summary="Good.")
+
+    response = client.get("/api/offline/content")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert [(e["id"], e["options"]) for e in body["exercises"]] == [
+        (bad_ex, ["A) ?", "B) del"]), (good_ex, ["C) \U0001f600"])]
+    assert [t["content"] for t in body["theory"]] == [
+        {"summary": "S ?", "sections": [{"bullets": ["b ?"], "?": 1}]},
+        {"summary": "Good."}]
+    assert body["version"] == _sync(client)["content_version"]
+
+    from routes import offline
+    sent = {"exercises": body["exercises"], "theory": body["theory"]}
+    assert body["version"] == offline._version(sent)
+
+
+def test_serving_an_exercise_does_not_move_last_used_back(client, monkeypatch):
+    from routes import exercises
+    monkeypatch.setattr(exercises, "POOL_TARGET", 0)     # no background fill
+    _add_exercise()
+    _execute("UPDATE exercises SET last_used='9999-01-01T00:00:00'")
+
+    response = client.post("/api/exercise", json={
+        "lang": "de", "level": "A1", "topic_id": "de_a1_1",
+        "topic_title": "T", "topic_desc": "D"})
+
+    assert response.json()["source"] == "cache"
+    assert _query("SELECT used_count, last_used FROM exercises WHERE id=1") == [
+        {"used_count": 1, "last_used": "9999-01-01T00:00:00"}]

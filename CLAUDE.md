@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 164 backend, 81 frontend (245 total). All must pass before merging.**
+**Current test counts: 167 backend, 81 frontend (248 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -142,7 +142,7 @@ grammar_academy/
 
 **Exercise pool.** The backend maintains a pool of pre-generated exercises per topic in SQLite. When a user requests an exercise and the pool is below `POOL_TARGET`, `fill_pool()` runs as a FastAPI background task to top it up. The first request to an empty pool generates live and blocks; subsequent ones are served from cache instantly.
 
-**Phone sync.** The phone resends each result until it gets its id back, so `applied_results` records the ids and each result is one transaction that starts by claiming its id. An invalid result goes to `rejected` (the phone drops it), so only reject what could never be stored; a database error must fail the request instead. `content_version` is `OFFLINE_FORMAT` plus a hash of the content without use counts: raise `OFFLINE_FORMAT` in `routes/offline.py` whenever the content's shape changes.
+**Phone sync.** The phone resends each result until it gets its id back, so `applied_results` records the ids and each result is one transaction that starts by claiming its id. An invalid result goes to `rejected` (the phone drops it), so only reject what could never be stored; a database error must fail the request instead. A result without `exercise_id` is valid. `/api/exercise` and the sync count a use through `store.mark_used`, which never moves `last_used` back. `store.read_content` replaces lone surrogates (broken model output) with `?`, so one row can't fail the download. `content_version` is `OFFLINE_FORMAT` plus a hash of the content without use counts: raise `OFFLINE_FORMAT` in `routes/offline.py` whenever the content's shape changes.
 
 **Near-duplicate detection.** Before inserting a new exercise, `is_near_duplicate()` computes normalised Levenshtein similarity against all existing questions for that topic. Anything ≥ 85% similar is discarded. There is also a DB-level `UNIQUE` constraint on `(lang, topic_id, question)` for exact duplicates as a safety net.
 

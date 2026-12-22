@@ -144,7 +144,7 @@ App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (164 tests)
+# Backend (167 tests)
 cd backend
 python -m pytest tests/ -v
 
