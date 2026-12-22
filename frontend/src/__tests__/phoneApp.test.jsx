@@ -560,10 +560,10 @@ describe("on the phone", () => {
       expect(await screen.findByText(/^Question [123]$/)).toBeInTheDocument();
     });
 
-  it("does not blame the backend when an exercise cannot be read", async () => {
+  it("says in its own words when an exercise cannot be read", async () => {
     await openSynced();
     await openTopics();
-    vi.spyOn(phone, "nextExercise").mockRejectedValueOnce(new Error(""));
+    vi.spyOn(phone, "nextExercise").mockRejectedValueOnce(new Error("Connection to Indexed Database server lost"));
     fireEvent.click(card(FULL).getByText("Start →"));
     expect(await screen.findByText(UNREADABLE)).toBeInTheDocument();
     click("↺ Try Again");

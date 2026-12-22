@@ -162,7 +162,7 @@ export default function App() {
       if (next.exercise_id) setSeenIds(ids => [...new Set([...ids, next.exercise_id])]);
       setTimeout(()=>answerRef.current?.focus(), 100);
     } catch(e) {
-      if (!isLate()) setError(e.message || (data.phone ? STORAGE_UNREADABLE : "Could not reach backend. Is it running?"));
+      if (!isLate()) setError(data.phone ? STORAGE_UNREADABLE : e.message || "Could not reach backend. Is it running?");
     } finally {
       if (!isLate()) setLoading(false);
     }
