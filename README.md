@@ -134,7 +134,15 @@ Interactive API docs: http://localhost:8001/docs
 
 ## Filling up content
 
-The curriculum page of a language has two bulk buttons:
+Spanish comes complete with the app (see `backend/seed`). The buttons that let the model generate content are switched off: they are hidden, and the server refuses what they do. To use them, start the app with
+
+```bash
+GENERATE_BUTTONS=1 ./run.sh
+```
+
+or change the default of `GENERATE_BUTTONS` in `backend/config.py`. Opening a topic without content generates it either way.
+
+Besides **⟳ Generate more** on each topic (10 exercises) and **↻ Regenerate** in each lesson (replaces it), the curriculum page of a language then has two bulk buttons:
 
 - **＋ Generate missing** keeps everything, adds a lesson to each topic that has none, and tops each topic up to 50 exercises. Script topics get a lesson only. Running it again continues where it stopped.
 - **⟳ Reset & Generate All** deletes the language's exercises and lessons first, then generates them again (script topics are left alone).
@@ -185,6 +193,7 @@ uv run --no-project --with playwright python tools/phone_check.py
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 | `MLX_IDLE_UNLOAD` | `900` | Idle seconds before the mlx model is released (`0` = never) |
+| `GENERATE_BUTTONS` | `0` | `1` shows the generate buttons; otherwise they are hidden and the server refuses what they do |
 | `OLLAMA_URL` | `http://localhost:11434/api/chat` | Ollama endpoint (ollama backend only) |
 | `OLLAMA_MODEL` | `gemma4:31b` | Default model (also set in `frontend/src/constants.js`) |
 | `DB_PATH` | `backend/course.db` | SQLite file path |
@@ -231,4 +240,4 @@ LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b ./run.sh
 - Cached exercises are marked ⚡ cached in the UI; live-generated ones show ✦ live
 - All generation is retried up to 3 times (`LLM_RETRIES`) and handles malformed, fenced, or truncated model output gracefully; theory lessons are only cached once all required sections are present
 - The DB viewer page (`/db-viewer.html`) lets you inspect and clean the database without SQL
-- To refresh stale exercises for a topic: `DELETE /api/cache/{lang}/{topic_id}`
+- To refresh stale exercises for a topic: `DELETE /api/cache/{lang}/{topic_id}` (needs `GENERATE_BUTTONS=1`)

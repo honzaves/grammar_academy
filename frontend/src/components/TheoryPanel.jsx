@@ -3,7 +3,7 @@ import { LANGS, LESSON_MISSING, STORAGE_UNREADABLE } from "../constants";
 import { getData } from "../data/index";
 import Spinner from "./Spinner";
 
-export default function TheoryPanel({ lang, level, topic, nativeLang, model, onClose }) {
+export default function TheoryPanel({ lang, level, topic, nativeLang, model, onClose, canGenerate }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -49,7 +49,7 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
             </h2>
             <p style={{ fontSize: 13, color: "var(--dim)", marginTop: 4 }}>{topic.desc}</p>
           </div>
-          {data && !loading && !phone && (
+          {data && !loading && canGenerate && (
             <button className="btn btn-ghost" onClick={() => load(true)}
                     style={{ fontSize: 13, padding: "6px 12px", whiteSpace: "nowrap" }}>
               ↻ Regenerate

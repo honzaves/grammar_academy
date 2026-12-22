@@ -21,9 +21,10 @@ const NEW_THEORY = { ...OLD_THEORY, source: "live", summary: "New summary." };
 const ok  = (body) => Promise.resolve({ ok: true,  statusText: "OK",    json: () => Promise.resolve(body) });
 const err = (statusText = "Boom") => Promise.resolve({ ok: false, statusText, json: () => Promise.resolve({}) });
 
-function renderPanel() {
+function renderPanel(canGenerate = true) {
   return render(
-    <TheoryPanel lang="de" level="A1" topic={TOPIC} nativeLang="en" model="test-model" onClose={() => {}} />
+    <TheoryPanel lang="de" level="A1" topic={TOPIC} nativeLang="en" model="test-model" onClose={() => {}}
+      canGenerate={canGenerate} />
   );
 }
 
@@ -37,6 +38,12 @@ describe("TheoryPanel regenerate", () => {
     expect(screen.queryByText(/Regenerate/)).not.toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("Old summary.")).toBeInTheDocument());
     expect(screen.getByText(/Regenerate/)).toBeInTheDocument();
+  });
+
+  it("has no Regenerate button when the generate buttons are switched off", async () => {
+    renderPanel(false);
+    expect(await screen.findByText("Old summary.")).toBeInTheDocument();
+    expect(screen.queryByText(/Regenerate/)).not.toBeInTheDocument();
   });
 
   it("sends force:false on mount and force:true on regenerate, then shows the new lesson", async () => {

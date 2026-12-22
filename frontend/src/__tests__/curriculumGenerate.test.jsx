@@ -9,9 +9,9 @@ import { resetBulk } from "../utils/bulkGenerate";
 
 const ok = (body) => Promise.resolve({ ok: true, statusText: "OK", json: () => Promise.resolve(body) });
 
-const view = (lang = "es") => render(
+const view = (lang = "es", canGenerate = true) => render(
   <CurriculumView lang={lang} progress={{}} xp={{}} cfg={{ nativeLang: "en", types: [] }}
-    onStart={() => {}} onBack={() => {}} />
+    onStart={() => {}} onBack={() => {}} canGenerate={canGenerate} />
 );
 
 const tick = (ms) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -23,6 +23,12 @@ afterEach(() => {
 });
 
 describe("Curriculum generation", () => {
+  it("has no generate buttons when they are switched off", () => {
+    view("es", false);
+    expect(screen.getAllByText("Start →").length).toBeGreaterThan(5);
+    expect(screen.queryByText(/Generat/)).not.toBeInTheDocument();
+  });
+
   it("Generate more shows progress until the fill finishes", async () => {
     vi.useFakeTimers();
     let running = true;

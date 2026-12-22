@@ -4,11 +4,16 @@ phone through `tailscale serve`, or a website that points its own name at this M
 the app's files and the phone's two endpoints; the others can load the model or delete content.
 
 This is no login: a program that sends a false Host header gets through.
+
+Also what is refused while the generate buttons are switched off.
 """
 import posixpath
 import re
 
+from fastapi import HTTPException
 from starlette.responses import JSONResponse
+
+import config
 
 _LOCAL_HOST = re.compile(rb"(localhost|127\.0\.0\.1|\[::1\])(:\d+)?", re.IGNORECASE)
 _PHONE_ENDPOINTS = {("POST", "/api/offline/sync"), ("GET", "/api/offline/content")}
@@ -40,3 +45,12 @@ class HostCheck:
         if scope["type"] == "http" and not (_is_local(scope) or _is_open(scope)):
             app = JSONResponse({"detail": "Only available on the Mac itself."}, status_code=403)
         await app(scope, receive, send)
+
+
+def require_generate_buttons() -> None:
+    """
+    Dependency of the endpoints behind the generate buttons. Hiding the buttons is not enough:
+    a tab opened earlier still shows them.
+    """
+    if not config.GENERATE_BUTTONS:
+        raise HTTPException(403, "Switched off: see GENERATE_BUTTONS in backend/config.py.")

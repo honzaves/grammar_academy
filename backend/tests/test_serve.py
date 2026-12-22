@@ -142,6 +142,7 @@ def _env(tmp_path, **extra) -> dict:
         "DB_PATH": str(tmp_path / "serve.db"),
         "UI_DIST": str(tmp_path / "no-dist"),
         "LLM_BACKEND": "mlx",
+        "GENERATE_BUTTONS": "1",        # one test starts a generation
         **extra,
     }
 

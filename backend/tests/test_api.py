@@ -4,6 +4,10 @@ Uses a fresh in-memory SQLite DB per test (see conftest.py).
 """
 import asyncio
 import json
+import os
+import subprocess
+import sys
+
 import pytest
 
 
@@ -141,7 +145,7 @@ def test_cache_stats_empty(client):
     assert r.json() == []
 
 
-def test_clear_topic_cache_noop(client):
+def test_clear_topic_cache_noop(client, generate_buttons_on):
     """DELETE on an empty cache should still return ok."""
     r = client.delete("/api/cache/es/es_a1_1")
     assert r.status_code == 200
@@ -279,7 +283,7 @@ def _theory_payload(**overrides):
     return payload
 
 
-def test_post_theory_force_regenerates(client, monkeypatch):
+def test_post_theory_force_regenerates(client, generate_buttons_on, monkeypatch):
     """force=true skips the cache, returns fresh content, and overwrites the row."""
     import theory as theory_mod
 
@@ -309,7 +313,7 @@ def test_post_theory_force_regenerates(client, monkeypatch):
     assert r3.json()["summary"] == "Regenerated summary."
 
 
-def test_post_theory_force_failure_keeps_old_cache(client, monkeypatch):
+def test_post_theory_force_failure_keeps_old_cache(client, generate_buttons_on, monkeypatch):
     """A failed forced regeneration returns 500 and leaves the old row intact."""
     import theory as theory_mod
 
@@ -418,7 +422,7 @@ def test_post_exercise_excludes_seen_ids(client):
 # /api/pregenerate  (POST)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def test_pregenerate_response_shape(client):
+def test_pregenerate_response_shape(client, generate_buttons_on):
     payload = {
         "lang": "ja",
         "level": "A2",
@@ -440,6 +444,76 @@ def test_pregenerate_response_shape(client):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# GENERATE_BUTTONS: off by default, and then the server refuses what they do
+# ─────────────────────────────────────────────────────────────────────────────
+
+_EXERCISE = {"lang": "de", "level": "A1", "topic_id": "de_a1_1",
+             "topic_title": "Der/Die/Das", "topic_desc": "Three grammatical genders"}
+
+
+def _exercise_count(client):
+    return client.get("/api/db/overview").json()["counts"]["exercises"]
+
+
+def test_generate_buttons_are_off_by_default(client):
+    assert client.get("/api/health").json()["generate_buttons"] is False
+
+
+def test_health_says_when_generate_buttons_are_on(client, generate_buttons_on):
+    assert client.get("/api/health").json()["generate_buttons"] is True
+
+
+@pytest.mark.parametrize("value, on", [("1", True), ("0", False), ("", False)])
+def test_generate_buttons_variable(value, on):
+    out = subprocess.run(
+        [sys.executable, "-c", "import config; print(config.GENERATE_BUTTONS)"],
+        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        env={**os.environ, "GENERATE_BUTTONS": value}, capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == str(on)
+
+
+def test_buttons_off_queues_no_exercises(client):
+    import exercises
+    r = client.post("/api/pregenerate", json={**_EXERCISE, "count": 3})
+    assert r.status_code == 403
+    assert "GENERATE_BUTTONS" in r.json()["detail"]
+    assert exercises.fill_running("de", "de_a1_1") is False
+    assert _exercise_count(client) == 0
+
+
+def test_buttons_off_keeps_the_stored_lesson(client, monkeypatch):
+    import theory
+    client.post("/api/theory", json=_theory_payload())
+    monkeypatch.setattr(theory, "generate_json", None)      # calling it would fail with a 500
+    assert client.post("/api/theory", json=_theory_payload(force=True)).status_code == 403
+    assert client.post("/api/theory", json=_theory_payload()).json()["summary"] == "Test summary."
+
+
+@pytest.mark.parametrize("path", ["/api/cache/de", "/api/cache/de/de_a1_1"])
+def test_buttons_off_deletes_no_exercises(client, monkeypatch, path):
+    import routes.exercises as routes_mod
+
+    async def no_fill(*args):
+        pass
+
+    monkeypatch.setattr(routes_mod, "fill_pool", no_fill)
+    client.post("/api/exercise", json=_EXERCISE)
+    assert client.delete(path).status_code == 403
+    assert _exercise_count(client) == 1
+
+
+def test_buttons_off_still_fills_an_empty_topic_when_it_is_opened(client, monkeypatch):
+    import routes.exercises as routes_mod
+
+    async def no_fill(*args):
+        pass
+
+    monkeypatch.setattr(routes_mod, "fill_pool", no_fill)
+    assert client.post("/api/exercise", json=_EXERCISE).json()["source"] == "live"
+    assert client.post("/api/theory", json=_theory_payload()).json()["source"] == "live"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Fill tracking and /api/pregenerate/{lang}/{topic_id}  (GET)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -447,7 +521,7 @@ _FILL_ARGS = ("ja", "Japanese", "A2", "ja_a2_1", "て-Form", "Connecting clauses
               ["fill_blank"], "English", "model", 0)
 
 
-def test_fill_is_running_from_queue_to_finish(client, monkeypatch):
+def test_fill_is_running_from_queue_to_finish(client, generate_buttons_on, monkeypatch):
     import exercises
     seen = []
 

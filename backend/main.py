@@ -102,7 +102,8 @@ app.include_router(offline.router)
 def health():
     active_model = config.MLX_MODEL if config.LLM_BACKEND == "mlx" else DEFAULT_MODEL
     return {"status": "ok", "backend": config.LLM_BACKEND,
-            "model": active_model, "ollama": OLLAMA_URL}
+            "model": active_model, "ollama": OLLAMA_URL,
+            "generate_buttons": config.GENERATE_BUTTONS}
 
 
 # ── Built web app (keep last: the mount at "/" catches every path not matched above) ──

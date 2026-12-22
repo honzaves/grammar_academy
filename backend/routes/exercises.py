@@ -2,10 +2,11 @@ import json
 import random
 from datetime import datetime
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 import config
 import store
+from access import require_generate_buttons
 from config import DEFAULT_MODEL, LANG_NAMES, POOL_TARGET
 from database import get_db
 from exercises import (
@@ -80,7 +81,7 @@ async def get_exercise(req: ExerciseRequest, background_tasks: BackgroundTasks):
     return {"source": "live", "pool_size": pool_size, **data}
 
 
-@router.post("/api/pregenerate")
+@router.post("/api/pregenerate", dependencies=[Depends(require_generate_buttons)])
 async def pregenerate(req: PregenRequest, background_tasks: BackgroundTasks):
     """Add `count` NEW exercises on top of whatever already exists."""
     model = req.model or DEFAULT_MODEL

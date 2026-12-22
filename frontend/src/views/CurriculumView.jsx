@@ -11,8 +11,11 @@ import XpBar from "../components/XpBar";
 import TopicRing from "../components/TopicRing";
 import TheoryPanel from "../components/TheoryPanel";
 
-/** `counts`: on the phone, what can be opened by topic id; null until that is known. */
-export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBack, phone, counts }) {
+/**
+ * `counts`: on the phone, what can be opened by topic id; null until that is known.
+ * `canGenerate`: whether to show the generate buttons.
+ */
+export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBack, phone, counts, canGenerate }) {
   const [activeLevel, setActiveLevel] = useState("A1");
   const [theoryTopic, setTheoryTopic] = useState(null);
   // pregenning[topic.id] = { count: N, target: N } while generating, absent/null otherwise
@@ -72,7 +75,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
     <div className="fade-in">
       {theoryTopic && (
         <TheoryPanel lang={lang} level={activeLevel} topic={theoryTopic}
-          nativeLang={cfg.nativeLang} model={cfg.model}
+          nativeLang={cfg.nativeLang} model={cfg.model} canGenerate={canGenerate}
           onClose={() => setTheoryTopic(null)} />
       )}
 
@@ -114,7 +117,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
             </button>
           );
         })}
-        {!phone && (
+        {canGenerate && (
           <>
             <button className="btn" style={{ marginLeft: "auto", fontSize: 12, padding: "6px 14px" }}
               disabled={!!bulk?.running}
@@ -193,7 +196,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
                     {tp.attempts > 0 ? "Practice →" : "Start →"}
                   </button>
                 )}
-                {!isScript && !phone && (
+                {!isScript && canGenerate && (
                   <button className="btn" style={{ fontSize: 12, padding: "5px 12px", marginLeft: "auto" }}
                     disabled={isPregenning}
                     onClick={() => handlePregen(topic, activeLevel)}>

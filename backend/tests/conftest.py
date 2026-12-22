@@ -15,6 +15,7 @@ _TMP = tempfile.mkdtemp(prefix="grammar-tests-")
 atexit.register(shutil.rmtree, _TMP, ignore_errors=True)
 os.environ["DB_PATH"] = os.path.join(_TMP, "course.db")
 os.environ["UI_DIST"] = os.path.join(_TMP, "no-dist")
+os.environ.pop("GENERATE_BUTTONS", None)     # the default is what is tested
 
 import pytest
 from fastapi.testclient import TestClient
@@ -90,3 +91,10 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(exercises_mod, "generate_json", _fake_generate_json)
 
     return TestClient(app_module.app, base_url="http://localhost")    # other hosts get little
+
+
+@pytest.fixture()
+def generate_buttons_on(client, monkeypatch):
+    """Switch the generate buttons on in the app that `client` calls."""
+    import config
+    monkeypatch.setattr(config, "GENERATE_BUTTONS", True)

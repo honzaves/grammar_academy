@@ -61,17 +61,27 @@ describe("mode", () => {
 describe("serverData", () => {
   it("loads health, progress, XP and settings", async () => {
     expect(await serverData.load()).toEqual({
-      ok: true, progress: { from: "/api/progress" }, xp: { from: "/api/xp" },
+      ok: true, canGenerate: false, progress: { from: "/api/progress" }, xp: { from: "/api/xp" },
       settings: { from: "/api/settings" }, status: null,
     });
     expect(fetch.mock.calls.map(([url]) => url).sort())
       .toEqual(["/api/health", "/api/progress", "/api/settings", "/api/xp"]);
   });
 
+  it("can generate only if the server says so", async () => {
+    const answer = async (health) => {
+      fetch.mockImplementation(async (url) => new Response(JSON.stringify(url === "/api/health" ? health : {})));
+      return (await serverData.load()).canGenerate;
+    };
+    expect(await answer({ generate_buttons: true })).toBe(true);
+    expect(await answer({ generate_buttons: false })).toBe(false);
+    expect(await answer({ status: "ok" })).toBe(false);
+  });
+
   it("one failing request does not spoil the others", async () => {
     failing = ["/api/progress", "/api/settings"];
     expect(await serverData.load()).toEqual({
-      ok: true, progress: null, xp: { from: "/api/xp" }, settings: null, status: null,
+      ok: true, canGenerate: false, progress: null, xp: { from: "/api/xp" }, settings: null, status: null,
     });
     failing = ["/api/health"];
     expect(await serverData.load()).toMatchObject({ ok: false, progress: { from: "/api/progress" } });

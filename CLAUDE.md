@@ -53,7 +53,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 215 backend, 315 frontend (530 total). All must pass before merging.**
+**Current test counts: 225 backend, 319 frontend (544 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -70,6 +70,7 @@ All tests are self-contained:
 | `MLX_MODEL` | `mlx-community/gemma-4-26B-A4B-it-qat-mxfp8` | Resident mlx model (mlx backend only) |
 | `MLX_MAX_TOKENS` | `24000` | Token cap for mlx generation (maps Ollama's `num_predict`) |
 | `MLX_IDLE_UNLOAD` | `900` | Idle seconds before the mlx model is released (`0` = never) |
+| `GENERATE_BUTTONS` | `0` | `1` shows the generate buttons; otherwise they are hidden and the server refuses what they do |
 
 ## Architecture overview
 
@@ -82,7 +83,7 @@ grammar_academy/
 │   ├── serve.py             # Bind port → build UI if stale → uvicorn; forced exit on quit
 │   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, include_router, /api/health, mount_ui (last)
 │   ├── ui.py                # mount_ui(): serves frontend/dist at / (no-cache outside assets/)
-│   ├── access.py            # HostCheck middleware: what hosts other than localhost may call
+│   ├── access.py            # HostCheck middleware: what hosts other than localhost may call; require_generate_buttons()
 │   ├── config.py            # Env vars + LANG_NAMES map + LANG_VARIETY (Spanish of Spain)
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
@@ -184,6 +185,8 @@ grammar_academy/
 
 **Per-topic async locks.** `fill_pool()` acquires a per-topic `asyncio.Lock` before generating to prevent multiple concurrent fill tasks for the same topic from racing each other and producing duplicates.
 
+**Generate buttons.** Off by default (`GENERATE_BUTTONS` in `config.py`), because lessons and exercises are written by Claude into `backend/seed`, not by the local model. `/api/health` reports the setting, `serverData.load()` gives it as `canGenerate`, and the views hide Generate missing, Reset & Generate All, Generate more and Regenerate. The server refuses the same with 403 (`require_generate_buttons`), because a tab opened earlier still shows the buttons: `POST /api/pregenerate`, `POST /api/theory` with `force`, and `DELETE /api/cache/…`. `DELETE /api/theory/…` stays open for the DB viewer. Opening a topic without content still generates it. Tests that need the setting on use the `generate_buttons_on` fixture.
+
 **Following generation.** The frontend never infers that generation finished from the exercise count. `POST /api/pregenerate` counts a fill as running (`fill_queued` → `tracked_fill_pool`) and `GET /api/pregenerate/{lang}/{topic_id}` reports it; `waitForFill()` polls that. Generation errors are swallowed by the backend, so a bulk fill that adds nothing is treated as failed. The one bulk run is module state in `utils/bulkGenerate.js` (read with `useSyncExternalStore`), so it survives leaving the view; tests clear it with `resetBulk()`. `/api/exercise` queues plain `fill_pool` on purpose: when the request raises, its background task never runs, so a tracked fill would stay "running" forever. The counter is in memory.
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact, apart from case, spaces and the punctuation that `norm` removes), `close` (≥ 55% similar, triggers one free retry with the same question), and `wrong`. Don't accept near matches as correct: one letter can be the whole mistake (*habrías* for *habría*). Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
@@ -217,10 +220,10 @@ On the phone:
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/health` | Liveness check, returns model + Ollama URL |
-| POST | `/api/theory` | Get or generate a theory lesson (`force: true` regenerates) |
+| GET | `/api/health` | Liveness check, returns model, Ollama URL and `generate_buttons` |
+| POST | `/api/theory` | Get or generate a theory lesson (`force: true` regenerates; needs `GENERATE_BUTTONS`) |
 | POST | `/api/exercise` | Get next exercise (cache or live) |
-| POST | `/api/pregenerate` | Queue background exercise generation |
+| POST | `/api/pregenerate` | Queue background exercise generation (needs `GENERATE_BUTTONS`) |
 | GET | `/api/pregenerate/{lang}/{topic_id}` | `{running, cached}` for a topic's queued generation |
 | GET | `/api/progress` | All progress keyed by lang → topic_id |
 | POST | `/api/progress` | Record a single attempt result |
@@ -231,8 +234,8 @@ On the phone:
 | POST | `/api/offline/sync` | Phone results in (each counted once); `applied`/`rejected` ids, progress, XP, settings, use counts, content version out |
 | GET | `/api/offline/content` | All exercises and lessons with their version |
 | GET | `/api/cache/stats` | Per-topic exercise counts |
-| DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language |
-| DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic |
+| DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language (needs `GENERATE_BUTTONS`) |
+| DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic (needs `GENERATE_BUTTONS`) |
 | DELETE | `/api/theory/{lang}` | Clear theory cache for a whole language |
 | DELETE | `/api/theory/{lang}/{topic_id}` | Clear theory cache for a topic |
 | GET | `/api/db/overview` | Row counts + duplicate summary |
@@ -250,7 +253,7 @@ On the phone:
 
 **Change the default model.** Set `OLLAMA_MODEL` env var before starting the backend, or update `DEFAULT_MODEL` in `backend/config.py` (backend fallback) and `frontend/src/constants.js` (frontend initial state). Users can also override it per-session in Settings.
 
-**Wipe all cached exercises for a topic.** `DELETE /api/cache/{lang}/{topic_id}` — available in the DB viewer page (`/db-viewer.html`) or via curl.
+**Wipe all cached exercises for a topic.** `DELETE /api/cache/{lang}/{topic_id}` via curl, with the server started with `GENERATE_BUTTONS=1`.
 
 **Run only one test file.**
 ```bash

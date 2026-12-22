@@ -1,4 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+
+from access import require_generate_buttons
 from database import get_db
 
 router = APIRouter()
@@ -15,14 +17,16 @@ def cache_stats():
     return [dict(r) for r in rows]
 
 
-@router.delete("/api/cache/{lang}")
+# "Reset & Generate All" deletes a topic's exercises first, so refusing this stops it.
+# DELETE /api/theory stays open for the DB viewer.
+@router.delete("/api/cache/{lang}", dependencies=[Depends(require_generate_buttons)])
 def clear_lang_cache(lang: str):
     with get_db() as conn:
         conn.execute("DELETE FROM exercises WHERE lang=?", (lang,))
     return {"ok": True}
 
 
-@router.delete("/api/cache/{lang}/{topic_id}")
+@router.delete("/api/cache/{lang}/{topic_id}", dependencies=[Depends(require_generate_buttons)])
 def clear_topic_cache(lang: str, topic_id: str):
     with get_db() as conn:
         conn.execute("DELETE FROM exercises WHERE lang=? AND topic_id=?", (lang, topic_id))

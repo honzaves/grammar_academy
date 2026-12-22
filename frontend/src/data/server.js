@@ -24,16 +24,22 @@ export const serverData = {
     return () => document.removeEventListener("visibilitychange", onVisible);
   },
 
-  /** Never rejects: what could not be loaded is null. `ok` is the health check. */
+  /**
+   * Never rejects: what could not be loaded is null. `ok` is the health check.
+   * `canGenerate`: whether to show the generate buttons (GENERATE_BUTTONS in backend/config.py).
+   */
   async load() {
     const get = (url) => api.get(url).catch(() => null);
-    const [ok, progress, xp, settings] = await Promise.all([
-      api.get("/api/health").then(() => true, () => false),
+    const [health, progress, xp, settings] = await Promise.all([
+      get("/api/health"),
       get("/api/progress"),
       get("/api/xp"),
       get("/api/settings"),
     ]);
-    return { ok, progress, xp, settings, status: null };
+    return {
+      ok: health !== null, canGenerate: health?.generate_buttons === true,
+      progress, xp, settings, status: null,
+    };
   },
 
   nextExercise: ({ lang, level, topic, cfg, seenIds }) =>

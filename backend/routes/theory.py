@@ -3,6 +3,7 @@ import traceback
 
 from fastapi import APIRouter, HTTPException
 
+from access import require_generate_buttons
 from config import DEFAULT_MODEL, LANG_NAMES
 from models import TheoryRequest
 from theory import get_or_generate_theory
@@ -14,6 +15,8 @@ router = APIRouter()
 
 @router.post("/api/theory")
 async def get_theory(req: TheoryRequest):
+    if req.force:
+        require_generate_buttons()
     log.info("[/api/theory] lang=%s topic_id=%s level=%s native=%s model=%s",
              req.lang, req.topic_id, req.level, req.native_lang, req.model or DEFAULT_MODEL)
     model = req.model or DEFAULT_MODEL

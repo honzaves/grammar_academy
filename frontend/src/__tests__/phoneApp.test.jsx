@@ -917,13 +917,30 @@ describe("on the Mac", () => {
     await screen.findByText("Question 1");
   };
 
-  it("the Mac still offers generation", async () => {
+  it("offers no generation unless the server switches it on", async () => {
+    stored["/api/theory"] = { summary: "A lesson." };
+    await openSession();
+    click("📖 theory");
+    expect(await screen.findByText("A lesson.")).toBeInTheDocument();
+    expect(body()).not.toMatch(/Generat|Regenerat/);
+    click("✕");
+    click("🇪🇸 Curriculum");
+    expect(card(FULL).getByText("Start →")).toBeEnabled();
+    expect(body()).not.toMatch(/Generat|Regenerat/);
+  });
+
+  it("the Mac still offers generation when it is switched on", async () => {
+    stored["/api/health"] = { generate_buttons: true };
+    stored["/api/theory"] = { summary: "A lesson." };
     await openHome();
     expect(body()).not.toMatch(/synced|Open this once|storage/);
     click("Spanish");
     expect(screen.getByText("＋ Generate missing")).toBeEnabled();
     expect(screen.getByText("⟳ Reset & Generate All")).toBeEnabled();
     expect(screen.getAllByText("⟳ Generate more").length).toBeGreaterThan(5);
+    fireEvent.click(card(FULL).getByText("📖 Theory"));
+    expect(await screen.findByText("↻ Regenerate")).toBeInTheDocument();
+    click("✕");
     expect(card(FULL).getByText("Start →")).toBeEnabled();
     expect(card(FULL).getByText("📖 Theory")).toBeEnabled();
     expect(screen.queryByText(/on this phone|\d exercises?$/)).not.toBeInTheDocument();

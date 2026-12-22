@@ -16,6 +16,11 @@ MLX_MODEL      = os.getenv("MLX_MODEL", "mlx-community/gemma-4-26B-A4B-it-qat-mx
 MLX_MAX_TOKENS = int(os.getenv("MLX_MAX_TOKENS", "24000"))
 MLX_IDLE_UNLOAD = int(os.getenv("MLX_IDLE_UNLOAD", "900"))  # seconds; 0 = never release
 
+# The buttons that generate content with the model: Generate missing, Reset & Generate All,
+# Generate more and a lesson's Regenerate. "0": hidden, and the server refuses what they do.
+# "1": shown. Opening a topic without content generates it either way.
+GENERATE_BUTTONS = os.getenv("GENERATE_BUTTONS", "0") == "1"
+
 LANG_NAMES = {
     "es": "Spanish",
     "fr": "French",

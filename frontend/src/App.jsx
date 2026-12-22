@@ -91,6 +91,7 @@ export default function App() {
   });
   const [cacheStats, setCacheStats] = useState([]);
   const [dataOk, setDataOk] = useState(true);   // Mac: backend reachable; phone: storage readable
+  const [canGenerate, setCanGenerate] = useState(false);    // never on the phone
   const settingsFixed = useRef(false);          // load() no longer changes them until the app is reopened
 
   // Phone only
@@ -115,6 +116,7 @@ export default function App() {
       setDataOk(stored.ok);
       if (data.phone && !stored.ok) return;     // nothing was read: keep what is on screen
       setStatus(stored.status);
+      if (stored.ok) setCanGenerate(!!stored.canGenerate);
       // null: that request failed
       if (stored.progress) setProgress(stored.progress);
       if (stored.xp) setXp(stored.xp);
@@ -272,7 +274,7 @@ export default function App() {
         {/* Theory overlay during session */}
         {showTheory && topic && (
           <TheoryPanel lang={lang} level={level} topic={topic}
-            nativeLang={cfg.nativeLang} model={cfg.model}
+            nativeLang={cfg.nativeLang} model={cfg.model} canGenerate={canGenerate}
             onClose={()=>setShowTheory(false)}/>
         )}
 
@@ -296,7 +298,7 @@ export default function App() {
         </div>
 
         {view==="home"&&<HomeView onSelect={lc=>{setLang(lc);setView("curriculum");}} progress={progress} xp={xp} backendOk={data.phone||dataOk} copyStatus={copyStatus}/>}
-        {view==="curriculum"&&lang&&<CurriculumView lang={lang} progress={progress} xp={xp} cfg={cfg} onStart={startSession} onBack={()=>setView("home")} phone={data.phone} counts={isCounted?counts.topics:null}/>}
+        {view==="curriculum"&&lang&&<CurriculumView lang={lang} progress={progress} xp={xp} cfg={cfg} onStart={startSession} onBack={()=>setView("home")} phone={data.phone} counts={isCounted?counts.topics:null} canGenerate={canGenerate}/>}
         {view==="session"&&topic&&(
           <SessionView lang={lang} topic={topic} level={level}
             exercise={exercise} answer={answer} setAnswer={setAnswer}

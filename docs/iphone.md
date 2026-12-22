@@ -39,7 +39,8 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
 The phone can only practise what is on the Mac. Spanish is ready: its 81 topics come with a lesson
 and 30 exercises each (`backend/seed`), so steps 1 and 2 are only for the other languages.
 
-1. On the Mac, pick the explanation language in Settings, then open each language you want
+1. On the Mac, start the app with `GENERATE_BUTTONS=1 ./run.sh`; without it, the buttons that
+   generate content are hidden. Pick the explanation language in Settings, then open each language you want
    and press **＋ Generate missing**. It adds missing lessons and tops topics up to
    50 exercises (script topics get a lesson only). Only one run can go at a time (the button
    is greyed out meanwhile), so do the languages one after another.
