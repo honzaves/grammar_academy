@@ -595,6 +595,60 @@ describe("on the phone", () => {
     await settle();
   });
 
+  /** A session with a failed save showing, whose next question is still on its way. */
+  async function failThenAsk() {
+    await openSynced();
+    await startSession();
+    const question = {};
+    question.arrival = new Promise((resolve, reject) => Object.assign(question, { resolve, reject }));
+    vi.spyOn(phone, "nextExercise").mockImplementationOnce(() => question.arrival);
+    failRecord();
+    answer();
+    await screen.findByText(NOT_SAVED);
+    click("Next Question →");
+    expect(screen.getByText("Fetching question…")).toBeInTheDocument();
+    return question;
+  }
+  const LATE = { exercise_id: 99, type: "fill_blank", question: "Question 99" };
+
+  it.each([
+    ["a question", (question) => question.resolve(LATE)],
+    ["no question", (question) => question.resolve(null)],
+    ["an error", (question) => {
+      expectedWarnings.push("The next exercise could not be read");
+      question.reject(new Error("lost"));
+    }],
+  ])("%s arriving after ✕ End changes nothing on the results page", async (_, arrive) => {
+    const question = await failThenAsk();
+    click("✕ End");
+    await screen.findByText("XP Earned");
+    await settle();
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    const before = body();
+    arrive(question);
+    await settle();
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    expect(body()).toBe(before);
+  });
+
+  it.each([
+    ["Curriculum", () => click(/Curriculum/)],
+    ["the logo", () => { click("Grammar Academy"); click("Spanish"); }],
+    ["Settings", () => { click(/⚙ Settings/); click("Cancel"); }],
+  ])("a question arriving after leaving through %s is not in the next session", async (_, leave) => {
+    const question = await failThenAsk();
+    leave();
+    question.resolve(LATE);
+    await settle();
+    expect(screen.queryByText(/Question 99|XP Earned/)).not.toBeInTheDocument();
+    await waitFor(() => expect(card(FULL).getByText(/Start →|Practice →/)).toBeEnabled());
+    fireEvent.click(card(FULL).getByText(/Start →|Practice →/));
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    expect(await screen.findByText(/^Question [123]$/)).toBeInTheDocument();
+    expect(screen.getByText("0/10")).toBeInTheDocument();
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+  });
+
   it.each([
     ["Retry Topic", () => click("↺ Retry Topic")],
     ["the topics", () => { click("← Topics"); fireEvent.click(card(FULL).getByText(/Start →|Practice →/)); }],

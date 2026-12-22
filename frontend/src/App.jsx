@@ -77,7 +77,7 @@ export default function App() {
   const [session, setSession] = useState({correct:0,total:0,streak:0,maxStreak:0,xp:0});
   const [questionNum, setQuestionNum] = useState(0);
   const [seenIds, setSeenIds] = useState([]);   // exercise IDs seen this session
-  const asked = useRef(0);                      // number of the latest question request
+  const asked = useRef(0);                      // number of the latest question request; leaving a session counts too
   const sessionNo = useRef(0);                  // number of the latest session
   const [saveFailedAt, setSaveFailedAt] = useState(null);   // `asked` when a result of this session could not be saved
   const saving = useRef(Promise.resolve());     // settles once every result so far is saved or has failed
@@ -131,6 +131,11 @@ export default function App() {
     return () => { current = false; };
   },[data,lang,cfg.nativeLang,status]);
 
+  // Leaving a session, whichever way, drops a question still on its way.
+  useEffect(()=>{
+    if (view==="session") return () => { asked.current++; };
+  },[view]);
+
   // The end of a session. Its last result may still be on its way into the storage.
   useEffect(()=>{
     if (data.phone && view==="results") saving.current.then(()=>data.sync());
@@ -144,17 +149,14 @@ export default function App() {
 
   const genExercise = async (topicData, langCode, levelCode, currentSeenIds=[]) => {
     const turn = ++asked.current;
-    const isLate = () => turn !== asked.current;    // another question has been asked for since
+    const isLate = () => turn !== asked.current;    // another was asked for since, or the session was left
     setLoading(true); setError(null); setAnswerState(null); setAnswer(""); setExercise(null); setRetryCount(0);
     try {
       const next = await data.nextExercise({
         lang: langCode, level: levelCode, topic: topicData, cfg, seenIds: currentSeenIds,
       });
       if (isLate()) return;
-      if (next === null) {    // none left; the user may have gone elsewhere meanwhile
-        setView(v => v==="session" ? "results" : v);
-        return;
-      }
+      if (next === null) { setView("results"); return; }    // none left
       setExercise(next);
       // Not a failure since this question was asked for: the user has hardly seen that one.
       setSaveFailedAt(at => at < turn ? null : at);

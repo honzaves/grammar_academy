@@ -156,7 +156,7 @@ Tests are fully self-contained — no LLM backend needs to be running or install
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (228 tests)
+# Frontend (234 tests)
 cd frontend
 npm test
 ```
