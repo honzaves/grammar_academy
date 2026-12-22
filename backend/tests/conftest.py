@@ -53,7 +53,7 @@ def client(monkeypatch, tmp_path):
             "llm", "ollama_client", "theory", "exercises", "models", "ui", "serve",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
-            "routes.theory", "store", "routes.offline",
+            "routes.theory", "store", "routes.offline", "access",
         ):
             del sys.modules[mod_name]
 
@@ -89,4 +89,4 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(theory_mod,    "generate_json", _fake_generate_json)
     monkeypatch.setattr(exercises_mod, "generate_json", _fake_generate_json)
 
-    return TestClient(app_module.app)
+    return TestClient(app_module.app, base_url="http://localhost")    # other hosts get little

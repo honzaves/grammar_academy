@@ -26,6 +26,7 @@ from duplicate import _normalise, _levenshtein, _similarity, is_near_duplicate  
 from theory import build_theory_prompt  # noqa: F401
 from exercises import build_exercise_prompt  # noqa: F401
 
+from access import HostCheck
 from ui import mount_ui
 
 # ── Backend readiness (hard fail at startup) ──────────────────────────────────
@@ -76,6 +77,7 @@ async def lifespan(app: "FastAPI"):
 
 app = FastAPI(title="Language Course API", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)   # the phone downloads all content at once
+app.add_middleware(HostCheck)       # after the others: the last one added runs first
 
 # ── Database ──────────────────────────────────────────────────────────────────
 
