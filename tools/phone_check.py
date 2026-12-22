@@ -5,10 +5,11 @@ lose the Mac's answer, sync again.
     uv run --no-project --with playwright python tools/phone_check.py
 
 Needs Google Chrome and backend/venv. It runs its own server on a free port with a temporary
-database, so it touches neither backend/course.db nor a running app. No model can be loaded:
-the server is given an empty model cache and is not allowed to download. Screenshots stay in
-the folder it prints; everything else is deleted. Exit status: 0 all passed, 1 a check
-failed, 130 interrupted.
+database, so it never touches backend/course.db. One thing it shares with a running app: if
+frontend/dist is missing or stale, serve.py rebuilds it, and a running app serves that folder.
+No model can be loaded: the server is given an empty model cache and is not allowed to
+download. Screenshots stay in the folder it prints; its other temporary files are deleted.
+Exit status: 0 all passed, 1 a check failed, 130 interrupted.
 """
 import json
 import os
@@ -205,16 +206,17 @@ def wait_line(page, pattern):
 def wait_for_worker(page):
     """Wait until the service worker is active, which means all the app's files are stored.
 
-    Polled from here: page.wait_for_function takes a promise for true without awaiting it.
+    The predicate must not return a promise: wait_for_function takes one for true without
+    awaiting it. So each poll asks, and reads the answer to an earlier one.
     """
-    deadline = time.monotonic() + STEP / 1000
-    state = None
-    while state != "activated":
-        require(time.monotonic() < deadline,
-                f"no active service worker within {STEP // 1000} s (state: {state})")
-        state = page.evaluate(
-            "navigator.serviceWorker.getRegistration().then(r => r?.active?.state ?? null)")
-        page.wait_for_timeout(100)
+    try:
+        page.wait_for_function("""() => {
+          navigator.serviceWorker.getRegistration()
+            .then(r => window.workerState = r?.active?.state);
+          return window.workerState === "activated";
+        }""", polling=100, timeout=STEP)
+    except BrowserTimeout:
+        raise CheckFailed(f"no active service worker within {STEP // 1000} s") from None
 
 
 def button(page, name):
@@ -336,12 +338,10 @@ def check_resend(page, server, shots):
     totals = mac_totals(server)
     require(totals == PRACTISED, f"after sending again the Mac has {totals}, expected {PRACTISED}")
 
-    with page.expect_response(SYNC, timeout=STEP):
-        page.reload()
-    wait_line(page, SYNCED)
-    button(page, "⚙ Settings").click()
+    # The second sync is the one the app makes as it starts. Not "Sync now" after it: a click
+    # while that one is still finishing joins it and sends nothing.
     with page.expect_response(SYNC, timeout=STEP) as caught:
-        button(page, "Sync now").click()
+        page.reload()
     require(caught.value.ok, f"the second sync answered {caught.value.status}")
     wait_line(page, SYNCED)
     totals = mac_totals(server)
@@ -352,7 +352,8 @@ def check_resend(page, server, shots):
 def look(page, shots, name, width):
     """Screenshot the current screen and check that nothing sticks out of it."""
     page.screenshot(path=str(shots / f"{name}-{width}.png"), animations="disabled")
-    bad = page.evaluate(TOO_WIDE, width)
+    # wait_for_function only for its time limit; a list, also an empty one, ends the wait.
+    bad = page.wait_for_function(TOO_WIDE, arg=width, timeout=STEP).json_value()
     require(not bad, f"{name} at {width} px: {'; '.join(bad)}")
 
 
@@ -407,6 +408,12 @@ CHECKS = (
 
 # ── Running ───────────────────────────────────────────────────────────────────
 
+def print_log_tail(server):
+    if server.log.is_file():
+        print("End of the server's log:\n" + "\n".join(
+            server.log.read_text(errors="replace").splitlines()[-15:]))
+
+
 def run_checks(browser, server, shots):
     context = browser.new_context(viewport={"width": WIDTHS[0], "height": HEIGHT},
                                   device_scale_factor=2, is_mobile=True, has_touch=True)
@@ -420,9 +427,7 @@ def run_checks(browser, server, shots):
             with suppress(Exception):
                 print("On screen:\n" + page.inner_text("body", timeout=2000)[:1500])
                 page.screenshot(path=str(shots / f"failed-{number}.png"))
-            if server.log.is_file():
-                print("End of the server's log:\n" + "\n".join(
-                    server.log.read_text(errors="replace").splitlines()[-15:]))
+            print_log_tail(server)
             return 1
     print(f"All {len(CHECKS)} checks passed.")
     return 0
@@ -450,14 +455,15 @@ def main():
                     browser = playwright.chromium.launch(channel="chrome")
                     status = run_checks(browser, server, shots)
                     browser.close()
+            except Exception as e:      # here, while the log still exists
+                print(f"FAILED before the first check: {e}")
+                print_log_tail(server)
+                status = 1
             finally:
                 server.stop()
     except KeyboardInterrupt:
         print("Interrupted.")
         status = 130
-    except Exception as e:
-        print(f"FAILED before the first check: {e}")
-        status = 1
     print(f"{time.monotonic() - started:.0f} s")
     return status
 

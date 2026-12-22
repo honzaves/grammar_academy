@@ -18,9 +18,13 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
    It stays set up after a restart. To undo it: `tailscale serve --https=8444 off` (the
    first command also prints how).
    Don't use `tailscale serve reset`: it removes your other apps' entries too.
-3. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8444` in Safari, then
+3. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8444` in Safari
+   (`tailscale serve status` on the Mac prints the real address), then
    Share → **Add to Home Screen**.
 4. Open it **from the home screen** and wait until the home page says "… synced …".
+5. Check that it opens without the Mac: close it in the app switcher, turn on airplane mode
+   (with Wi-Fi off) and open it again. It must open and show your exercise and lesson counts.
+   If it doesn't, turn airplane mode off, open it once more and repeat this step.
 
 ## Before a trip
 
@@ -28,10 +32,12 @@ The phone can only practise what the Mac has generated.
 
 1. On the Mac, pick the explanation language in Settings, then open each language you want
    and press **＋ Generate missing**. It adds missing lessons and tops topics up to
-   50 exercises (script topics get a lesson only).
-2. **Allow hours.** A rough estimate from the exercises generated so far is 5 hours or more
-   for all of Spanish (47 topics), so give each language a night. Keep the browser tab open
-   and the Mac plugged in, with the lid open. Running it again continues where it stopped.
+   50 exercises (script topics get a lesson only). Only one run can go at a time (the button
+   is greyed out meanwhile), so do the languages one after another.
+2. **Allow hours.** This is an estimate, not a measured run: from the exercises generated so
+   far, all of Spanish (47 topics) takes 5 hours or more, so give each language a night.
+   Keep the browser tab open and the Mac plugged in, with the lid open. Running it again
+   continues where it stopped.
 3. Open the app on the phone while the Mac is still running (or use **Settings → Sync now**)
    and wait for "synced" with the new counts.
 
@@ -44,7 +50,8 @@ generated in.
 
 **Doesn't:** generating anything, getting new content or a new version, and seeing what you
 did on the Mac since the last sync. A topic marked "Not on this phone yet" has nothing to
-open. A session ends early when the topic has no unseen exercises left.
+open. A session ends early once all of the topic's exercises have been
+shown in that session.
 
 ## Syncing
 
@@ -69,9 +76,11 @@ They start from the Mac's, if you saved any there.
 
 ## New version
 
-Restart `./run.sh` on the Mac (it rebuilds the app). Then, with the Mac reachable, open the
-app on the phone, leave it open for a moment, close it in the app switcher and open it
-again. The new version shows on that second launch.
+Restart `./run.sh` on the Mac (it rebuilds the app). Then, with the Mac reachable:
+
+1. Close the app on the phone in the app switcher. (Just returning to it reloads nothing.)
+2. Open it and leave it open for a moment.
+3. Close it in the app switcher again, and open it. This second launch shows the new version.
 
 ## Troubleshooting
 
