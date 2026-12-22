@@ -66,4 +66,10 @@ def init_db():
                 key   TEXT PRIMARY KEY,
                 value TEXT
             );
+
+            -- ids of the phone's results, so that a resent one counts once
+            CREATE TABLE IF NOT EXISTS applied_results (
+                id         TEXT PRIMARY KEY,
+                applied_at TEXT NOT NULL
+            );
         """)

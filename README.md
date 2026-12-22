@@ -30,10 +30,12 @@ backend/
 ├── theory.py            Theory prompt builder and cache-or-generate
 ├── exercises.py         Exercise prompt builder, generator, scenario rotation, pool filler
 ├── models.py            Pydantic request/response models
+├── store.py             SQL for progress, XP, settings and the phone's offline copy
 └── routes/
     ├── cache.py         Cache stats and clear endpoints (per-topic and per-language)
     ├── db_viewer.py     Read-only DB viewer and safe delete endpoints
     ├── exercises.py     POST /api/exercise and POST /api/pregenerate
+    ├── offline.py       The phone's two endpoints: result sync and content download
     ├── progress.py      Progress and XP endpoints
     ├── settings.py      Settings endpoints
     └── theory.py        POST /api/theory
@@ -142,7 +144,7 @@ App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (125 tests)
+# Backend (164 tests)
 cd backend
 python -m pytest tests/ -v
 
@@ -186,6 +188,8 @@ LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b ./run.sh
 | POST | `/api/xp` | Add XP |
 | GET | `/api/settings` | Load persisted settings |
 | POST | `/api/settings` | Save settings |
+| POST | `/api/offline/sync` | Take the phone's practice results (each counted once), return the current state |
+| GET | `/api/offline/content` | All exercises and lessons with their version, for the phone's offline copy |
 | GET | `/api/cache/stats` | Per-topic exercise counts |
 | DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language |
 | DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic |

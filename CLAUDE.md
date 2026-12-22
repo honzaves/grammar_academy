@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 125 backend, 81 frontend (206 total). All must pass before merging.**
+**Current test counts: 164 backend, 81 frontend (245 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -83,10 +83,12 @@ grammar_academy/
 │   ├── theory.py            # build_theory_prompt() + get_or_generate_theory()
 │   ├── exercises.py         # build_exercise_prompt() + generate_exercise() + fill_pool() + SCENARIOS rotation
 │   ├── models.py            # All Pydantic request/response models
+│   ├── store.py             # SQL for progress, XP, settings, offline sync — shared by the Mac and phone routes
 │   ├── routes/
 │   │   ├── cache.py         # GET /api/cache/stats, DELETE /api/cache + /api/theory (per-topic and per-lang)
 │   │   ├── db_viewer.py     # GET/DELETE /api/db/* (read-only viewer + safe deletes)
 │   │   ├── exercises.py     # POST /api/exercise, POST + GET /api/pregenerate
+│   │   ├── offline.py       # POST /api/offline/sync, GET /api/offline/content (the phone's only endpoints)
 │   │   ├── progress.py      # GET/POST /api/progress, GET/POST /api/xp
 │   │   ├── settings.py      # GET/POST /api/settings
 │   │   └── theory.py        # POST /api/theory
@@ -95,6 +97,8 @@ grammar_academy/
 │       ├── conftest.py      # Fresh temp-DB + LLM mock fixtures
 │       ├── test_api.py      # Integration tests (every REST endpoint)
 │       ├── test_llm.py      # Unit tests (JSON extraction strategies + required-key retry)
+│       ├── test_offline.py  # Phone sync + content download
+│       ├── attempt_cases.json # How attempts change a progress row (shared with the phone's code)
 │       ├── test_serve.py    # UI staleness/build + real server processes (port in use, restart, Ctrl+C)
 │       ├── test_ui.py       # Static serving, no CORS, DB_PATH default
 │       └── test_utils.py    # Unit tests (pure utility functions, imported via main re-exports)
@@ -138,6 +142,8 @@ grammar_academy/
 
 **Exercise pool.** The backend maintains a pool of pre-generated exercises per topic in SQLite. When a user requests an exercise and the pool is below `POOL_TARGET`, `fill_pool()` runs as a FastAPI background task to top it up. The first request to an empty pool generates live and blocks; subsequent ones are served from cache instantly.
 
+**Phone sync.** The phone resends each result until it gets its id back, so `applied_results` records the ids and each result is one transaction that starts by claiming its id. An invalid result goes to `rejected` (the phone drops it), so only reject what could never be stored; a database error must fail the request instead. `content_version` is `OFFLINE_FORMAT` plus a hash of the content without use counts: raise `OFFLINE_FORMAT` in `routes/offline.py` whenever the content's shape changes.
+
 **Near-duplicate detection.** Before inserting a new exercise, `is_near_duplicate()` computes normalised Levenshtein similarity against all existing questions for that topic. Anything ≥ 85% similar is discarded. There is also a DB-level `UNIQUE` constraint on `(lang, topic_id, question)` for exact duplicates as a safety net.
 
 **Robust JSON extraction + theory validation.** `llm._extract_json()` tries three strategies: greedy `{...}` extraction, markdown fence stripping, and backwards scanning for the longest valid JSON prefix (handles truncated model output). `generate_json()` accepts a `required_keys` tuple — a missing or empty key counts as a failure and triggers a retry, exactly like malformed JSON. Theory generation passes `("summary", "sections", "examples", "mistakes")`, so a lesson is only accepted (and cached) when all four keys are present and non-empty.
@@ -167,6 +173,8 @@ grammar_academy/
 | POST | `/api/xp` | Add XP for a language |
 | GET | `/api/settings` | Load persisted settings |
 | POST | `/api/settings` | Save settings |
+| POST | `/api/offline/sync` | Phone results in (each counted once); `applied`/`rejected` ids, progress, XP, settings, use counts, content version out |
+| GET | `/api/offline/content` | All exercises and lessons with their version |
 | GET | `/api/cache/stats` | Per-topic exercise counts |
 | DELETE | `/api/cache/{lang}` | Clear exercise cache for a whole language |
 | DELETE | `/api/cache/{lang}/{topic_id}` | Clear exercise cache for a topic |

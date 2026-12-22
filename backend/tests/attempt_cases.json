@@ -1,0 +1,44 @@
+[
+  {
+    "name": "first attempt correct",
+    "before": null,
+    "attempts": [{"correct": true, "streak": 1}],
+    "after": {"attempts": 1, "correct": 1, "best_streak": 1}
+  },
+  {
+    "name": "first attempt wrong stores no streak",
+    "before": null,
+    "attempts": [{"correct": false, "streak": 4}],
+    "after": {"attempts": 1, "correct": 0, "best_streak": 0}
+  },
+  {
+    "name": "streak below the best",
+    "before": {"attempts": 10, "correct": 7, "best_streak": 5},
+    "attempts": [{"correct": true, "streak": 2}],
+    "after": {"attempts": 11, "correct": 8, "best_streak": 5}
+  },
+  {
+    "name": "streak above the best",
+    "before": {"attempts": 10, "correct": 7, "best_streak": 5},
+    "attempts": [{"correct": true, "streak": 6}],
+    "after": {"attempts": 11, "correct": 8, "best_streak": 6}
+  },
+  {
+    "name": "wrong attempt on an existing record still counts its streak",
+    "before": {"attempts": 3, "correct": 2, "best_streak": 1},
+    "attempts": [{"correct": false, "streak": 4}],
+    "after": {"attempts": 4, "correct": 2, "best_streak": 4}
+  },
+  {
+    "name": "several mixed attempts on an existing record",
+    "before": {"attempts": 4, "correct": 2, "best_streak": 2},
+    "attempts": [
+      {"correct": true, "streak": 1},
+      {"correct": true, "streak": 2},
+      {"correct": true, "streak": 3},
+      {"correct": false, "streak": 0},
+      {"correct": true, "streak": 1}
+    ],
+    "after": {"attempts": 9, "correct": 6, "best_streak": 3}
+  }
+]

@@ -53,7 +53,7 @@ def client(monkeypatch, tmp_path):
             "llm", "ollama_client", "theory", "exercises", "models", "ui", "serve",
             "routes", "routes.cache", "routes.db_viewer",
             "routes.progress", "routes.settings", "routes.exercises",
-            "routes.theory",
+            "routes.theory", "store", "routes.offline",
         ):
             del sys.modules[mod_name]
 

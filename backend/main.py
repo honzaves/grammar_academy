@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.middleware.gzip import GZipMiddleware
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 
@@ -74,6 +75,7 @@ async def lifespan(app: "FastAPI"):
 # ── App ───────────────────────────────────────────────────────────────────────
 
 app = FastAPI(title="Language Course API", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1000)   # the phone downloads all content at once
 
 # ── Database ──────────────────────────────────────────────────────────────────
 
@@ -83,7 +85,7 @@ init_db()
 
 # ── Routes ────────────────────────────────────────────────────────────────────
 
-from routes import cache, db_viewer, exercises as exercise_routes, progress, settings, theory as theory_routes
+from routes import cache, db_viewer, exercises as exercise_routes, offline, progress, settings, theory as theory_routes
 
 app.include_router(theory_routes.router)
 app.include_router(exercise_routes.router)
@@ -91,6 +93,7 @@ app.include_router(progress.router)
 app.include_router(settings.router)
 app.include_router(cache.router)
 app.include_router(db_viewer.router)
+app.include_router(offline.router)
 
 
 @app.get("/api/health")
