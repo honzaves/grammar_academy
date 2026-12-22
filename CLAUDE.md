@@ -49,7 +49,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 167 backend, 263 frontend (430 total). All must pass before merging.**
+**Current test counts: 167 backend, 266 frontend (433 total). All must pass before merging.**
 
 ## Environment variables (backend)
 

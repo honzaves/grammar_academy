@@ -76,11 +76,12 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
           onClose={() => setTheoryTopic(null)} />
       )}
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "24px 0 20px" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, padding: "24px 0 20px" }}>
         <button className="btn" onClick={onBack} style={{ fontSize: 13, padding: "6px 12px", whiteSpace: "nowrap" }}>← Back</button>
         <span style={{ fontSize: 22 }}>{langInfo.flag}</span>
         <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, fontWeight: 600 }}>{langInfo.name}</h2>
-        <div style={{ marginLeft: "auto", minWidth: 160 }}><XpBar xp={langXp} size="md" /></div>
+        {/* 160px where there is room, shrinking to 130px, below that on a line of its own */}
+        <div style={{ marginLeft: "auto", flex: "1 1 130px", maxWidth: 160 }}><XpBar xp={langXp} size="md" /></div>
       </div>
 
       {/* The app's one bulk run, whatever its language — persists until closed */}
