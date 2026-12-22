@@ -67,12 +67,33 @@ def test_num_predict_maps_to_max_tokens(monkeypatch):
 
 def test_reload_on_model_change(monkeypatch):
     made = _patch_loader(monkeypatch)
+    cleared = _record_cache_clears(monkeypatch)
     asyncio.run(mlx_client.call_mlx("hi", "mlx-community/a"))
     asyncio.run(mlx_client.call_mlx("hi", "mlx-community/a"))  # same → no reload
     assert len(made) == 1
     asyncio.run(mlx_client.call_mlx("hi", "mlx-community/b"))  # different → reload
     assert len(made) == 2
     assert made[1].repo_id == "mlx-community/b"
+    assert cleared == [True]                                    # only for the switch
+
+
+def test_failed_switch_returns_the_old_models_memory(monkeypatch):
+    made = []
+
+    def load(repo_id):
+        if repo_id == "mlx-community/b":
+            raise mlx_client.MlxError("broken repo")
+        made.append(FakeRuntime(repo_id))
+        return made[-1]
+
+    monkeypatch.setattr(mlx_client, "_load_runtime", load)
+    cleared = _record_cache_clears(monkeypatch)
+    _generate()
+    with pytest.raises(mlx_client.MlxError):
+        asyncio.run(mlx_client.call_mlx("hi", "mlx-community/b"))
+    assert mlx_client._runtime is None and cleared == [True]
+    _generate()
+    assert [rt.repo_id for rt in made] == ["mlx-community/a", "mlx-community/a"]
 
 
 def test_load_and_generate_on_one_non_caller_thread(monkeypatch):
@@ -297,13 +318,25 @@ def test_nothing_to_release_before_first_use(monkeypatch):
     assert cleared == []
 
 
-def test_failed_generation_counts_as_use(monkeypatch):
+def _return_nothing(system, user, max_tokens):
+    return ""
+
+
+def _blow_up(system, user, max_tokens):
+    raise RuntimeError("metal error")
+
+
+@pytest.mark.parametrize("generate_text, error", [
+    (_return_nothing, mlx_client.MlxError),
+    (_blow_up, RuntimeError),
+])
+def test_failed_generation_counts_as_use(monkeypatch, generate_text, error):
     made = _patch_loader(monkeypatch)
     cleared = _record_cache_clears(monkeypatch)
     _generate()
-    made[0].generate_text = lambda system, user, max_tokens: ""
+    made[0].generate_text = generate_text
     _make_idle()
-    with pytest.raises(mlx_client.MlxError):
+    with pytest.raises(error):
         _generate()
     assert asyncio.run(mlx_client.unload_if_idle(900)) is False
     assert cleared == []

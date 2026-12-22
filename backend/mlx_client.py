@@ -158,6 +158,20 @@ def reset() -> None:
     _loaded_repo_id = None
 
 
+def _clear_metal_cache() -> None:
+    """Return the Metal buffers MLX keeps for reuse to the system."""
+    import mlx.core as mx
+
+    mx.clear_cache()
+
+
+def _release() -> None:
+    """Drop the loaded model and give its memory back. Runs ONLY on _MLX_THREAD."""
+    reset()
+    gc.collect()
+    _clear_metal_cache()
+
+
 def _get_runtime(repo_id: str):
     """Return the resident runtime, reloading if a different repo is requested.
 
@@ -167,10 +181,9 @@ def _get_runtime(repo_id: str):
     if _runtime is None or _loaded_repo_id != repo_id:
         if _runtime is not None:
             log.info("[mlx] reloading %s → %s", _loaded_repo_id, repo_id)
+            _release()             # free the old model before loading the new one
         else:
             log.info("[mlx] loading model %s …", repo_id)
-        _runtime = None            # drop old runtime first to free its RAM
-        _loaded_repo_id = None
         _runtime = _load_runtime(repo_id)
         _loaded_repo_id = repo_id
         _last_used = time.monotonic()
@@ -218,21 +231,12 @@ async def call_mlx(prompt: str, model: str | None, system: str | None = None,
     )
 
 
-def _clear_metal_cache() -> None:
-    """Return the Metal buffers MLX keeps for reuse to the system."""
-    import mlx.core as mx
-
-    mx.clear_cache()
-
-
 def _unload_if_idle_on_mlx_thread(max_idle: float) -> bool:
     """Body of unload_if_idle; runs ONLY on the _MLX_THREAD worker."""
     if _runtime is None or time.monotonic() - _last_used < max_idle:
         return False
     log.info("[mlx] releasing %s after %.0fs idle", _loaded_repo_id, time.monotonic() - _last_used)
-    reset()
-    gc.collect()
-    _clear_metal_cache()
+    _release()
     return True
 
 
