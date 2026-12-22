@@ -1,0 +1,1537 @@
+{
+  "lang": "es",
+  "level": "C2",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_c2_1",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Cuando Bécquer escribe «Del salón en el ángulo oscuro», en lugar de «En el ángulo oscuro del salón», recurre ___ para dar solemnidad a la escena.",
+          "options": [
+            "A) a la anáfora",
+            "B) al hipérbaton",
+            "C) al polisíndeton",
+            "D) a la lítotes"
+          ],
+          "correct_answer": "B",
+          "explanation": "Hyperbaton changes the usual order of the words for effect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Al llamar «silencio ensordecedor» a la reacción del público, la autora une dos ideas contradictorias en una sola imagen, es decir, construye ___.",
+          "options": [
+            "A) una anáfora",
+            "B) una lítotes",
+            "C) un oxímoron",
+            "D) un asíndeton"
+          ],
+          "correct_answer": "C",
+          "explanation": "An oxymoron joins two words that contradict each other: a silence that deafens."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "«Vino, miró, calló, se fue»: al suprimir las conjunciones, el narrador consigue, mediante ___, que cuatro acciones parezcan una sola.",
+          "options": [
+            "A) el polisíndeton",
+            "B) el hipérbaton",
+            "C) la anáfora",
+            "D) el asíndeton"
+          ],
+          "correct_answer": "D",
+          "explanation": "Asyndeton leaves out the conjunctions and makes the action faster."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No es lo mismo un gran hombre que un hombre ___: del primero se escriben biografías; del segundo, como mucho, se dice que no cabe por la puerta.",
+          "options": [
+            "A) grande",
+            "B) ilustre",
+            "C) gran",
+            "D) genial"
+          ],
+          "correct_answer": "A",
+          "explanation": "Before the noun gran means 'important', and after it grande talks about size."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En «sus cabellos de oro y sus dientes de perla», el poeta no describe a una mujer concreta, sino que encadena ___ que cualquier lector de la época reconocía de inmediato.",
+          "options": [
+            "A) lítotes",
+            "B) anáforas",
+            "C) elipsis",
+            "D) metáforas"
+          ],
+          "correct_answer": "D",
+          "explanation": "A metaphor replaces one thing with another: gold for hair and pearls for teeth."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "«Unos pedían pan; otros, justicia; los más, que los dejaran dormir»: la coma señala en cada caso ___ de un verbo que ya conocemos.",
+          "options": [
+            "A) la hipérbole",
+            "B) la elipsis",
+            "C) el oxímoron",
+            "D) la anáfora"
+          ],
+          "correct_answer": "B",
+          "explanation": "Ellipsis leaves out a word that the reader can supply: pedían."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "What is the effect of the polysyndeton in 'Y llueve, y llueve, y la tarde no se acaba, y nadie llama'?",
+          "options": [
+            "A) It makes the scene move faster.",
+            "B) It makes the text sound official.",
+            "C) It makes time drag.",
+            "D) It makes the reader laugh at the rain."
+          ],
+          "correct_answer": "C",
+          "explanation": "The repeated y slows the sentence down and makes it feel endless."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "What is the difference between 'un pobre hombre' and 'un hombre pobre'?",
+          "options": [
+            "A) The first is to be pitied; the second has no money.",
+            "B) The first has no money; the second is to be pitied.",
+            "C) There is no difference, only the rhythm changes.",
+            "D) Both have no money, but the first is older."
+          ],
+          "correct_answer": "A",
+          "explanation": "Before the noun pobre expresses pity. After it, it means 'without money'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ ti dejé mi casa, por ti aprendí otra lengua y por ti, en fin, me convertí en una extranjera para los míos. (one word; keep the anaphora)",
+          "options": [],
+          "correct_answer": "Por",
+          "explanation": "Anaphora repeats the same words at the start of each part: por ti."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A unos les falta el pan; a ___, el hambre; y así, según decía mi abuelo, anda repartido el mundo. (one word)",
+          "options": [],
+          "correct_answer": "otros",
+          "explanation": "The pair is unos … otros, and the verb falta is left out."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Triste ___ llegar a un puerto donde nadie te espera, y más triste todavía tener que fingir que llevas prisa. (ser, present)",
+          "options": [],
+          "correct_answer": "es",
+          "explanation": "The adjective comes first for effect, and the subject is the infinitive llegar."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El pueblo dormía; ___ también, con un ojo abierto, los perros que vigilaban las últimas casas del camino. (dormir, imperfect)",
+          "options": [],
+          "correct_answer": "dormían",
+          "explanation": "The subject, los perros, comes after the verb, which must be plural."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No era un ___ hombre; era, lo cual resulta mucho más peligroso, un hombre débil con poder. (malo)",
+          "options": [],
+          "correct_answer": "mal",
+          "explanation": "Before a masculine singular noun malo becomes mal."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La juventud, un relámpago; la madurez, una tarde de domingo; la ___, según mi abuelo, la única edad en que uno aprende a mirar. (one word, five letters: old age)",
+          "options": [],
+          "correct_answer": "vejez",
+          "explanation": "The verb is left out three times, and the three nouns name the ages of life."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Aquel ___ amigo mío, que apenas ha cumplido los treinta y cinco, me conoce mejor que mis propios hermanos. (viejo / anciano)",
+          "options": [],
+          "correct_answer": "viejo",
+          "explanation": "Before amigo, viejo means 'of many years' and says nothing about age."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hablaba poco, comía poco, dormía ___, y a nadie, salvo a su médico, le parecía extraño. (one word; keep the repetition)",
+          "options": [],
+          "correct_answer": "poco",
+          "explanation": "The same word at the end of each part gives the sentence its dry rhythm."
+        },
+        {
+          "type": "correction",
+          "question": "Cayó, y se levantó, y volvió a caer, y nadie no le tendió la mano hasta que llegó la ambulancia al final de la cuesta.",
+          "options": [],
+          "correct_answer": "Cayó, y se levantó, y volvió a caer, y nadie le tendió la mano hasta que llegó la ambulancia al final de la cuesta.",
+          "explanation": "When nadie comes before the verb, there is no no."
+        },
+        {
+          "type": "correction",
+          "question": "Blanca como la cal estaban las paredes de aquel patio donde, según contaba mi madre, aprendió a leer toda mi familia.",
+          "options": [],
+          "correct_answer": "Blancas como la cal estaban las paredes de aquel patio donde, según contaba mi madre, aprendió a leer toda mi familia.",
+          "explanation": "The adjective comes first, but it agrees with las paredes."
+        },
+        {
+          "type": "correction",
+          "question": "Ella amaba el mar; él, amaba la montaña; y entre las dos pasiones levantaron una casa desde la que no se veía ninguna de las dos.",
+          "options": [],
+          "correct_answer": "Ella amaba el mar; él, la montaña; y entre las dos pasiones levantaron una casa desde la que no se veía ninguna de las dos.",
+          "explanation": "The comma replaces the verb, so amaba can't be repeated after it."
+        },
+        {
+          "type": "correction",
+          "question": "No poca fueron las veces que, de niño, lo encontré llorando a solas en la cocina, con la radio encendida y la cena sin tocar.",
+          "options": [],
+          "correct_answer": "No pocas fueron las veces que, de niño, lo encontré llorando a solas en la cocina, con la radio encendida y la cena sin tocar.",
+          "explanation": "Pocas agrees with las veces, although it comes before the verb. No pocas is a litotes: 'many'."
+        },
+        {
+          "type": "correction",
+          "question": "En vano esperó en el andén los viajeros la llegada de un tren que, como supieron después, había sido suprimido aquella misma mañana.",
+          "options": [],
+          "correct_answer": "En vano esperaron en el andén los viajeros la llegada de un tren que, como supieron después, había sido suprimido aquella misma mañana.",
+          "explanation": "The subject, los viajeros, stands after the verb, which must be plural."
+        },
+        {
+          "type": "correction",
+          "question": "Fue un grande poeta y un pésimo marido, y de ambas cosas dejó abundante testimonio en las cartas que nunca quiso que se publicaran.",
+          "options": [],
+          "correct_answer": "Fue un gran poeta y un pésimo marido, y de ambas cosas dejó abundante testimonio en las cartas que nunca quiso que se publicaran.",
+          "explanation": "Before a singular noun grande becomes gran."
+        },
+        {
+          "type": "correction",
+          "question": "Bajo la nieve, la aldea; bajo la aldea, los muertos; y sobre todo ello, un silencio que ni las campanas se atrevía a romper.",
+          "options": [],
+          "correct_answer": "Bajo la nieve, la aldea; bajo la aldea, los muertos; y sobre todo ello, un silencio que ni las campanas se atrevían a romper.",
+          "explanation": "The subject is las campanas, not el silencio: se atrevían."
+        },
+        {
+          "type": "translation",
+          "question": "She gave him her youth; he, a ring that wasn't even his. (leave out the second verb)",
+          "options": [],
+          "correct_answer": "Ella le dio su juventud; él, un anillo que ni siquiera era suyo.",
+          "explanation": "The comma after él replaces the verb dio: ellipsis."
+        },
+        {
+          "type": "translation",
+          "question": "He wasn't exactly generous: in thirty years of friendship he never paid for a single coffee. (litotes)",
+          "options": [],
+          "correct_answer": "No era precisamente generoso: en treinta años de amistad no pagó ni un solo café.",
+          "explanation": "The litotes says less than it means: he was mean."
+        },
+        {
+          "type": "translation",
+          "question": "Neither the rain, nor the cold, nor the threats of the police managed to silence them that night.",
+          "options": [],
+          "correct_answer": "Ni la lluvia, ni el frío, ni las amenazas de la policía lograron hacerlos callar aquella noche.",
+          "explanation": "The repeated ni gives the sentence its force, and the verb is plural."
+        },
+        {
+          "type": "translation",
+          "question": "We lost the house, we lost the land, we lost the few friends we had left, we lost even the desire to go back.",
+          "options": [],
+          "correct_answer": "Perdimos la casa, perdimos la tierra, perdimos a los pocos amigos que nos quedaban, perdimos hasta las ganas de volver.",
+          "explanation": "Two devices together: the anaphora of perdimos, and no conjunction."
+        },
+        {
+          "type": "translation",
+          "question": "And the years went by, and the letters stopped coming, and she went on laying two places at the table.",
+          "options": [],
+          "correct_answer": "Y pasaron los años, y dejaron de llegar las cartas, y ella siguió poniendo dos cubiertos en la mesa.",
+          "explanation": "The polysyndeton slows the story down and makes the waiting longer."
+        },
+        {
+          "type": "translation",
+          "question": "Behind the church, in a garden that nobody looked after, slept the poets of the town. (put the subject last)",
+          "options": [],
+          "correct_answer": "Detrás de la iglesia, en un jardín que nadie cuidaba, dormían los poetas de la ciudad.",
+          "explanation": "The place comes first, and the subject arrives as a surprise at the end."
+        },
+        {
+          "type": "translation",
+          "question": "That unfortunate man had everything in life except somebody to share it with. (use 'pobre')",
+          "options": [],
+          "correct_answer": "Aquel pobre hombre lo tenía todo en la vida, salvo alguien con quien compartirlo.",
+          "explanation": "Pobre before the noun expresses pity. Un hombre pobre would have no money."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_c2_2",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "El perro ___ cada rincón del almacén, despacio, como si supiera que detrás de aquellas cajas vacías se escondía algo más que polvo.",
+          "options": [
+            "A) perfumaba",
+            "B) olfateaba",
+            "C) respiraba",
+            "D) apestaba"
+          ],
+          "correct_answer": "B",
+          "explanation": "Olfatear is to smell something again and again in order to find out. Apestar is to stink."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Escondida detrás de los visillos, la vecina ___ todo lo que ocurría en la calle, convencida de que nadie se daba cuenta.",
+          "options": [
+            "A) vislumbraba",
+            "B) divisaba",
+            "C) espiaba",
+            "D) avistaba"
+          ],
+          "correct_answer": "C",
+          "explanation": "Espiar is to watch in secret. The other verbs mean to see something far away or not clearly."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El diputado ___ mis palabras hasta hacerme decir exactamente lo contrario de lo que yo había defendido en la comisión.",
+          "options": [
+            "A) resumió",
+            "B) tradujo",
+            "C) corrigió",
+            "D) tergiversó"
+          ],
+          "correct_answer": "D",
+          "explanation": "Tergiversar is to twist somebody's words so that they mean something else."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Su elegancia era ___: nadie se la había enseñado, y se le notaba hasta en la manera de pelar una naranja.",
+          "options": [
+            "A) inmune",
+            "B) ingente",
+            "C) inerte",
+            "D) innata"
+          ],
+          "correct_answer": "D",
+          "explanation": "Innato means 'that you are born with'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Fue un discurso ___: a los diez minutos, la mitad de la sala luchaba por mantener los ojos abiertos.",
+          "options": [
+            "A) soporífero",
+            "B) somnoliento",
+            "C) dormido",
+            "D) insomne"
+          ],
+          "correct_answer": "A",
+          "explanation": "Soporífero is what makes you sleepy. Somnoliento is the person who feels sleepy."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El testamento es tan ___ que los hijos y la viuda lo interpretan de manera opuesta, y ambos parecen tener razón.",
+          "options": [
+            "A) indeciso",
+            "B) ambiguo",
+            "C) vacilante",
+            "D) titubeante"
+          ],
+          "correct_answer": "B",
+          "explanation": "A text that can be read in two ways is ambiguo. The other words describe people who hesitate."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which word suggests that somebody is unhealthily thin?",
+          "options": [
+            "A) fino",
+            "B) delgado",
+            "C) esquelético",
+            "D) esbelto"
+          ],
+          "correct_answer": "C",
+          "explanation": "Esquelético is negative. Esbelto is praise, and delgado is neutral."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Se limitó a sonreír.' What does 'limitarse a' suggest here?",
+          "options": [
+            "A) The person did nothing else.",
+            "B) The person tried not to smile.",
+            "C) The person smiled for a long time.",
+            "D) The person smiled against their will."
+          ],
+          "correct_answer": "A",
+          "explanation": "Limitarse a + infinitive says that more was expected."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No es lo mismo ___ llover que escuchar la lluvia: lo primero nos pasa a todos; lo segundo exige detenerse. (oír / escuchar)",
+          "options": [],
+          "correct_answer": "oír",
+          "explanation": "You can oír without wanting to, but you escuchar with attention."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El relojero ___ la pieza con una lupa durante varios minutos antes de dictaminar que se trataba de una falsificación. (examinar / divisar, preterite)",
+          "options": [],
+          "correct_answer": "examinó",
+          "explanation": "Examinar is to look at every detail. Divisar is to see something in the distance."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Su ___ le costó el puesto: se negó a cambiar una sola coma del proyecto cuando todos le advertían del desastre. (terquedad / tenacidad)",
+          "options": [],
+          "correct_answer": "terquedad",
+          "explanation": "Terquedad is a fault: not listening to anybody. Tenacidad is a virtue."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El mendigo ___ el bocadillo en tres segundos, como si temiera que alguien fuera a quitárselo de las manos. (degustar / devorar, preterite)",
+          "options": [],
+          "correct_answer": "devoró",
+          "explanation": "Devorar is to eat fast and greedily. Degustar is to taste slowly, with pleasure."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El catedrático no estaba enfadado, sino ___: que sus propios discípulos no lo hubieran avisado le parecía una falta de afecto. (dolido / dolorido; masculine)",
+          "options": [],
+          "correct_answer": "dolido",
+          "explanation": "Dolido is hurt in the feelings. Dolorido is a body that aches."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La policía ___ el piso de arriba abajo sin encontrar nada más comprometedor que una colección de novelas rosas. (registrar / cachear, preterite)",
+          "options": [],
+          "correct_answer": "registró",
+          "explanation": "You registrar a place and cachear a person."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El vino era ___; la ropa del mayordomo, sencillamente vieja; y la casa, un poco de ambas cosas. (añejo / anciano)",
+          "options": [],
+          "correct_answer": "añejo",
+          "explanation": "Añejo praises a wine for its age. Anciano is only for people and animals."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Técnicamente no ___ ninguna norma, pero dejó claro a todos los presentes que las reglas le importaban bien poco. (infligir / infringir, preterite)",
+          "options": [],
+          "correct_answer": "infringió",
+          "explanation": "You infringir a rule, and you infligir a punishment."
+        },
+        {
+          "type": "correction",
+          "question": "El carcelero le infringió un castigo que muchos consideraron desproporcionado para una falta tan leve y tan antigua.",
+          "options": [],
+          "correct_answer": "El carcelero le infligió un castigo que muchos consideraron desproporcionado para una falta tan leve y tan antigua.",
+          "explanation": "Infligir is to cause pain or punishment. Infringir is to break a rule."
+        },
+        {
+          "type": "correction",
+          "question": "Desde aquella discusión, los dos socios apenas se dirigen, aunque comparten despacho, secretaria y hasta cafetera.",
+          "options": [],
+          "correct_answer": "Desde aquella discusión, los dos socios apenas se dirigen la palabra, aunque comparten despacho, secretaria y hasta cafetera.",
+          "explanation": "'To speak to somebody' is dirigirle la palabra a alguien. Dirigirse alone needs a and a person."
+        },
+        {
+          "type": "correction",
+          "question": "La actriz, consiente de que era su última función, alargó el saludo final hasta que el telón estuvo a punto de caerle encima.",
+          "options": [],
+          "correct_answer": "La actriz, consciente de que era su última función, alargó el saludo final hasta que el telón estuvo a punto de caerle encima.",
+          "explanation": "Consciente de means 'aware of'. Consiente is a form of consentir, 'to allow'."
+        },
+        {
+          "type": "correction",
+          "question": "El presidente eludió a contestar a las tres preguntas que de verdad interesaban a los periodistas reunidos en la sala.",
+          "options": [],
+          "correct_answer": "El presidente eludió contestar a las tres preguntas que de verdad interesaban a los periodistas reunidos en la sala.",
+          "explanation": "Eludir takes a direct object or an infinitive, without a."
+        },
+        {
+          "type": "correction",
+          "question": "El médico le proscribió un jarabe para la tos y dos semanas de reposo absoluto en un lugar sin tabaco ni parientes.",
+          "options": [],
+          "correct_answer": "El médico le prescribió un jarabe para la tos y dos semanas de reposo absoluto en un lugar sin tabaco ni parientes.",
+          "explanation": "Prescribir is to order a treatment. Proscribir is to forbid."
+        },
+        {
+          "type": "correction",
+          "question": "El informe adolece de datos fiables, de modo que sus conclusiones, por atractivas que resulten, no pueden tomarse en serio.",
+          "options": [],
+          "correct_answer": "El informe carece de datos fiables, de modo que sus conclusiones, por atractivas que resulten, no pueden tomarse en serio.",
+          "explanation": "Carecer de means 'to lack'. You adolecer de a fault, for example de falta de rigor."
+        },
+        {
+          "type": "correction",
+          "question": "El embajador detentó el cargo durante doce años con la aprobación de los dos gobiernos y sin un solo escándalo.",
+          "options": [],
+          "correct_answer": "El embajador ocupó el cargo durante doce años con la aprobación de los dos gobiernos y sin un solo escándalo.",
+          "explanation": "Detentar is to hold power or a post without any right to it. Ocupar and desempeñar are neutral."
+        },
+        {
+          "type": "translation",
+          "question": "He wasn't just sad: he was devastated, and nobody in the office had noticed it.",
+          "options": [],
+          "correct_answer": "No estaba solo triste: estaba destrozado, y nadie en la oficina se había dado cuenta.",
+          "explanation": "Destrozado is far stronger than triste. Desolado is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "She glanced at the letter and put it away in the drawer without saying a word.",
+          "options": [],
+          "correct_answer": "Echó un vistazo a la carta y la guardó en el cajón sin decir palabra.",
+          "explanation": "Echar un vistazo is a quick look. Leer or examinar would say too much."
+        },
+        {
+          "type": "translation",
+          "question": "The witness hinted that the mayor knew everything, but he didn't dare to state it.",
+          "options": [],
+          "correct_answer": "El testigo insinuó que el alcalde lo sabía todo, pero no se atrevió a afirmarlo.",
+          "explanation": "Insinuar only suggests something, and afirmar says it clearly."
+        },
+        {
+          "type": "translation",
+          "question": "My brother-in-law doesn't converse: he gives lectures, and he gets offended if anybody yawns before he has finished.",
+          "options": [],
+          "correct_answer": "Mi cuñado no conversa: da conferencias, y se ofende si alguien bosteza antes de que haya terminado.",
+          "explanation": "Conversar needs two people. The contrast with dar conferencias makes the irony."
+        },
+        {
+          "type": "translation",
+          "question": "The piano isn't old but antique, as the salesman kept pointing out to us.",
+          "options": [],
+          "correct_answer": "El piano no es viejo, sino antiguo, como no dejaba de señalarnos el vendedor.",
+          "explanation": "Viejo suggests that something is worn out. Antiguo gives it value."
+        },
+        {
+          "type": "translation",
+          "question": "From the ship they could just make out, through the fog, the lights of a village.",
+          "options": [],
+          "correct_answer": "Desde el barco vislumbraban, a través de la niebla, las luces de un pueblo.",
+          "explanation": "Vislumbrar is to see something faintly. Divisar is to see it in the distance."
+        },
+        {
+          "type": "translation",
+          "question": "Stubborn? I would rather say that she is consistent, which is much rarer.",
+          "options": [],
+          "correct_answer": "¿Terca? Yo diría más bien que es coherente, lo cual es mucho más raro.",
+          "explanation": "Terca is a criticism, and coherente turns the same behaviour into a virtue."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_c2_3",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "No bien ___, los dos hermanos enterraron la caja al pie del ciprés y juraron no volver a hablar de ella jamás.",
+          "options": [
+            "A) hubiere amanecido",
+            "B) hubo amanecido",
+            "C) haya amanecido",
+            "D) habrá amanecido"
+          ],
+          "correct_answer": "B",
+          "explanation": "No bien + hubo + participle describes what was finished just before another action in the past."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Si alguno de los contratantes ___ antes de la firma de la escritura, sus herederos quedarán obligados por el presente documento.",
+          "options": [
+            "A) falleciere",
+            "B) falleció",
+            "C) fallecerá",
+            "D) fallecería"
+          ],
+          "correct_answer": "A",
+          "explanation": "Old legal texts use the future subjunctive after si. Today you would say fallece."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vivía aún en la casa que ___ su padre con el dinero de América, y en ella pensaba morir sin haber cambiado ni una bombilla.",
+          "options": [
+            "A) compre",
+            "B) compraría",
+            "C) comprare",
+            "D) comprara"
+          ],
+          "correct_answer": "D",
+          "explanation": "In literary Spanish comprara can mean había comprado in a relative clause."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "«Venga quien ___, no abráis la puerta», ordenó el capitán antes de desaparecer escaleras abajo con la única linterna.",
+          "options": [
+            "A) vendría",
+            "B) vendrá",
+            "C) viniere",
+            "D) vino"
+          ],
+          "correct_answer": "C",
+          "explanation": "Venga quien viniere is an old formula with the future subjunctive: 'whoever may come'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ el forastero al fuego sin pedir permiso y, durante un buen rato, nadie en la venta se atrevió a preguntarle su nombre.",
+          "options": [
+            "A) Acercolo se",
+            "B) Se acercose",
+            "C) Acercose",
+            "D) Acercase"
+          ],
+          "correct_answer": "C",
+          "explanation": "In old literary order the pronoun follows the verb: acercose means se acercó."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Luego que ___ la misa, el cura leyó desde el altar los nombres de los que no habían vuelto del frente.",
+          "options": [
+            "A) hubiere de terminar",
+            "B) habrá terminado",
+            "C) haya terminado",
+            "D) hubo terminado"
+          ],
+          "correct_answer": "D",
+          "explanation": "After luego que the literary tense for a finished action is hubo + participle."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'El que fuera alcalde de la ciudad murió ayer.' What does 'fuera' mean here?",
+          "options": [
+            "A) había sido",
+            "B) quizá sea",
+            "C) fuese a ser",
+            "D) sería"
+          ],
+          "correct_answer": "A",
+          "explanation": "In journalism and literature the -ra form can have its old meaning, the pluperfect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "In which text does 'cuando hubo llegado' sound natural?",
+          "options": [
+            "A) a message to a friend",
+            "B) a nineteenth-century novel",
+            "C) a shopping list",
+            "D) a weather forecast"
+          ],
+          "correct_answer": "B",
+          "explanation": "The pretérito anterior is only alive in literary language."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Cuando ___ desaparecido las últimas luces del cortejo, el viejo criado cerró la verja con dos vueltas de llave. (haber, preterite)",
+          "options": [],
+          "correct_answer": "hubieron",
+          "explanation": "The subject is las últimas luces, so the auxiliary is plural: hubieron desaparecido."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El arrendatario que ___ daños en la finca deberá repararlos a su costa en el plazo que determine la propiedad. (causar, future subjunctive)",
+          "options": [],
+          "correct_answer": "causare",
+          "explanation": "The future subjunctive ends in -are for verbs in -ar."
+        },
+        {
+          "type": "fill_blank",
+          "question": "De aquella ciudad que ___ capital de un imperio no quedan hoy más que tres columnas y una taquilla cerrada. (ser, -ra form with the meaning of «había sido»)",
+          "options": [],
+          "correct_answer": "fuera",
+          "explanation": "The literary -ra form replaces the pluperfect in a relative clause."
+        },
+        {
+          "type": "fill_blank",
+          "question": "«Haced el bien sin mirar a quién y, pase lo que ___, no esperéis que os lo agradezcan», nos decía el viejo párroco. (pasar, future subjunctive)",
+          "options": [],
+          "correct_answer": "pasare",
+          "explanation": "Pase lo que pasare is the old form of pase lo que pase."
+        },
+        {
+          "type": "fill_blank",
+          "question": "—___ de saber, señora, que vuestro hijo se comportó como un valiente hasta el último momento —dijo el mensajero, de rodillas. (haber, vos)",
+          "options": [],
+          "correct_answer": "Habéis",
+          "explanation": "Old Spanish spoke to one important person with vos and a plural verb. Haber de expresses duty."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ el peregrino las gracias con una inclinación de cabeza y siguió su camino sin volver la vista atrás. (dio + le, in the old literary order)",
+          "options": [],
+          "correct_answer": "Diole",
+          "explanation": "At the start of a sentence old Spanish joins the pronoun to the verb: diole, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Así que ___ recogido la última gavilla, el segador se sentó a la sombra y sacó del zurrón un pedazo de pan duro. (haber, preterite)",
+          "options": [],
+          "correct_answer": "hubo",
+          "explanation": "Así que means 'as soon as' here and takes hubo + participle."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Si algún vecino ___ noticia del paradero del animal, lo pondrá inmediatamente en conocimiento del señor alcalde. (tener, future subjunctive)",
+          "options": [],
+          "correct_answer": "tuviere",
+          "explanation": "The form comes from tuvieron: tuviere. Today you would write tiene."
+        },
+        {
+          "type": "correction",
+          "question": "Apenas hubieron llegado el médico, la enferma abrió los ojos y pidió, con toda tranquilidad, que le trajeran un espejo.",
+          "options": [],
+          "correct_answer": "Apenas hubo llegado el médico, la enferma abrió los ojos y pidió, con toda tranquilidad, que le trajeran un espejo.",
+          "explanation": "The subject is el médico, so the auxiliary is singular."
+        },
+        {
+          "type": "correction",
+          "question": "El conductor que circulará sin la debida autorización será sancionado conforme a lo dispuesto en el capítulo tercero de esta ordenanza.",
+          "options": [],
+          "correct_answer": "El conductor que circulare sin la debida autorización será sancionado conforme a lo dispuesto en el capítulo tercero de esta ordenanza.",
+          "explanation": "A rule for anyone who might do it never takes the future indicative. Modern texts write circule."
+        },
+        {
+          "type": "correction",
+          "question": "Una vez que hube leer la carta, la quemé en la chimenea, y desde entonces no he vuelto a pronunciar aquel apellido.",
+          "options": [],
+          "correct_answer": "Una vez que hube leído la carta, la quemé en la chimenea, y desde entonces no he vuelto a pronunciar aquel apellido.",
+          "explanation": "The pretérito anterior is hube + participle."
+        },
+        {
+          "type": "correction",
+          "question": "Érase una vez tres hermanas que vivían en un faro y que, por turnos, se enamoraban del mismo marinero.",
+          "options": [],
+          "correct_answer": "Éranse una vez tres hermanas que vivían en un faro y que, por turnos, se enamoraban del mismo marinero.",
+          "explanation": "The verb agrees with tres hermanas: éranse."
+        },
+        {
+          "type": "correction",
+          "question": "Sea cual fue el veredicto, la familia ha anunciado que no recurrirá y que se marchará para siempre del país.",
+          "options": [],
+          "correct_answer": "Sea cual fuere el veredicto, la familia ha anunciado que no recurrirá y que se marchará para siempre del país.",
+          "explanation": "The formula takes a subjunctive: sea cual fuere, or in modern Spanish sea cual sea."
+        },
+        {
+          "type": "correction",
+          "question": "Ayer, en cuanto hube llegado a casa, metí la lasaña en el horno y te mandé un mensaje con lo del ascenso. (a chat with a friend)",
+          "options": [],
+          "correct_answer": "Ayer, en cuanto llegué a casa, metí la lasaña en el horno y te mandé un mensaje con lo del ascenso.",
+          "explanation": "The pretérito anterior is only literary. In conversation you use the preterite."
+        },
+        {
+          "type": "correction",
+          "question": "La condesa, que amare en secreto al jardinero durante media vida, no asistió a su entierro ni permitió que se hablara de él en la mesa.",
+          "options": [],
+          "correct_answer": "La condesa, que amara en secreto al jardinero durante media vida, no asistió a su entierro ni permitió que se hablara de él en la mesa.",
+          "explanation": "For something real in the past the literary form is amara, 'had loved'. Amare looks to the future."
+        },
+        {
+          "type": "translation",
+          "question": "Hardly had the last guest left when the countess fainted on the library sofa. (use 'apenas' and 'hubo')",
+          "options": [],
+          "correct_answer": "Apenas se hubo marchado el último invitado, la condesa se desmayó en el sofá de la biblioteca.",
+          "explanation": "Apenas + hubo + participle: one action is finished just before the next."
+        },
+        {
+          "type": "translation",
+          "question": "The bridge that the Romans had built is still standing, indifferent to the traffic and the tourists. (use the -ra form for 'had built')",
+          "options": [],
+          "correct_answer": "El puente que construyeran los romanos sigue en pie, indiferente al tráfico y a los turistas.",
+          "explanation": "Construyeran has the literary meaning of habían construido."
+        },
+        {
+          "type": "translation",
+          "question": "Whatever the price may be, the museum will not sell the painting to any private buyer. (use the future subjunctive)",
+          "options": [],
+          "correct_answer": "Sea cual fuere el precio, el museo no venderá el cuadro a ningún particular.",
+          "explanation": "Sea cual fuere is a fixed formula. In modern Spanish: sea cual sea."
+        },
+        {
+          "type": "translation",
+          "question": "Once upon a time there were two kings who fought for thirty years over a hat.",
+          "options": [],
+          "correct_answer": "Éranse una vez dos reyes que lucharon durante treinta años por un sombrero.",
+          "explanation": "The opening of a tale agrees with its subject: éranse dos reyes."
+        },
+        {
+          "type": "translation",
+          "question": "When he had finished his speech, nobody applauded except a child in the last row. (literary; use 'hubo')",
+          "options": [],
+          "correct_answer": "Cuando hubo terminado su discurso, nadie aplaudió salvo un niño de la última fila.",
+          "explanation": "In a normal text you would write cuando terminó."
+        },
+        {
+          "type": "translation",
+          "question": "The tenant who fails to pay the rent for two months will lose the right to the deposit. (old legal style; use the future subjunctive of 'dejar de')",
+          "options": [],
+          "correct_answer": "El inquilino que dejare de pagar la renta durante dos meses perderá el derecho a la fianza.",
+          "explanation": "Dejare is the future subjunctive. Modern contracts write deje."
+        },
+        {
+          "type": "translation",
+          "question": "The man who was once a minister now sells newspapers at the station and greets everybody by name. (start with 'El que fuera')",
+          "options": [],
+          "correct_answer": "El que fuera ministro vende ahora periódicos en la estación y saluda a todos por su nombre.",
+          "explanation": "Fuera means había sido here: a typical newspaper formula."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_c2_4",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "___ muchos títulos, hijo, no lo discuto, pero todavía no has aprendido a escuchar a quien sabe menos que tú.",
+          "options": [
+            "A) Tendrás",
+            "B) Tuviste",
+            "C) Tendrías",
+            "D) Tengas"
+          ],
+          "correct_answer": "A",
+          "explanation": "The future accepts the other person's point before the objection: 'you may have'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Según fuentes de la investigación, los detenidos ___ obras falsas a coleccionistas de al menos cinco países europeos.",
+          "options": [
+            "A) vendieran",
+            "B) hubieren vendido",
+            "C) habrían vendido",
+            "D) hayan vendido"
+          ],
+          "correct_answer": "C",
+          "explanation": "The journalistic conditional gives information without guaranteeing it."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Buenas tardes, ___ preguntarles si todavía aceptan inscripciones para el taller de encuadernación que empieza la semana que viene.",
+          "options": [
+            "A) querré",
+            "B) quería",
+            "C) he querido",
+            "D) quise"
+          ],
+          "correct_answer": "B",
+          "explanation": "The imperfect of politeness makes the request less direct."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En 1605 ___ la primera parte del Quijote, y en pocos meses circulan ya varias ediciones piratas por toda la península.",
+          "options": [
+            "A) se publique",
+            "B) se publicara",
+            "C) se habrá publicado",
+            "D) se publica"
+          ],
+          "correct_answer": "D",
+          "explanation": "The historical present brings the past closer, like circulan."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El otro día casi ___ por las escaleras cuando leí que mi antiguo profesor de química había ganado la lotería.",
+          "options": [
+            "A) me caería",
+            "B) me caiga",
+            "C) me caigo",
+            "D) me caeré"
+          ],
+          "correct_answer": "C",
+          "explanation": "Casi and por poco take the present for something that nearly happened in the past."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "—¿Y cómo ___ usted, si no es indiscreción? —preguntó el recepcionista, con los dedos ya sobre el teclado.",
+          "options": [
+            "A) se habría llamado",
+            "B) se llame",
+            "C) se llamara",
+            "D) se llamaba"
+          ],
+          "correct_answer": "D",
+          "explanation": "The imperfect keeps a polite distance. It doesn't mean that the name has changed."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Mi tren salía mañana a las nueve, pero han convocado huelga.' What does 'salía' tell you?",
+          "options": [
+            "A) It was planned for tomorrow, but it isn't certain any more.",
+            "B) It left yesterday at nine o'clock.",
+            "C) It always leaves on time.",
+            "D) It will certainly leave tomorrow."
+          ],
+          "correct_answer": "A",
+          "explanation": "The imperfect can describe a plan that something has put in doubt."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Estará todo lo bueno que tú quieras, pero yo no lo pruebo.' What is the speaker doing?",
+          "options": [
+            "A) promising to try it",
+            "B) accepting a point without giving in",
+            "C) guessing how it tastes",
+            "D) asking for a second helping"
+          ],
+          "correct_answer": "B",
+          "explanation": "The future gives the other person the point, and pero brings the objection."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ ganado muchos premios, no lo niego, pero a mí sus películas me parecen un somnífero carísimo. (haber: 'may have')",
+          "options": [],
+          "correct_answer": "Habrá",
+          "explanation": "The future perfect accepts a fact before the objection."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El incendio, según las primeras hipótesis, se ___ originado en el almacén de pinturas poco antes de la medianoche. (haber; the press can't confirm it yet)",
+          "options": [],
+          "correct_answer": "habría",
+          "explanation": "The journalistic conditional: the origin isn't confirmed yet."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Anoche estaba ya en la cama, medio dormida, cuando de repente ___ el timbre y aparece mi vecino con un cocodrilo de peluche. (sonar, present)",
+          "options": [],
+          "correct_answer": "suena",
+          "explanation": "In a lively story the present can suddenly replace the past, like aparece."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ pedirle un favor, don Anselmo, aunque entiendo que hoy no es el mejor día para hablar de dinero. (querer, yo; a past form, to be polite)",
+          "options": [],
+          "correct_answer": "Quería",
+          "explanation": "The imperfect of politeness: quería instead of quiero."
+        },
+        {
+          "type": "fill_blank",
+          "question": "—Vale, entonces esto ___ una nave espacial y el pasillo estaba lleno de lava —decidió el niño, subiéndose al sofá con los zapatos puestos. (ser; the past form of children's games)",
+          "options": [],
+          "correct_answer": "era",
+          "explanation": "Children set up an imaginary world with the imperfect."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Por poco me ___ un infarto cuando vi la factura de la luz: pensé que nos habían cobrado la de todo el edificio. (dar, present)",
+          "options": [],
+          "correct_answer": "da",
+          "explanation": "Por poco takes the present, also for the past."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El 14 de abril de 1931 miles de personas se ___ a la calle para celebrar la proclamación de la Segunda República. (echar, present)",
+          "options": [],
+          "correct_answer": "echan",
+          "explanation": "The historical present makes a date in the past more vivid."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ capaz de irte sin despedirte de tu abuela, que lleva desde las seis de la mañana cocinando para ti? (ser, tú; the future of indignation)",
+          "options": [],
+          "correct_answer": "Serás",
+          "explanation": "In a question like this the future shows surprise and indignation, not time."
+        },
+        {
+          "type": "correction",
+          "question": "Sería todo lo famoso que tú quieras, no te lo niego, pero aquí hace cola como todo hijo de vecino.",
+          "options": [],
+          "correct_answer": "Será todo lo famoso que tú quieras, no te lo niego, pero aquí hace cola como todo hijo de vecino.",
+          "explanation": "The objection is about now, so you need the future, not the conditional."
+        },
+        {
+          "type": "correction",
+          "question": "Según la agencia, el avión haya aterrizado de emergencia en una base militar, información que el ministerio no ha querido comentar.",
+          "options": [],
+          "correct_answer": "Según la agencia, el avión habría aterrizado de emergencia en una base militar, información que el ministerio no ha querido comentar.",
+          "explanation": "Information that isn't confirmed takes the conditional in journalism, never the subjunctive."
+        },
+        {
+          "type": "correction",
+          "question": "El verano pasado por poco nos perderíamos en el casco antiguo, porque el mapa que nos dieron en el hotel era de otra ciudad.",
+          "options": [],
+          "correct_answer": "El verano pasado por poco nos perdemos en el casco antiguo, porque el mapa que nos dieron en el hotel era de otra ciudad.",
+          "explanation": "Por poco takes the present, although it happened last summer."
+        },
+        {
+          "type": "correction",
+          "question": "En 1519 Magallanes zarpa de Sevilla con cinco naves; tres años después, solo una de ellas regrese al puerto de partida.",
+          "options": [],
+          "correct_answer": "En 1519 Magallanes zarpa de Sevilla con cinco naves; tres años después, solo una de ellas regresará al puerto de partida.",
+          "explanation": "In a story in the historical present, what comes later takes the future."
+        },
+        {
+          "type": "correction",
+          "question": "¡Haya visto mayor desfachatez! Se cuela en la fila y todavía protesta porque no lo atienden deprisa.",
+          "options": [],
+          "correct_answer": "¡Habrase visto mayor desfachatez! Se cuela en la fila y todavía protesta porque no lo atienden deprisa.",
+          "explanation": "¡Habrase visto…! is a fixed formula of indignation with the future of haber."
+        },
+        {
+          "type": "correction",
+          "question": "Venía a verla, doctora, porque quise preguntarle si puedo dejar ya las pastillas que me recetó en otoño.",
+          "options": [],
+          "correct_answer": "Venía a verla, doctora, porque quería preguntarle si puedo dejar ya las pastillas que me recetó en otoño.",
+          "explanation": "The imperfect of politeness, like venía. Quise would mean that you tried."
+        },
+        {
+          "type": "correction",
+          "question": "¿Pero mañana no tuviste examen? Pues apaga la tele y ponte a estudiar, que luego vienen los llantos.",
+          "options": [],
+          "correct_answer": "¿Pero mañana no tenías examen? Pues apaga la tele y ponte a estudiar, que luego vienen los llantos.",
+          "explanation": "The imperfect asks about something you were told before, even if it is in the future."
+        },
+        {
+          "type": "translation",
+          "question": "He may be very rich, but he still cuts his own hair with the kitchen scissors. (use the future)",
+          "options": [],
+          "correct_answer": "Será muy rico, pero todavía se corta el pelo él mismo con las tijeras de la cocina.",
+          "explanation": "The future accepts the fact and prepares the objection."
+        },
+        {
+          "type": "translation",
+          "question": "According to several workers who don't want to give their names, the company allegedly hid the accident for months. (journalistic; use the conditional)",
+          "options": [],
+          "correct_answer": "Según varios trabajadores que no quieren dar su nombre, la empresa habría ocultado el accidente durante meses.",
+          "explanation": "Habría ocultado reports something that isn't proved."
+        },
+        {
+          "type": "translation",
+          "question": "I was wondering whether you could lend me your ladder until Sunday evening, if you don't need it. (informal, one person; start with 'Quería')",
+          "options": [],
+          "correct_answer": "Quería preguntarte si podrías prestarme la escalera hasta el domingo por la noche, si no la necesitas.",
+          "explanation": "Quería is softer than quiero. Podías is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "I nearly died of embarrassment when my phone rang in the middle of the funeral. (use 'casi' or 'por poco')",
+          "options": [],
+          "correct_answer": "Casi me muero de vergüenza cuando me sonó el móvil en mitad del funeral.",
+          "explanation": "Casi takes the present for something that nearly happened: me muero."
+        },
+        {
+          "type": "translation",
+          "question": "In 1898 Spain loses its last colonies, and a whole generation of writers will never forget it. (historical present)",
+          "options": [],
+          "correct_answer": "En 1898 España pierde sus últimas colonias, y toda una generación de escritores no lo olvidará nunca.",
+          "explanation": "The present tells the past, and the future looks ahead from that moment."
+        },
+        {
+          "type": "translation",
+          "question": "OK, let's pretend that I was the vet and your crocodile had swallowed a two-euro coin. (a children's game; informal, one person)",
+          "options": [],
+          "correct_answer": "Vale, yo era la veterinaria y tu cocodrilo se había tragado una moneda de dos euros.",
+          "explanation": "Children set up the game with the imperfect and the pluperfect. A boy says el veterinario."
+        },
+        {
+          "type": "translation",
+          "question": "You liar! I saw you at the beach yesterday afternoon with my own eyes. (informal, to a man; use the future of 'ser')",
+          "options": [],
+          "correct_answer": "¡Serás mentiroso! Te vi ayer por la tarde en la playa con mis propios ojos.",
+          "explanation": "¡Serás…! + adjective is an insult with surprise or anger."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_c2_5",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Es dentista y lleva años sin arreglarse esa muela que tanto le duele: en casa del herrero, ___ de palo.",
+          "options": [
+            "A) martillo",
+            "B) cuchillo",
+            "C) caballo",
+            "D) puchero"
+          ],
+          "correct_answer": "B",
+          "explanation": "The proverb says that people often lack at home what they do at work."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¡Muy ___! Vosotros os vais de puente a la playa y me dejáis a mí con los tres perros, la gotera y la visita del fontanero.",
+          "options": [
+            "A) guapo",
+            "B) rico",
+            "C) bonito",
+            "D) listo"
+          ],
+          "correct_answer": "C",
+          "explanation": "¡Muy bonito! is ironic here: the speaker finds it anything but nice."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Durante la campaña prometieron bajar los impuestos, y en la primera semana ya han subido dos. Del dicho al hecho hay mucho ___.",
+          "options": [
+            "A) provecho",
+            "B) techo",
+            "C) pecho",
+            "D) trecho"
+          ],
+          "correct_answer": "D",
+          "explanation": "The proverb says that there is a long way from words to actions."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Me insultó por la calle delante de todo el mundo, pero ni me giré: a palabras ___, oídos sordos, como decía mi padre.",
+          "options": [
+            "A) sabias",
+            "B) huecas",
+            "C) necias",
+            "D) feas"
+          ],
+          "correct_answer": "C",
+          "explanation": "The proverb advises you not to listen to foolish words."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "—Mañana hay reunión a las siete y la dirige Ernesto. —¡Qué ___! No sé si voy a poder dormir de la emoción.",
+          "options": [
+            "A) ilusión",
+            "B) pena",
+            "C) desgracia",
+            "D) lástima"
+          ],
+          "correct_answer": "A",
+          "explanation": "The second sentence shows the irony: the speaker pretends to be delighted."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Quiso estudiar dos carreras, montar una empresa y aprender ruso en el mismo año, y lo dejó todo a medias: quien mucho ___, poco aprieta.",
+          "options": [
+            "A) alcanza",
+            "B) abraza",
+            "C) abona",
+            "D) abarca"
+          ],
+          "correct_answer": "D",
+          "explanation": "The proverb is about people who take on too much at once."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "When would somebody say 'A caballo regalado, no le mires el diente'?",
+          "options": [
+            "A) when you complain about a present",
+            "B) when you lend somebody money",
+            "C) when you come back from the dentist",
+            "D) when you buy an animal"
+          ],
+          "correct_answer": "A",
+          "explanation": "You shouldn't look for faults in something that you got for nothing."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You spent the day on the sofa while your flatmate cleaned. They say: '¡Gracias por la ayuda, eh!' What do they mean?",
+          "options": [
+            "A) They're truly grateful to you.",
+            "B) They're annoyed that you didn't help.",
+            "C) They'd like you to clean again tomorrow.",
+            "D) They didn't notice that you were at home."
+          ],
+          "correct_answer": "B",
+          "explanation": "The situation contradicts the words, so the thanks are ironic."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No le contéis nada de esto a mi madre, por favor: ojos que no ven, ___ que no siente, y ella ya tiene bastantes disgustos. (one word)",
+          "options": [],
+          "correct_answer": "corazón",
+          "explanation": "The proverb says that what you don't know can't hurt you."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No te dejes impresionar por el coche y el reloj, que no es ___ todo lo que reluce y ese hombre debe dinero a medio barrio. (one word)",
+          "options": [],
+          "correct_answer": "oro",
+          "explanation": "The proverb is the Spanish 'all that glitters is not gold'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El perro del vecino parece una fiera, pero perro ___, poco mordedor: en diez años no ha mordido más que una zapatilla. (one word, from «ladrar»)",
+          "options": [],
+          "correct_answer": "ladrador",
+          "explanation": "The proverb says that those who threaten most do least."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En boca cerrada no entran ___, así que, si te preguntan por el informe, sonríe y habla del tiempo. (one word)",
+          "options": [],
+          "correct_answer": "moscas",
+          "explanation": "The proverb advises you to keep quiet."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¡___ los ojos! Llevabas por lo menos seis meses sin aparecer por aquí, y eso que vives en el portal de al lado. (dichoso; to somebody you haven't seen for ages)",
+          "options": [],
+          "correct_answer": "Dichosos",
+          "explanation": "¡Dichosos los ojos (que te ven)! is a warm greeting with a little reproach."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Quien ríe el ___ ríe mejor, murmuró la perdedora, y guardó en el bolso la carta que lo cambiaría todo. (one word)",
+          "options": [],
+          "correct_answer": "último",
+          "explanation": "The proverb is the Spanish 'he who laughs last laughs longest'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No, si todavía ___ que darte las gracias por haberme rayado el coche. ¡Lo que me faltaba por oír! (tener, yo, future)",
+          "options": [],
+          "correct_answer": "tendré",
+          "explanation": "No, si todavía… + future is an ironic protest: the speaker won't say thank you."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Más sabe el ___ por viejo que por diablo: el abuelo vio venir la crisis cuando los economistas todavía brindaban. (one word)",
+          "options": [],
+          "correct_answer": "diablo",
+          "explanation": "The proverb says that experience teaches more than talent."
+        },
+        {
+          "type": "correction",
+          "question": "A quien madruga, Dios le ayude, y por eso a las cinco de la mañana ya estaba mi padre en la puerta del mercado.",
+          "options": [],
+          "correct_answer": "A quien madruga, Dios le ayuda, y por eso a las cinco de la mañana ya estaba mi padre en la puerta del mercado.",
+          "explanation": "The proverb states a general truth, so it is in the indicative."
+        },
+        {
+          "type": "correction",
+          "question": "Dios los cría y ellos se junten: el moroso, el mentiroso y el ladrón acabaron montando juntos una agencia inmobiliaria.",
+          "options": [],
+          "correct_answer": "Dios los cría y ellos se juntan: el moroso, el mentiroso y el ladrón acabaron montando juntos una agencia inmobiliaria.",
+          "explanation": "The proverb is in the indicative, like cría: similar people find each other."
+        },
+        {
+          "type": "correction",
+          "question": "El hábito no hace el monje, y aquel señor de traje impecable resultó ser el mayor estafador de la comarca.",
+          "options": [],
+          "correct_answer": "El hábito no hace al monje, y aquel señor de traje impecable resultó ser el mayor estafador de la comarca.",
+          "explanation": "A person as the object takes a: al monje. Clothes don't tell you who somebody is."
+        },
+        {
+          "type": "correction",
+          "question": "¡Vaya un gracia! Escondernos las llaves justo cuando salíamos para el aeropuerto solo te divierte a ti.",
+          "options": [],
+          "correct_answer": "¡Vaya una gracia! Escondernos las llaves justo cuando salíamos para el aeropuerto solo te divierte a ti.",
+          "explanation": "Gracia is feminine. The formula is ironic: it isn't funny at all."
+        },
+        {
+          "type": "correction",
+          "question": "Aquello pasó hace veinte años y ya nos pedimos perdón: agua pasada no mueva molino, así que cambiemos de tema.",
+          "options": [],
+          "correct_answer": "Aquello pasó hace veinte años y ya nos pedimos perdón: agua pasada no mueve molino, así que cambiemos de tema.",
+          "explanation": "The proverb states a general truth in the indicative: what is past is past."
+        },
+        {
+          "type": "correction",
+          "question": "¡Estamos apañado! Sin luz, sin gas y con doce invitados a punto de llamar a la puerta.",
+          "options": [],
+          "correct_answer": "¡Estamos apañados! Sin luz, sin gas y con doce invitados a punto de llamar a la puerta.",
+          "explanation": "Apañados agrees with nosotros. The formula is ironic: 'we're in a fine mess'."
+        },
+        {
+          "type": "correction",
+          "question": "Cuando las barbas de tu vecino ves pelar, pon las tuyas a remojar: si han cerrado su fábrica, la nuestra puede ser la siguiente.",
+          "options": [],
+          "correct_answer": "Cuando las barbas de tu vecino veas pelar, pon las tuyas a remojar: si han cerrado su fábrica, la nuestra puede ser la siguiente.",
+          "explanation": "The proverb takes cuando + subjunctive: learn from the misfortunes of others."
+        },
+        {
+          "type": "translation",
+          "question": "That's all I needed: the washing machine has broken down, and the plumber is on holiday until September. (start with 'Lo que')",
+          "options": [],
+          "correct_answer": "Lo que me faltaba: se ha estropeado la lavadora y el fontanero está de vacaciones hasta septiembre.",
+          "explanation": "Lo que me faltaba is ironic: nobody needs one more problem."
+        },
+        {
+          "type": "translation",
+          "question": "Fine friends you have! They ate your food, broke your chair and left without saying goodbye. (ironic; informal, one person; use 'menudo')",
+          "options": [],
+          "correct_answer": "¡Menudos amigos tienes! Se comieron tu comida, te rompieron la silla y se fueron sin despedirse.",
+          "explanation": "Menudo before the noun is usually ironic, and it agrees: menudos amigos."
+        },
+        {
+          "type": "translation",
+          "question": "If you don't ask, you don't get, so I'm going to write to the director this very day. (use the proverb with 'llorar')",
+          "options": [],
+          "correct_answer": "Quien no llora no mama, así que hoy mismo voy a escribir al director.",
+          "explanation": "Literally: the baby that doesn't cry gets no milk. El que no llora is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "Oh, what a coincidence! Every time there are dishes to wash, your back hurts. (ironic; informal, one person)",
+          "options": [],
+          "correct_answer": "¡Anda, qué casualidad! Cada vez que hay que fregar los platos te duele la espalda.",
+          "explanation": "The surprise is pretended: the speaker doesn't believe in the pain."
+        },
+        {
+          "type": "translation",
+          "question": "He wanted to earn even more and lost everything: greed always ends badly. (use the proverb with 'saco')",
+          "options": [],
+          "correct_answer": "Quiso ganar todavía más y lo perdió todo: la avaricia rompe el saco.",
+          "explanation": "Literally: greed breaks the sack."
+        },
+        {
+          "type": "translation",
+          "question": "Yes, of course, and I'm the Queen of England. Tell that story to somebody who doesn't know you. (informal, one person)",
+          "options": [],
+          "correct_answer": "Sí, claro, y yo soy la reina de Inglaterra. Cuéntale esa historia a quien no te conozca.",
+          "explanation": "An absurd sentence shows that you don't believe a word. Quien takes the subjunctive here."
+        },
+        {
+          "type": "translation",
+          "question": "Don't order champagne yet, because nobody has signed: don't count your chickens before they hatch. (to several friends; use the proverb with 'oso')",
+          "options": [],
+          "correct_answer": "No pidáis champán todavía, que nadie ha firmado: no vendáis la piel del oso antes de cazarlo.",
+          "explanation": "Literally: don't sell the bear's skin before you hunt the bear."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_c2_6",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "___ lo establecido en el artículo tercero, los socios podrán consultar las cuentas en la sede social previa cita.",
+          "options": [
+            "A) De conformidad de",
+            "B) De conformidad con",
+            "C) En conformidad a",
+            "D) Conforme de"
+          ],
+          "correct_answer": "B",
+          "explanation": "The formula is de conformidad con, 'in accordance with'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El tribunal ___ el recurso por haberse presentado dos días después de que venciera el plazo que marca la ley.",
+          "options": [
+            "A) desanimó",
+            "B) despidió",
+            "C) despreció",
+            "D) desestimó"
+          ],
+          "correct_answer": "D",
+          "explanation": "A court desestima a claim when it turns it down."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Los datos ___ con certeza que exista una relación causal entre ambos fenómenos, aunque apuntan en esa dirección.",
+          "options": [
+            "A) no permiten afirmar",
+            "B) no saben afirmar",
+            "C) no quieren decir si",
+            "D) no dejan contar"
+          ],
+          "correct_answer": "A",
+          "explanation": "Academic texts are careful: the data don't allow you to say it for certain."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Se ___ a los propietarios que el suministro de agua quedará interrumpido el próximo lunes entre las ocho y las catorce horas.",
+          "options": [
+            "A) da saber",
+            "B) hace saber",
+            "C) hace conocer",
+            "D) pone saber"
+          ],
+          "correct_answer": "B",
+          "explanation": "Se hace saber is the formula of official notices."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El contrato podrá ___ por cualquiera de las partes, siempre que medie un preaviso escrito de, al menos, treinta días.",
+          "options": [
+            "A) tirarse",
+            "B) cortarse",
+            "C) romperse",
+            "D) rescindirse"
+          ],
+          "correct_answer": "D",
+          "explanation": "In legal language you end a contract with rescindir."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "La autora ___ que la epidemia no fue la causa, sino el pretexto, de una reforma que ya estaba decidida desde hacía años.",
+          "options": [
+            "A) parlotea",
+            "B) chiva",
+            "C) sostiene",
+            "D) suelta"
+          ],
+          "correct_answer": "C",
+          "explanation": "Sostener reports a claim in a neutral, academic way. The others are colloquial."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "In a footnote you read 'vid. infra, p. 45'. What should you do?",
+          "options": [
+            "A) look at an earlier page",
+            "B) look in another book",
+            "C) look further on in the same text",
+            "D) ignore the page"
+          ],
+          "correct_answer": "C",
+          "explanation": "Infra means 'below' and supra means 'above'. Vid. is short for vide, 'see'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'El solicitante deberá acreditar su residencia.' What must the applicant do?",
+          "options": [
+            "A) prove where they live",
+            "B) move to another address",
+            "C) pay for a room",
+            "D) say where they would like to live"
+          ],
+          "correct_answer": "A",
+          "explanation": "Acreditar means to prove something with documents."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Se ___ el presente certificado a petición de la interesada y para que conste donde proceda, en Toledo, a 3 de marzo. (expedir, present)",
+          "options": [],
+          "correct_answer": "expide",
+          "explanation": "Expedir is the usual verb for official documents, and the e changes to i."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La empresa no se hace ___ de los objetos olvidados en las taquillas, que permanecerán abiertas durante el horario comercial. (one word)",
+          "options": [],
+          "correct_answer": "responsable",
+          "explanation": "No hacerse responsable de is the usual formula on notices."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los resultados son, hasta cierto ___, comparables a los obtenidos por el equipo danés hace una década. (one word)",
+          "options": [],
+          "correct_answer": "punto",
+          "explanation": "Hasta cierto punto softens a claim: 'to a certain extent'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Queda terminantemente ___ el acceso a toda persona ajena a la obra, salvo autorización expresa del jefe de seguridad. (prohibir)",
+          "options": [],
+          "correct_answer": "prohibido",
+          "explanation": "The participle agrees with el acceso, which comes after it."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ a lo acordado en la última junta, las cuotas se actualizarán cada enero según la evolución de los precios. (one word that begins with «c»: in accordance)",
+          "options": [],
+          "correct_answer": "Conforme",
+          "explanation": "Conforme a introduces the rule or agreement that you follow."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En el supuesto de que el viaje ___ cancelado por la agencia, el cliente recuperará íntegramente las cantidades abonadas hasta la fecha. (ser, present)",
+          "options": [],
+          "correct_answer": "sea",
+          "explanation": "En el supuesto de que is a formal en caso de que and takes the subjunctive."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El detenido fue puesto en libertad sin ___ tras haber prestado declaración durante más de cuatro horas. (one word, plural)",
+          "options": [],
+          "correct_answer": "cargos",
+          "explanation": "En libertad sin cargos is the usual formula: 'released without charge'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "De lo anterior se ___ que el autor manejó, como mínimo, dos versiones distintas de la misma crónica. (desprenderse, present)",
+          "options": [],
+          "correct_answer": "desprende",
+          "explanation": "De … se desprende que introduces a conclusion in an academic text."
+        },
+        {
+          "type": "correction",
+          "question": "El plazo para presentar alegaciones será de quince días hábil, a contar desde el siguiente al de la publicación de este anuncio.",
+          "options": [],
+          "correct_answer": "El plazo para presentar alegaciones será de quince días hábiles, a contar desde el siguiente al de la publicación de este anuncio.",
+          "explanation": "Hábiles agrees with días: working days."
+        },
+        {
+          "type": "correction",
+          "question": "Se adjunta a la presente instancia los documentos que acreditan la titularidad del terreno y la fecha exacta de la compra.",
+          "options": [],
+          "correct_answer": "Se adjuntan a la presente instancia los documentos que acreditan la titularidad del terreno y la fecha exacta de la compra.",
+          "explanation": "The subject, los documentos, comes after the verb: se adjuntan."
+        },
+        {
+          "type": "correction",
+          "question": "El incumplimiento a las condiciones descritas en la cláusula quinta dará lugar a la resolución inmediata del contrato.",
+          "options": [],
+          "correct_answer": "El incumplimiento de las condiciones descritas en la cláusula quinta dará lugar a la resolución inmediata del contrato.",
+          "explanation": "Incumplir las condiciones becomes el incumplimiento de las condiciones."
+        },
+        {
+          "type": "correction",
+          "question": "La hipótesis, aunque sugerente es, no se apoya en ninguna prueba documental, como el propio autor admite en el último capítulo.",
+          "options": [],
+          "correct_answer": "La hipótesis, aunque sugerente, no se apoya en ninguna prueba documental, como el propio autor admite en el último capítulo.",
+          "explanation": "Aunque + adjective, without a verb, is common in academic prose."
+        },
+        {
+          "type": "correction",
+          "question": "Los abajo firmante, vecinos de la calle del Olmo, exponen que el ruido de la fábrica les impide descansar por las noches.",
+          "options": [],
+          "correct_answer": "Los abajo firmantes, vecinos de la calle del Olmo, exponen que el ruido de la fábrica les impide descansar por las noches.",
+          "explanation": "Abajo doesn't change, but firmantes agrees with los."
+        },
+        {
+          "type": "correction",
+          "question": "Procede de desestimar la reclamación, toda vez que la interesada no ha aportado ningún documento que la justifique.",
+          "options": [],
+          "correct_answer": "Procede desestimar la reclamación, toda vez que la interesada no ha aportado ningún documento que la justifique.",
+          "explanation": "Procede + infinitive means 'it is right to' and has no preposition here."
+        },
+        {
+          "type": "correction",
+          "question": "La sentencia, contra la que caben recurso ante el Tribunal Supremo, obliga al banco a devolver todos los intereses cobrados de más.",
+          "options": [],
+          "correct_answer": "La sentencia, contra la que cabe recurso ante el Tribunal Supremo, obliga al banco a devolver todos los intereses cobrados de más.",
+          "explanation": "The subject is recurso, singular: cabe recurso."
+        },
+        {
+          "type": "translation",
+          "question": "The deposit will be returned within thirty days, after inspection of the flat. (legal style; use 'previa')",
+          "options": [],
+          "correct_answer": "La fianza se devolverá en el plazo de treinta días, previa inspección de la vivienda.",
+          "explanation": "Previa agrees with inspección and has no article."
+        },
+        {
+          "type": "translation",
+          "question": "It could be objected, however, that the sample is too small to draw general conclusions about the whole country. (academic style; use 'caber')",
+          "options": [],
+          "correct_answer": "Cabría objetar, sin embargo, que la muestra es demasiado pequeña para extraer conclusiones generales sobre todo el país.",
+          "explanation": "Cabría + infinitive presents an objection carefully."
+        },
+        {
+          "type": "translation",
+          "question": "The contents of this document may not be reproduced without the written permission of the author.",
+          "options": [],
+          "correct_answer": "El contenido de este documento no podrá reproducirse sin la autorización escrita del autor.",
+          "explanation": "The future podrá states a rule, and se hides who does it."
+        },
+        {
+          "type": "translation",
+          "question": "As far as we know, nobody has studied these letters in depth since they were discovered in 1954. (academic style)",
+          "options": [],
+          "correct_answer": "Hasta donde sabemos, nadie ha estudiado en profundidad estas cartas desde que fueron descubiertas en 1954.",
+          "explanation": "Hasta donde sabemos protects the author if somebody has studied them after all."
+        },
+        {
+          "type": "translation",
+          "question": "Failure to pay two instalments will give the bank the right to cancel the loan. (legal style)",
+          "options": [],
+          "correct_answer": "El impago de dos cuotas dará derecho al banco a cancelar el préstamo.",
+          "explanation": "Legal Spanish prefers a noun, el impago, to a clause with si."
+        },
+        {
+          "type": "translation",
+          "question": "For all the above reasons, I request that my file be reviewed again as soon as possible. (a formal letter)",
+          "options": [],
+          "correct_answer": "Por todo lo expuesto, solicito que se revise de nuevo mi expediente a la mayor brevedad posible.",
+          "explanation": "Por todo lo expuesto closes the reasons, and solicitar que takes the subjunctive."
+        },
+        {
+          "type": "translation",
+          "question": "In the last chapter the author seems to contradict what she had argued in the introduction.",
+          "options": [],
+          "correct_answer": "En el último capítulo, la autora parece contradecir lo que había sostenido en la introducción.",
+          "explanation": "Parecer + infinitive softens a criticism in academic prose."
+        }
+      ]
+    }
+  ]
+}

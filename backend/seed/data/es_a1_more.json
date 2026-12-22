@@ -1,0 +1,4342 @@
+{
+  "lang": "es",
+  "level": "A1",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_a1_1",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿___ tienes coche, Nerea?",
+          "options": [
+            "A) Tú",
+            "B) Él",
+            "C) Vosotros",
+            "D) Usted"
+          ],
+          "correct_answer": "A",
+          "explanation": "Tienes is the form for tú, one person you know well."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ trabajamos en un hospital.",
+          "options": [
+            "A) Vosotras",
+            "B) Ellos",
+            "C) Nosotras",
+            "D) Ellas"
+          ],
+          "correct_answer": "C",
+          "explanation": "The ending -amos means 'we'. Nosotras is 'we' for a group of women."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ tienen la habitación doce, señores Molina.",
+          "options": [
+            "A) Vosotros",
+            "B) Ustedes",
+            "C) Usted",
+            "D) Nosotros"
+          ],
+          "correct_answer": "B",
+          "explanation": "You speak politely to two people: ustedes, with tienen."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Yo toco la guitarra, pero ___ no tocan nada.",
+          "options": [
+            "A) tú",
+            "B) ellos",
+            "C) nosotros",
+            "D) vosotros"
+          ],
+          "correct_answer": "B",
+          "explanation": "Tocan is the form for ellos, ellas and ustedes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Iker, ¿___ estáis en casa?",
+          "options": [
+            "A) tú",
+            "B) Olga",
+            "C) usted",
+            "D) tú y Olga"
+          ],
+          "correct_answer": "D",
+          "explanation": "Tú y Olga together means vosotros, so the verb is estáis."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Quién tiene la llave? — ___.",
+          "options": [
+            "A) Mi",
+            "B) Me",
+            "C) Mí",
+            "D) Yo"
+          ],
+          "correct_answer": "D",
+          "explanation": "In a short answer without a verb, 'me' as the person who does it is yo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A police officer talks politely to your father. Which question is right?",
+          "options": [
+            "A) ¿Vive usted aquí?",
+            "B) ¿Vivís vosotros aquí?",
+            "C) ¿Vivo yo aquí?",
+            "D) ¿Vives tú aquí?"
+          ],
+          "correct_answer": "A",
+          "explanation": "Polite 'you' for one person is usted, with the same form as él: vive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You talk about your new phone. What do you say?",
+          "options": [
+            "A) Lo es muy bueno.",
+            "B) Ello es muy bueno.",
+            "C) Es muy bueno.",
+            "D) Él es muy bueno."
+          ],
+          "correct_answer": "C",
+          "explanation": "Things have no subject pronoun in Spanish: the sentence starts with the verb."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Olga y Samuel trabajan mucho, pero ___ trabajamos poco. (we, men and women)",
+          "options": [],
+          "correct_answer": "nosotros",
+          "explanation": "For contrast you say the pronoun; a mixed group takes nosotros."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ cantáis muy bien, chicas. (you, several people)",
+          "options": [],
+          "correct_answer": "Vosotras",
+          "explanation": "The people are girls and you know them well: vosotras."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Señores, ¿___ quieren la carta? (you, formal, several people)",
+          "options": [],
+          "correct_answer": "ustedes",
+          "explanation": "Ustedes is the formal 'you' for several people, with quieren."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tú y Bruno ___ clase a las cinco. (tener)",
+          "options": [],
+          "correct_answer": "tenéis",
+          "explanation": "Tú y Bruno means vosotros, so you need tenéis."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Usted ___ muy cerca, doctora. (vivir)",
+          "options": [],
+          "correct_answer": "vive",
+          "explanation": "Usted takes the same form as él and ella: vive."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo estudio en Bilbao y ___ estudia en Cádiz. (he)",
+          "options": [],
+          "correct_answer": "él",
+          "explanation": "Él with an accent is 'he'. El without an accent means 'the'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Quiénes son los padres de Noa? — Son ___. (they)",
+          "options": [],
+          "correct_answer": "ellos",
+          "explanation": "Spanish says 'they are they': son ellos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Usted y su mujer ___ en la mesa siete. (estar)",
+          "options": [],
+          "correct_answer": "están",
+          "explanation": "Usted y su mujer means ustedes, so the verb is están."
+        },
+        {
+          "type": "correction",
+          "question": "Señora Rey, ¿a qué hora cenas usted?",
+          "options": [],
+          "correct_answer": "Señora Rey, ¿a qué hora cena usted?",
+          "explanation": "With usted you use the form of él and ella: cena."
+        },
+        {
+          "type": "correction",
+          "question": "Silvia y tú habla muy rápido.",
+          "options": [],
+          "correct_answer": "Silvia y tú habláis muy rápido.",
+          "explanation": "Silvia y tú means vosotros, so the form is habláis."
+        },
+        {
+          "type": "correction",
+          "question": "Nosotros somos hermanas: yo soy Eva y ella es Lola.",
+          "options": [],
+          "correct_answer": "Nosotras somos hermanas: yo soy Eva y ella es Lola.",
+          "explanation": "Eva and Lola are two women, so 'we' is nosotras."
+        },
+        {
+          "type": "correction",
+          "question": "Yo es la madre de Adrián.",
+          "options": [],
+          "correct_answer": "Yo soy la madre de Adrián.",
+          "explanation": "Yo goes with soy. Es goes with él, ella and usted."
+        },
+        {
+          "type": "correction",
+          "question": "Chicos, ¿tienen hambre? (you are talking to your children in Spain)",
+          "options": [],
+          "correct_answer": "Chicos, ¿tenéis hambre?",
+          "explanation": "Your children are an informal group: vosotros, with tenéis."
+        },
+        {
+          "type": "correction",
+          "question": "La mesa es vieja, pero ella es muy bonita.",
+          "options": [],
+          "correct_answer": "La mesa es vieja, pero es muy bonita.",
+          "explanation": "A table is a thing, so there is no pronoun for 'it'."
+        },
+        {
+          "type": "correction",
+          "question": "Mi padre y mí vivimos en Soria.",
+          "options": [],
+          "correct_answer": "Mi padre y yo vivimos en Soria.",
+          "explanation": "Before the verb you need the subject pronoun yo, not mí."
+        },
+        {
+          "type": "translation",
+          "question": "We live in Valencia, but she lives in Murcia.",
+          "options": [],
+          "correct_answer": "Nosotros vivimos en Valencia, pero ella vive en Murcia.",
+          "explanation": "You contrast two people, so both pronouns are useful. Women say nosotras."
+        },
+        {
+          "type": "translation",
+          "question": "Are you at home? (to two friends)",
+          "options": [],
+          "correct_answer": "¿Estáis en casa?",
+          "explanation": "Two friends are vosotros: estáis. The pronoun isn't necessary."
+        },
+        {
+          "type": "translation",
+          "question": "He speaks Italian and I speak French.",
+          "options": [],
+          "correct_answer": "Él habla italiano y yo hablo francés.",
+          "explanation": "The pronouns show the contrast between him and me."
+        },
+        {
+          "type": "translation",
+          "question": "You have a very nice garden, Mrs Pardo. (formal)",
+          "options": [],
+          "correct_answer": "Tiene un jardín muy bonito, señora Pardo.",
+          "explanation": "Formal 'you' takes tiene. Usted tiene un jardín… is also right."
+        },
+        {
+          "type": "translation",
+          "question": "They work at night. (two women)",
+          "options": [],
+          "correct_answer": "Trabajan por la noche.",
+          "explanation": "Trabajan already says 'they'. Ellas trabajan… is right too, with more emphasis."
+        },
+        {
+          "type": "translation",
+          "question": "Are you from here? (formal, to two people)",
+          "options": [],
+          "correct_answer": "¿Son ustedes de aquí?",
+          "explanation": "The formal plural is ustedes, with son. ¿Ustedes son de aquí? is also right."
+        },
+        {
+          "type": "translation",
+          "question": "You cook very well. (informal, one person)",
+          "options": [],
+          "correct_answer": "Cocinas muy bien.",
+          "explanation": "The ending -as already says tú, so you leave the pronoun out."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_2",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "La mesa del salón ___ de madera.",
+          "options": [
+            "A) está",
+            "B) es",
+            "C) están",
+            "D) son"
+          ],
+          "correct_answer": "B",
+          "explanation": "What a thing is made of takes ser: es de madera."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis tíos ___ en Portugal esta semana.",
+          "options": [
+            "A) están",
+            "B) es",
+            "C) está",
+            "D) son"
+          ],
+          "correct_answer": "A",
+          "explanation": "Where people are takes estar, also when it is only for a week."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Qué hora es? — ___ la una.",
+          "options": [
+            "A) Son",
+            "B) Están",
+            "C) Está",
+            "D) Es"
+          ],
+          "correct_answer": "D",
+          "explanation": "The time takes ser, and one o'clock is singular: es la una."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vosotros ___ muy nerviosos hoy.",
+          "options": [
+            "A) están",
+            "B) sois",
+            "C) estáis",
+            "D) son"
+          ],
+          "correct_answer": "C",
+          "explanation": "How somebody feels today takes estar: estáis."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El baño ___ ocupado.",
+          "options": [
+            "A) es",
+            "B) hay",
+            "C) tiene",
+            "D) está"
+          ],
+          "correct_answer": "D",
+          "explanation": "Occupied is a state at this moment, so you use estar."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Tú y yo ___ buenos amigos.",
+          "options": [
+            "A) sois",
+            "B) estamos",
+            "C) somos",
+            "D) son"
+          ],
+          "correct_answer": "C",
+          "explanation": "Who we are to each other takes ser: somos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A friend asks you on the phone: '¿Dónde estás?' Which answer is right?",
+          "options": [
+            "A) Estoy en el autobús.",
+            "B) Soy en el autobús.",
+            "C) Soy del autobús.",
+            "D) Estoy al autobús."
+          ],
+          "correct_answer": "A",
+          "explanation": "The place where you are takes estar, with en."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which sentence tells you what Olga is always like?",
+          "options": [
+            "A) Olga está mal.",
+            "B) Olga es alegre.",
+            "C) Olga está cansada.",
+            "D) Olga está en la cama."
+          ],
+          "correct_answer": "B",
+          "explanation": "Ser describes character. Estar tells you how or where she is now."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El examen de Historia ___ muy difícil. (to be)",
+          "options": [],
+          "correct_answer": "es",
+          "explanation": "What an exam is like takes ser."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El café ___ demasiado caliente. (to be)",
+          "options": [],
+          "correct_answer": "está",
+          "explanation": "The temperature of this coffee now is a state: estar."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis abuelos ___ de un pueblo pequeño. (to be)",
+          "options": [],
+          "correct_answer": "son",
+          "explanation": "Where somebody comes from takes ser: son de…"
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nosotras ___ muy contentas con el piso nuevo. (to be)",
+          "options": [],
+          "correct_answer": "estamos",
+          "explanation": "Feelings take estar: estamos contentas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Adrián ___ en la cama con fiebre. (to be)",
+          "options": [],
+          "correct_answer": "está",
+          "explanation": "A place takes estar: he is in bed."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ vegetariana. (to be)",
+          "options": [],
+          "correct_answer": "soy",
+          "explanation": "This says what kind of person you are, so you use ser."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Dónde ___, chicos? — En la playa. (to be)",
+          "options": [],
+          "correct_answer": "estáis",
+          "explanation": "You ask several friends about a place: estáis."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿De quién ___ esta maleta? (to be)",
+          "options": [],
+          "correct_answer": "es",
+          "explanation": "Who a thing belongs to takes ser: es de…"
+        },
+        {
+          "type": "correction",
+          "question": "La capital de Francia está París.",
+          "options": [],
+          "correct_answer": "La capital de Francia es París.",
+          "explanation": "You say what the capital is, not where it is: ser."
+        },
+        {
+          "type": "correction",
+          "question": "Teresa es muy ocupada esta semana.",
+          "options": [],
+          "correct_answer": "Teresa está muy ocupada esta semana.",
+          "explanation": "Being busy this week is a state, so you need estar."
+        },
+        {
+          "type": "correction",
+          "question": "Mis llaves son en la mesa del salón.",
+          "options": [],
+          "correct_answer": "Mis llaves están en la mesa del salón.",
+          "explanation": "The place of a thing takes estar."
+        },
+        {
+          "type": "correction",
+          "question": "El profesor de inglés está joven y muy divertido.",
+          "options": [],
+          "correct_answer": "El profesor de inglés es joven y muy divertido.",
+          "explanation": "You describe what he is like: ser."
+        },
+        {
+          "type": "correction",
+          "question": "Las flores están para mi madre.",
+          "options": [],
+          "correct_answer": "Las flores son para mi madre.",
+          "explanation": "Who a thing is for takes ser: son para…"
+        },
+        {
+          "type": "correction",
+          "question": "En mi familia estamos cinco personas.",
+          "options": [],
+          "correct_answer": "En mi familia somos cinco personas.",
+          "explanation": "To say how many people you are, Spanish uses ser: somos cinco."
+        },
+        {
+          "type": "correction",
+          "question": "¿Eres en el trabajo, Celia?",
+          "options": [],
+          "correct_answer": "¿Estás en el trabajo, Celia?",
+          "explanation": "You ask about a place, so you need estar."
+        },
+        {
+          "type": "translation",
+          "question": "The children are at the swimming pool.",
+          "options": [],
+          "correct_answer": "Los niños están en la piscina.",
+          "explanation": "A place takes estar."
+        },
+        {
+          "type": "translation",
+          "question": "My boyfriend is very tall.",
+          "options": [],
+          "correct_answer": "Mi novio es muy alto.",
+          "explanation": "What somebody looks like takes ser."
+        },
+        {
+          "type": "translation",
+          "question": "We are German.",
+          "options": [],
+          "correct_answer": "Somos alemanes.",
+          "explanation": "Nationality takes ser. A group of women says alemanas."
+        },
+        {
+          "type": "translation",
+          "question": "My parents are on holiday.",
+          "options": [],
+          "correct_answer": "Mis padres están de vacaciones.",
+          "explanation": "Estar de vacaciones is a situation for some time."
+        },
+        {
+          "type": "translation",
+          "question": "My grandfather is ill, but my grandmother is fine.",
+          "options": [],
+          "correct_answer": "Mi abuelo está enfermo, pero mi abuela está bien.",
+          "explanation": "Health takes estar: está enfermo, está bien."
+        },
+        {
+          "type": "translation",
+          "question": "Your ideas are very good. (informal, one person)",
+          "options": [],
+          "correct_answer": "Tus ideas son muy buenas.",
+          "explanation": "An opinion about what something is like takes ser."
+        },
+        {
+          "type": "translation",
+          "question": "I'm a nurse and I work at night.",
+          "options": [],
+          "correct_answer": "Soy enfermera y trabajo por la noche.",
+          "explanation": "A job takes ser, without an article. A man says enfermero."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_3",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "El médico tiene ___ hijo pequeño.",
+          "options": [
+            "A) un",
+            "B) una",
+            "C) unos",
+            "D) uno"
+          ],
+          "correct_answer": "A",
+          "explanation": "Before a masculine noun 'a' is un, not uno."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ manos de Bruno están frías.",
+          "options": [
+            "A) El",
+            "B) Los",
+            "C) Las",
+            "D) La"
+          ],
+          "correct_answer": "C",
+          "explanation": "Mano ends in -o, but it is feminine: la mano, las manos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Esta noche vamos ___ cine con Noa.",
+          "options": [
+            "A) a el",
+            "B) al",
+            "C) a la",
+            "D) del"
+          ],
+          "correct_answer": "B",
+          "explanation": "A + el always becomes al."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ mapa está en el coche.",
+          "options": [
+            "A) Una",
+            "B) La",
+            "C) El",
+            "D) Los"
+          ],
+          "correct_answer": "C",
+          "explanation": "Mapa ends in -a, but it is masculine: el mapa."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi hermana trabaja en ___ estación de tren.",
+          "options": [
+            "A) una",
+            "B) unas",
+            "C) unos",
+            "D) un"
+          ],
+          "correct_answer": "A",
+          "explanation": "Nouns in -ción are feminine: una estación."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ martes no hay clase.",
+          "options": [
+            "A) La",
+            "B) Lo",
+            "C) Las",
+            "D) Los"
+          ],
+          "correct_answer": "D",
+          "explanation": "Days of the week are masculine. 'Every Tuesday' is los martes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which word is masculine?",
+          "options": [
+            "A) ciudad",
+            "B) idioma",
+            "C) noche",
+            "D) canción"
+          ],
+          "correct_answer": "B",
+          "explanation": "Idioma ends in -a, but you say el idioma."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "What is the plural of 'la ciudad'?",
+          "options": [
+            "A) los ciudades",
+            "B) las ciudad",
+            "C) las ciudads",
+            "D) las ciudades"
+          ],
+          "correct_answer": "D",
+          "explanation": "After a consonant you add -es, and the article is las."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Abro ___ ventana porque hace calor. (the)",
+          "options": [],
+          "correct_answer": "la",
+          "explanation": "Ventana is feminine and singular: la ventana."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En la mesa hay ___ libros de cocina. (some)",
+          "options": [],
+          "correct_answer": "unos",
+          "explanation": "Libros is masculine plural, so 'some' is unos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Vengo ___ supermercado con dos bolsas. (from the)",
+          "options": [],
+          "correct_answer": "del",
+          "explanation": "De + el becomes del."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Escribo un correo ___ director. (to the)",
+          "options": [],
+          "correct_answer": "al",
+          "explanation": "A + el becomes al."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Quiero ___ botella de agua, por favor. (a)",
+          "options": [],
+          "correct_answer": "una",
+          "explanation": "Botella is feminine: una botella."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta semana tengo dos citas: ___ lunes voy al médico. (on Monday)",
+          "options": [],
+          "correct_answer": "el",
+          "explanation": "'On Monday' is el lunes, with the article and without en."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Las ___ de este grupo son muy buenas. (canción, plural)",
+          "options": [],
+          "correct_answer": "canciones",
+          "explanation": "The plural of canción is canciones, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Dónde están ___ fotos de la boda? (the)",
+          "options": [],
+          "correct_answer": "las",
+          "explanation": "Foto is feminine: la foto, las fotos."
+        },
+        {
+          "type": "correction",
+          "question": "En mi calle hay tres bars.",
+          "options": [],
+          "correct_answer": "En mi calle hay tres bares.",
+          "explanation": "A noun that ends in a consonant takes -es in the plural."
+        },
+        {
+          "type": "correction",
+          "question": "Los noches son muy frías en enero.",
+          "options": [],
+          "correct_answer": "Las noches son muy frías en enero.",
+          "explanation": "Noche is feminine: la noche, las noches."
+        },
+        {
+          "type": "correction",
+          "question": "Julia va a el gimnasio por la tarde.",
+          "options": [],
+          "correct_answer": "Julia va al gimnasio por la tarde.",
+          "explanation": "A and el always join: al."
+        },
+        {
+          "type": "correction",
+          "question": "Cádiz está en el costa.",
+          "options": [],
+          "correct_answer": "Cádiz está en la costa.",
+          "explanation": "Costa is feminine: la costa."
+        },
+        {
+          "type": "correction",
+          "question": "Quiero un habitación con dos camas.",
+          "options": [],
+          "correct_answer": "Quiero una habitación con dos camas.",
+          "explanation": "Habitación is feminine, as all nouns in -ción."
+        },
+        {
+          "type": "correction",
+          "question": "Unos amigas de Celia trabajan en ese bar.",
+          "options": [],
+          "correct_answer": "Unas amigas de Celia trabajan en ese bar.",
+          "explanation": "Amigas is feminine plural, so you need unas."
+        },
+        {
+          "type": "correction",
+          "question": "Los museos no abren en los lunes.",
+          "options": [],
+          "correct_answer": "Los museos no abren los lunes.",
+          "explanation": "Days take the article, but never en."
+        },
+        {
+          "type": "translation",
+          "question": "I have a problem with the computer.",
+          "options": [],
+          "correct_answer": "Tengo un problema con el ordenador.",
+          "explanation": "Problema is masculine: un problema. In Spain a computer is un ordenador."
+        },
+        {
+          "type": "translation",
+          "question": "There's a girl at the door.",
+          "options": [],
+          "correct_answer": "Hay una chica en la puerta.",
+          "explanation": "After hay you use un or una."
+        },
+        {
+          "type": "translation",
+          "question": "The buses are red.",
+          "options": [],
+          "correct_answer": "Los autobuses son rojos.",
+          "explanation": "Autobús loses its accent in the plural: autobuses."
+        },
+        {
+          "type": "translation",
+          "question": "Mr Ferrer is in the office.",
+          "options": [],
+          "correct_answer": "El señor Ferrer está en la oficina.",
+          "explanation": "When you talk about somebody, señor takes the article el."
+        },
+        {
+          "type": "translation",
+          "question": "We go to the beach by car.",
+          "options": [],
+          "correct_answer": "Vamos a la playa en coche.",
+          "explanation": "A + la doesn't change; only a + el becomes al."
+        },
+        {
+          "type": "translation",
+          "question": "The cities in the south are beautiful.",
+          "options": [],
+          "correct_answer": "Las ciudades del sur son bonitas.",
+          "explanation": "De + el sur becomes del sur."
+        },
+        {
+          "type": "translation",
+          "question": "I want an orange and an apple.",
+          "options": [],
+          "correct_answer": "Quiero una naranja y una manzana.",
+          "explanation": "Both nouns are feminine, and you repeat the article."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_4",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Mis hermanas son muy ___.",
+          "options": [
+            "A) joven",
+            "B) jóvenes",
+            "C) jóvenas",
+            "D) jovenas"
+          ],
+          "correct_answer": "B",
+          "explanation": "Joven has one form for men and women; the plural is jóvenes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "La jefa de Marina es ___.",
+          "options": [
+            "A) alemán",
+            "B) alemane",
+            "C) alemana",
+            "D) alemanes"
+          ],
+          "correct_answer": "C",
+          "explanation": "Nationalities in a consonant add -a for a woman: alemana."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Quiero unos zapatos ___.",
+          "options": [
+            "A) marrones",
+            "B) marronos",
+            "C) marronas",
+            "D) marrón"
+          ],
+          "correct_answer": "A",
+          "explanation": "Marrón ends in a consonant, so the plural is marrones."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi jefa es simpática y muy ___.",
+          "options": [
+            "A) trabajadora",
+            "B) trabajador",
+            "C) trabajadores",
+            "D) trabajadoras"
+          ],
+          "correct_answer": "A",
+          "explanation": "Adjectives in -or add -a for a woman: trabajadora."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Son unas fotos muy ___.",
+          "options": [
+            "A) bonita",
+            "B) bonitos",
+            "C) bonito",
+            "D) bonitas"
+          ],
+          "correct_answer": "D",
+          "explanation": "Fotos is feminine plural (las fotos), so the adjective is bonitas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi hermano y yo somos ___.",
+          "options": [
+            "A) alta",
+            "B) altas",
+            "C) alto",
+            "D) altos"
+          ],
+          "correct_answer": "D",
+          "explanation": "A group with a man in it takes the masculine plural: altos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 'a small city'?",
+          "options": [
+            "A) una ciudad pequeño",
+            "B) una pequeño ciudad",
+            "C) una ciudad pequeña",
+            "D) un ciudad pequeña"
+          ],
+          "correct_answer": "C",
+          "explanation": "Ciudad is feminine singular, so the article and the adjective are too."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Olga describes herself. What does she say?",
+          "options": [
+            "A) Soy delgada y moreno.",
+            "B) Soy delgada y morena.",
+            "C) Soy delgadas y morenas.",
+            "D) Soy delgado y moreno."
+          ],
+          "correct_answer": "B",
+          "explanation": "Olga is one woman, so both adjectives end in -a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis hijos están muy ___ hoy. (feliz)",
+          "options": [],
+          "correct_answer": "felices",
+          "explanation": "In the plural z changes to c: feliz, felices."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La habitación es muy ___ en invierno. (frío)",
+          "options": [],
+          "correct_answer": "fría",
+          "explanation": "Habitación is feminine: fría."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nerea es ___, de Bilbao. (español)",
+          "options": [],
+          "correct_answer": "española",
+          "explanation": "Español adds -a for a woman: española."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Las paredes de mi cuarto son ___. (amarillo)",
+          "options": [],
+          "correct_answer": "amarillas",
+          "explanation": "Pared is feminine: las paredes amarillas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Es una película muy ___. (divertido)",
+          "options": [],
+          "correct_answer": "divertida",
+          "explanation": "Película is feminine singular, so you say divertida."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Buscamos un piso ___ en el centro. (barato)",
+          "options": [],
+          "correct_answer": "barato",
+          "explanation": "Piso is masculine singular, so the adjective stays barato."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis compañeros de trabajo son ___. (inglés)",
+          "options": [],
+          "correct_answer": "ingleses",
+          "explanation": "The plural of inglés is ingleses, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Es un ___ día para la familia. (grande)",
+          "options": [],
+          "correct_answer": "gran",
+          "explanation": "Before a singular noun grande becomes gran."
+        },
+        {
+          "type": "correction",
+          "question": "La tortilla está muy bueno.",
+          "options": [],
+          "correct_answer": "La tortilla está muy buena.",
+          "explanation": "Tortilla is feminine: buena."
+        },
+        {
+          "type": "correction",
+          "question": "Los ojos de Samuel son marróns.",
+          "options": [],
+          "correct_answer": "Los ojos de Samuel son marrones.",
+          "explanation": "After a consonant the plural is -es, and the accent disappears."
+        },
+        {
+          "type": "correction",
+          "question": "Mi abuelo lleva unas gafas negros.",
+          "options": [],
+          "correct_answer": "Mi abuelo lleva unas gafas negras.",
+          "explanation": "Gafas is feminine plural: negras."
+        },
+        {
+          "type": "correction",
+          "question": "Hablo un poco de Alemán.",
+          "options": [],
+          "correct_answer": "Hablo un poco de alemán.",
+          "explanation": "Languages and nationalities have a small letter in Spanish."
+        },
+        {
+          "type": "correction",
+          "question": "Mi hermano y mi hermana son rubias.",
+          "options": [],
+          "correct_answer": "Mi hermano y mi hermana son rubios.",
+          "explanation": "A brother and a sister together take the masculine plural."
+        },
+        {
+          "type": "correction",
+          "question": "Es una mal semana para el equipo.",
+          "options": [],
+          "correct_answer": "Es una mala semana para el equipo.",
+          "explanation": "Malo becomes mal only before a masculine noun. Semana is feminine: mala."
+        },
+        {
+          "type": "correction",
+          "question": "Las sillas nueves están en el salón.",
+          "options": [],
+          "correct_answer": "Las sillas nuevas están en el salón.",
+          "explanation": "Nuevo has four forms: nuevo, nueva, nuevos, nuevas."
+        },
+        {
+          "type": "translation",
+          "question": "My sister has long hair.",
+          "options": [],
+          "correct_answer": "Mi hermana tiene el pelo largo.",
+          "explanation": "With hair and eyes you use the article: el pelo."
+        },
+        {
+          "type": "translation",
+          "question": "The white shirts are cheap.",
+          "options": [],
+          "correct_answer": "Las camisas blancas son baratas.",
+          "explanation": "Camisas is feminine plural, and so are both adjectives."
+        },
+        {
+          "type": "translation",
+          "question": "It's a very quiet street.",
+          "options": [],
+          "correct_answer": "Es una calle muy tranquila.",
+          "explanation": "Calle is feminine: tranquila."
+        },
+        {
+          "type": "translation",
+          "question": "My neighbours are Portuguese.",
+          "options": [],
+          "correct_answer": "Mis vecinos son portugueses.",
+          "explanation": "Portugués, portugueses: the accent disappears in the plural."
+        },
+        {
+          "type": "translation",
+          "question": "I'm looking for a black dress.",
+          "options": [],
+          "correct_answer": "Busco un vestido negro.",
+          "explanation": "The colour stands after the noun."
+        },
+        {
+          "type": "translation",
+          "question": "Lucas has a green car and two green bikes.",
+          "options": [],
+          "correct_answer": "Lucas tiene un coche verde y dos bicis verdes.",
+          "explanation": "Verde has no feminine form, only the plural verdes."
+        },
+        {
+          "type": "translation",
+          "question": "Two French boys work here.",
+          "options": [],
+          "correct_answer": "Dos chicos franceses trabajan aquí.",
+          "explanation": "Francés, franceses: the nationality stands after the noun."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_5",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Tú ___ muy rápido.",
+          "options": [
+            "A) corréis",
+            "B) corre",
+            "C) corro",
+            "D) corres"
+          ],
+          "correct_answer": "D",
+          "explanation": "For tú, verbs in -er end in -es: corres."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Nosotros ___ postales a la familia.",
+          "options": [
+            "A) escribemos",
+            "B) escriben",
+            "C) escribimos",
+            "D) escribís"
+          ],
+          "correct_answer": "C",
+          "explanation": "Verbs in -ir have -imos for nosotros."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi abuela ___ al mercado a pie.",
+          "options": [
+            "A) voy",
+            "B) va",
+            "C) van",
+            "D) vas"
+          ],
+          "correct_answer": "B",
+          "explanation": "Ir is irregular: voy, vas, va, vamos, vais, van."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Yo ___ el pan para todos.",
+          "options": [
+            "A) traigo",
+            "B) trao",
+            "C) traes",
+            "D) trae"
+          ],
+          "correct_answer": "A",
+          "explanation": "Traer is irregular in the yo form: traigo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Vosotras ___ coche?",
+          "options": [
+            "A) tienes",
+            "B) tenéis",
+            "C) tenemos",
+            "D) tienen"
+          ],
+          "correct_answer": "B",
+          "explanation": "The vosotros form of tener is tenéis."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Los trenes de Francia ___ a esta estación.",
+          "options": [
+            "A) llegamos",
+            "B) llegáis",
+            "C) llega",
+            "D) llegan"
+          ],
+          "correct_answer": "D",
+          "explanation": "The trains are 'they', so you need -an."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You ask a friend if he lives alone. Which question is right?",
+          "options": [
+            "A) ¿Vivo solo?",
+            "B) ¿Viven solo?",
+            "C) ¿Vives solo?",
+            "D) ¿Vivís solo?"
+          ],
+          "correct_answer": "C",
+          "explanation": "One friend is tú: vives."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which verb form goes with 'usted'?",
+          "options": [
+            "A) trabaja",
+            "B) trabajo",
+            "C) trabajáis",
+            "D) trabajas"
+          ],
+          "correct_answer": "A",
+          "explanation": "Usted takes the same form as él and ella."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Vosotros ___ los regalos por la noche? (abrir)",
+          "options": [],
+          "correct_answer": "abrís",
+          "explanation": "For vosotros, verbs in -ir end in -ís."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nosotras ___ chino los martes. (aprender)",
+          "options": [],
+          "correct_answer": "aprendemos",
+          "explanation": "For nosotros and nosotras, verbs in -er end in -emos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis hijos ___ al colegio en autobús. (ir)",
+          "options": [],
+          "correct_answer": "van",
+          "explanation": "The ellos form of ir is van."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Álvaro ___ deporte todos los días. (hacer)",
+          "options": [],
+          "correct_answer": "hace",
+          "explanation": "Only the yo form of hacer is irregular: hago, but hace."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ a mi madre los domingos. (ver)",
+          "options": [],
+          "correct_answer": "veo",
+          "explanation": "The yo form of ver is veo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tú ___ demasiada ropa. (comprar)",
+          "options": [],
+          "correct_answer": "compras",
+          "explanation": "For tú, verbs in -ar end in -as."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Dónde ___ los días de trabajo, Marina? (comer)",
+          "options": [],
+          "correct_answer": "comes",
+          "explanation": "You ask one friend: tú, with comes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los turistas no ___ este barrio. (conocer)",
+          "options": [],
+          "correct_answer": "conocen",
+          "explanation": "Only yo has -zco: conozco. For ellos it is regular: conocen."
+        },
+        {
+          "type": "correction",
+          "question": "Yo no sabo tu número de teléfono.",
+          "options": [],
+          "correct_answer": "Yo no sé tu número de teléfono.",
+          "explanation": "The yo form of saber is irregular: sé, with an accent."
+        },
+        {
+          "type": "correction",
+          "question": "Mi jefe viajan mucho a Londres.",
+          "options": [],
+          "correct_answer": "Mi jefe viaja mucho a Londres.",
+          "explanation": "One person: viaja. Viajan is for several people."
+        },
+        {
+          "type": "correction",
+          "question": "Los camareros trabajen también en Navidad.",
+          "options": [],
+          "correct_answer": "Los camareros trabajan también en Navidad.",
+          "explanation": "Trabajar is an -ar verb, so the ending is -an."
+        },
+        {
+          "type": "correction",
+          "question": "Nosotros venden coches viejos.",
+          "options": [],
+          "correct_answer": "Nosotros vendemos coches viejos.",
+          "explanation": "For nosotros, verbs in -er end in -emos."
+        },
+        {
+          "type": "correction",
+          "question": "Mi madre salgo de la oficina a las tres.",
+          "options": [],
+          "correct_answer": "Mi madre sale de la oficina a las tres.",
+          "explanation": "Salgo is only for yo. For ella it is sale."
+        },
+        {
+          "type": "correction",
+          "question": "¿Ustedes necesitáis ayuda, señores?",
+          "options": [],
+          "correct_answer": "¿Ustedes necesitan ayuda, señores?",
+          "explanation": "Ustedes takes the same form as ellos: necesitan."
+        },
+        {
+          "type": "correction",
+          "question": "¿Tú va a la piscina con Iker?",
+          "options": [],
+          "correct_answer": "¿Tú vas a la piscina con Iker?",
+          "explanation": "The tú form of ir is vas."
+        },
+        {
+          "type": "translation",
+          "question": "My children eat a lot of fruit.",
+          "options": [],
+          "correct_answer": "Mis hijos comen mucha fruta.",
+          "explanation": "For ellos, verbs in -er end in -en."
+        },
+        {
+          "type": "translation",
+          "question": "I put milk in the coffee.",
+          "options": [],
+          "correct_answer": "Pongo leche en el café.",
+          "explanation": "Poner has -go in the yo form: pongo."
+        },
+        {
+          "type": "translation",
+          "question": "We buy the bread here.",
+          "options": [],
+          "correct_answer": "Compramos el pan aquí.",
+          "explanation": "The ending -amos already says 'we'."
+        },
+        {
+          "type": "translation",
+          "question": "Do you speak German, Adrián?",
+          "options": [],
+          "correct_answer": "¿Hablas alemán, Adrián?",
+          "explanation": "Spanish has no word for 'do' in questions."
+        },
+        {
+          "type": "translation",
+          "question": "My neighbour plays the piano.",
+          "options": [],
+          "correct_answer": "Mi vecina toca el piano.",
+          "explanation": "To play an instrument is tocar. A man is mi vecino."
+        },
+        {
+          "type": "translation",
+          "question": "You live very near. (to two friends)",
+          "options": [],
+          "correct_answer": "Vivís muy cerca.",
+          "explanation": "For vosotros, verbs in -ir end in -ís."
+        },
+        {
+          "type": "translation",
+          "question": "I go out with my friends on Saturdays.",
+          "options": [],
+          "correct_answer": "Salgo con mis amigos los sábados.",
+          "explanation": "Salir has -go in the yo form: salgo."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_6",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿___ música escuchas en casa?",
+          "options": [
+            "A) Quién",
+            "B) Qué",
+            "C) Cómo",
+            "D) Cuál"
+          ],
+          "correct_answer": "B",
+          "explanation": "Before a noun, 'what' is qué: qué música."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿De ___ color es tu coche? — Gris.",
+          "options": [
+            "A) cómo",
+            "B) qué",
+            "C) quién",
+            "D) cuál"
+          ],
+          "correct_answer": "B",
+          "explanation": "You ask for a colour with de qué color."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ son tus zapatos? — Los negros.",
+          "options": [
+            "A) Qué",
+            "B) Cuántos",
+            "C) Cuáles",
+            "D) Cuál"
+          ],
+          "correct_answer": "C",
+          "explanation": "You choose from several things, and zapatos is plural: cuáles."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ leche quieres en el café?",
+          "options": [
+            "A) Cuánto",
+            "B) Cuántos",
+            "C) Cuántas",
+            "D) Cuánta"
+          ],
+          "correct_answer": "D",
+          "explanation": "Leche is feminine singular: cuánta leche."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ son estas flores? — Para mi madre.",
+          "options": [
+            "A) Para quién",
+            "B) Quién para",
+            "C) Con quién",
+            "D) Quién"
+          ],
+          "correct_answer": "A",
+          "explanation": "The preposition stands before the question word: para quién."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ estás tan contenta, Silvia?",
+          "options": [
+            "A) Por qué",
+            "B) Qué por",
+            "C) Porque",
+            "D) Por cuál"
+          ],
+          "correct_answer": "A",
+          "explanation": "'Why' is por qué: two words, with an accent."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Cómo está tu padre?' Which answer is right?",
+          "options": [
+            "A) Tiene sesenta años.",
+            "B) Es mi padre.",
+            "C) Es alto.",
+            "D) Muy bien, gracias."
+          ],
+          "correct_answer": "D",
+          "explanation": "Cómo está asks about his health, not about what he is like."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You want to know the reason. What do you ask?",
+          "options": [
+            "A) ¿Con quién estudias español?",
+            "B) ¿Cuándo estudias español?",
+            "C) ¿Por qué estudias español?",
+            "D) ¿Dónde estudias español?"
+          ],
+          "correct_answer": "C",
+          "explanation": "Por qué asks for a reason: 'why'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ vienen tus primos? — El domingo.",
+          "options": [],
+          "correct_answer": "Cuándo",
+          "explanation": "The answer is a day, so you ask cuándo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ cuestan estas botas? — Ochenta euros.",
+          "options": [],
+          "correct_answer": "Cuánto",
+          "explanation": "With a verb, cuánto never changes: ¿cuánto cuestan?"
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿En ___ calle vives? — En la calle Mayor.",
+          "options": [],
+          "correct_answer": "qué",
+          "explanation": "Before a noun you use qué, and the preposition goes first."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ años tienes? — Veintidós.",
+          "options": [],
+          "correct_answer": "Cuántos",
+          "explanation": "Años is masculine plural: cuántos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ son tus compañeros de piso? — Lucas y Noa.",
+          "options": [],
+          "correct_answer": "Quiénes",
+          "explanation": "You ask about several people, so you need the plural quiénes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ se dice «window» en español? — Ventana.",
+          "options": [],
+          "correct_answer": "Cómo",
+          "explanation": "To ask for a translation you say ¿cómo se dice…?"
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Con ___ hablas por teléfono? — Con mi jefa.",
+          "options": [],
+          "correct_answer": "quién",
+          "explanation": "Quién is for people. Con stands before it."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ va este autobús? — Al aeropuerto. (to where, one word)",
+          "options": [],
+          "correct_answer": "Adónde",
+          "explanation": "With ir, 'where to' is adónde."
+        },
+        {
+          "type": "correction",
+          "question": "¿Que quieres para tu cumpleaños?",
+          "options": [],
+          "correct_answer": "¿Qué quieres para tu cumpleaños?",
+          "explanation": "Question words always have an accent."
+        },
+        {
+          "type": "correction",
+          "question": "¿Cuál hora es?",
+          "options": [],
+          "correct_answer": "¿Qué hora es?",
+          "explanation": "For the time you always ask qué hora."
+        },
+        {
+          "type": "correction",
+          "question": "¿Cuánto gente hay en la fiesta?",
+          "options": [],
+          "correct_answer": "¿Cuánta gente hay en la fiesta?",
+          "explanation": "Gente is feminine singular: cuánta gente."
+        },
+        {
+          "type": "correction",
+          "question": "¿Dónde es tu profesora? — Es de Escocia.",
+          "options": [],
+          "correct_answer": "¿De dónde es tu profesora? — Es de Escocia.",
+          "explanation": "The answer has de, so the question needs it too: de dónde."
+        },
+        {
+          "type": "correction",
+          "question": "¿Qué te llamas?",
+          "options": [],
+          "correct_answer": "¿Cómo te llamas?",
+          "explanation": "You ask for a name with cómo, not with qué."
+        },
+        {
+          "type": "correction",
+          "question": "¿Cómo haces los fines de semana?",
+          "options": [],
+          "correct_answer": "¿Qué haces los fines de semana?",
+          "explanation": "You ask about activities, so 'what' is qué."
+        },
+        {
+          "type": "correction",
+          "question": "¿A qué hora la clase termina?",
+          "options": [],
+          "correct_answer": "¿A qué hora termina la clase?",
+          "explanation": "In a question the verb comes before the subject."
+        },
+        {
+          "type": "translation",
+          "question": "What does this word mean?",
+          "options": [],
+          "correct_answer": "¿Qué significa esta palabra?",
+          "explanation": "Significar is 'to mean'. There is no word for 'does'."
+        },
+        {
+          "type": "translation",
+          "question": "When does the course start?",
+          "options": [],
+          "correct_answer": "¿Cuándo empieza el curso?",
+          "explanation": "The verb stands before the subject."
+        },
+        {
+          "type": "translation",
+          "question": "How many rooms does the flat have?",
+          "options": [],
+          "correct_answer": "¿Cuántas habitaciones tiene el piso?",
+          "explanation": "Habitaciones is feminine plural: cuántas."
+        },
+        {
+          "type": "translation",
+          "question": "Which is your coat, Teresa?",
+          "options": [],
+          "correct_answer": "¿Cuál es tu abrigo, Teresa?",
+          "explanation": "You choose one thing from several, so you use cuál with es."
+        },
+        {
+          "type": "translation",
+          "question": "Where do you buy the fruit? (to two friends)",
+          "options": [],
+          "correct_answer": "¿Dónde compráis la fruta?",
+          "explanation": "Two friends are vosotros: compráis."
+        },
+        {
+          "type": "translation",
+          "question": "Why are you in bed? (informal, one person)",
+          "options": [],
+          "correct_answer": "¿Por qué estás en la cama?",
+          "explanation": "Por qué has two words and an accent in a question."
+        },
+        {
+          "type": "translation",
+          "question": "What time do you leave work, Rubén?",
+          "options": [],
+          "correct_answer": "¿A qué hora sales del trabajo, Rubén?",
+          "explanation": "'What time' for an action is a qué hora."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_7",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Samuel no desayuna ___ antes del colegio.",
+          "options": [
+            "A) no",
+            "B) nada",
+            "C) ni",
+            "D) nadie"
+          ],
+          "correct_answer": "B",
+          "explanation": "No … nada means 'not … anything'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ contesta al teléfono en la oficina.",
+          "options": [
+            "A) No",
+            "B) Nada",
+            "C) Ni",
+            "D) Nadie"
+          ],
+          "correct_answer": "D",
+          "explanation": "Nadie is for people. At the start of the sentence it stands without no."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi hermana no conoce a ___ en esta ciudad.",
+          "options": [
+            "A) nadie",
+            "B) nunca",
+            "C) ni",
+            "D) nada"
+          ],
+          "correct_answer": "A",
+          "explanation": "For people you use nadie, here with a before it."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Olga no tiene coche ___ moto.",
+          "options": [
+            "A) nada",
+            "B) no",
+            "C) pero",
+            "D) ni"
+          ],
+          "correct_answer": "D",
+          "explanation": "After a negative verb, 'or' between two things is ni."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Con mis padres no voy ___ al teatro.",
+          "options": [
+            "A) nada",
+            "B) nadie",
+            "C) nunca",
+            "D) ni"
+          ],
+          "correct_answer": "C",
+          "explanation": "Nunca means 'never'. When it stands after the verb, you also put no before the verb."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En agosto mi jefe ___.",
+          "options": [
+            "A) no trabaja",
+            "B) no es trabaja",
+            "C) no trabajar",
+            "D) trabaja no"
+          ],
+          "correct_answer": "A",
+          "explanation": "No stands directly before the verb."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Eres de aquí?' You are from another city. Which answer is right?",
+          "options": [
+            "A) No, soy no de aquí.",
+            "B) No, soy de aquí.",
+            "C) No, no soy de aquí.",
+            "D) Nada, soy de aquí."
+          ],
+          "correct_answer": "C",
+          "explanation": "The first no answers the question, and the second makes the verb negative."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say that you never eat at work?",
+          "options": [
+            "A) No nunca como en el trabajo.",
+            "B) Nunca como en el trabajo.",
+            "C) Nunca no como en el trabajo.",
+            "D) Como no nunca en el trabajo."
+          ],
+          "correct_answer": "B",
+          "explanation": "Before the verb nunca stands alone, without no."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi abuela no come ___ en restaurantes. (never)",
+          "options": [],
+          "correct_answer": "nunca",
+          "explanation": "When nunca stands after the verb, you also put no before the verb."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta tarde no viene ___ a casa. (nobody)",
+          "options": [],
+          "correct_answer": "nadie",
+          "explanation": "No … nadie means 'nobody' or 'not anybody'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis vecinos no tienen televisión ___ internet. (or)",
+          "options": [],
+          "correct_answer": "ni",
+          "explanation": "In a negative sentence you join two things with ni."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Está muy oscuro y no veo ___. (anything)",
+          "options": [],
+          "correct_answer": "nada",
+          "explanation": "For things, 'not … anything' is no … nada."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ es fácil al principio. (nothing)",
+          "options": [],
+          "correct_answer": "Nada",
+          "explanation": "At the start of the sentence nada stands without no."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Te llamas Eva? — No, ___ me llamo Eva. (not)",
+          "options": [],
+          "correct_answer": "no",
+          "explanation": "The second no makes the verb negative. It stands before me."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi padre ___ llega tarde. (never)",
+          "options": [],
+          "correct_answer": "nunca",
+          "explanation": "Before the verb, nunca stands alone."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ somos hermanos, somos primos. (not)",
+          "options": [],
+          "correct_answer": "No",
+          "explanation": "No stands directly before the verb."
+        },
+        {
+          "type": "correction",
+          "question": "Bruno es no médico.",
+          "options": [],
+          "correct_answer": "Bruno no es médico.",
+          "explanation": "No always goes before the verb."
+        },
+        {
+          "type": "correction",
+          "question": "Nada no es gratis en este hotel.",
+          "options": [],
+          "correct_answer": "Nada es gratis en este hotel.",
+          "explanation": "When nada stands before the verb, you don't add no."
+        },
+        {
+          "type": "correction",
+          "question": "Hoy no trabaja alguien en la tienda.",
+          "options": [],
+          "correct_answer": "Hoy no trabaja nadie en la tienda.",
+          "explanation": "In a negative sentence alguien becomes nadie."
+        },
+        {
+          "type": "correction",
+          "question": "Esta noche no ceno algo.",
+          "options": [],
+          "correct_answer": "Esta noche no ceno nada.",
+          "explanation": "In a negative sentence algo becomes nada."
+        },
+        {
+          "type": "correction",
+          "question": "Mis amigos van nunca al teatro.",
+          "options": [],
+          "correct_answer": "Mis amigos no van nunca al teatro.",
+          "explanation": "When nunca stands after the verb, you need no before the verb."
+        },
+        {
+          "type": "correction",
+          "question": "¿Por qué vienes no con nosotros?",
+          "options": [],
+          "correct_answer": "¿Por qué no vienes con nosotros?",
+          "explanation": "No stands before the verb in questions, too."
+        },
+        {
+          "type": "correction",
+          "question": "Nadie no quiere el último trozo de tarta.",
+          "options": [],
+          "correct_answer": "Nadie quiere el último trozo de tarta.",
+          "explanation": "Before the verb nadie is enough; no would be wrong."
+        },
+        {
+          "type": "translation",
+          "question": "I don't have time today.",
+          "options": [],
+          "correct_answer": "Hoy no tengo tiempo.",
+          "explanation": "No goes before the verb. Spanish has no word for 'don't'. No tengo tiempo hoy is also right."
+        },
+        {
+          "type": "translation",
+          "question": "Nobody speaks Chinese here.",
+          "options": [],
+          "correct_answer": "Aquí nadie habla chino.",
+          "explanation": "When nadie stands before the verb, you don't add no. Nadie habla chino aquí is also right."
+        },
+        {
+          "type": "translation",
+          "question": "My brother never cooks.",
+          "options": [],
+          "correct_answer": "Mi hermano nunca cocina.",
+          "explanation": "Mi hermano no cocina nunca means the same."
+        },
+        {
+          "type": "translation",
+          "question": "I don't know anybody at this party.",
+          "options": [],
+          "correct_answer": "No conozco a nadie en esta fiesta.",
+          "explanation": "For people you need a: conocer a alguien, no conocer a nadie."
+        },
+        {
+          "type": "translation",
+          "question": "The bar doesn't have beer or wine.",
+          "options": [],
+          "correct_answer": "El bar no tiene cerveza ni vino.",
+          "explanation": "'Or' after a negative verb is ni."
+        },
+        {
+          "type": "translation",
+          "question": "We don't understand anything.",
+          "options": [],
+          "correct_answer": "No entendemos nada.",
+          "explanation": "No … nada: Spanish uses two negative words."
+        },
+        {
+          "type": "translation",
+          "question": "Aren't you hungry, Celia?",
+          "options": [],
+          "correct_answer": "¿No tienes hambre, Celia?",
+          "explanation": "No stands before the verb in a question as well."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_8",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "En el teatro hay ___ sillas.",
+          "options": [
+            "A) cinco cientas",
+            "B) cincocientas",
+            "C) quinientas",
+            "D) quinientos"
+          ],
+          "correct_answer": "C",
+          "explanation": "500 is irregular: quinientos. Before a feminine noun it is quinientas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Son ___ tres en punto.",
+          "options": [
+            "A) las",
+            "B) los",
+            "C) el",
+            "D) la"
+          ],
+          "correct_answer": "A",
+          "explanation": "The hours are feminine plural: las tres. Only one o'clock is la una."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En esta clase hay ___ alumnos.",
+          "options": [
+            "A) veintiuna",
+            "B) veintiún",
+            "C) veinte y un",
+            "D) veintiuno"
+          ],
+          "correct_answer": "B",
+          "explanation": "Before a masculine noun veintiuno becomes veintiún."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El concierto es ___ martes por la noche.",
+          "options": [
+            "A) a",
+            "B) el",
+            "C) en",
+            "D) al"
+          ],
+          "correct_answer": "B",
+          "explanation": "Days take el and never en."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vivo en el número ___ veinte de esta calle.",
+          "options": [
+            "A) cientos",
+            "B) cien",
+            "C) cien y",
+            "D) ciento"
+          ],
+          "correct_answer": "D",
+          "explanation": "100 alone is cien, but 101 to 199 have ciento."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "La oficina abre ___ ocho a tres.",
+          "options": [
+            "A) por",
+            "B) en",
+            "C) con",
+            "D) de"
+          ],
+          "correct_answer": "D",
+          "explanation": "From … to with hours is de … a."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 67?",
+          "options": [
+            "A) seis y siete",
+            "B) setenta y seis",
+            "C) sesenta y siete",
+            "D) sesenta siete"
+          ],
+          "correct_answer": "C",
+          "explanation": "From 31 to 99 you put y between the two numbers."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "The train leaves at 14:15. What do you tell a friend?",
+          "options": [
+            "A) Sale a las dos y cuarto.",
+            "B) Sale a las tres menos cuarto.",
+            "C) Sale a las dos y media.",
+            "D) Sale en las dos y cuarto."
+          ],
+          "correct_answer": "A",
+          "explanation": "Quarter past is y cuarto, and the hour takes a las."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Una semana tiene ___ días. (number in words)",
+          "options": [],
+          "correct_answer": "siete",
+          "explanation": "A week has seven days."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El billete de tren cuesta ___ euros. (12)",
+          "options": [],
+          "correct_answer": "doce",
+          "explanation": "12 is doce, one word."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi oficina está en la ___ planta. (2nd)",
+          "options": [],
+          "correct_answer": "segunda",
+          "explanation": "Planta is feminine, so 'second' is segunda."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi hija tiene clase a las nueve y ___. (it starts at 9:30)",
+          "options": [],
+          "correct_answer": "media",
+          "explanation": "Half past is y media."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Trabajo ___ la mañana y estudio por la tarde. (preposition)",
+          "options": [],
+          "correct_answer": "por",
+          "explanation": "Without an hour, 'in the morning' is por la mañana."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este ordenador cuesta ___ euros. (900)",
+          "options": [],
+          "correct_answer": "novecientos",
+          "explanation": "900 is irregular: novecientos, not nuevecientos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En mi familia somos ___ personas. (6)",
+          "options": [],
+          "correct_answer": "seis",
+          "explanation": "Seis has only one form for men and women."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El martes ___ tengo médico. (14)",
+          "options": [],
+          "correct_answer": "catorce",
+          "explanation": "14 is catorce, one word."
+        },
+        {
+          "type": "correction",
+          "question": "Son las ocho menos veinte. (it is 8:20)",
+          "options": [],
+          "correct_answer": "Son las ocho y veinte.",
+          "explanation": "After the hour you add the minutes with y."
+        },
+        {
+          "type": "correction",
+          "question": "Es las doce y estoy en la cama.",
+          "options": [],
+          "correct_answer": "Son las doce y estoy en la cama.",
+          "explanation": "Only one o'clock takes es. All other hours take son."
+        },
+        {
+          "type": "correction",
+          "question": "En el hotel hay ciento y cincuenta habitaciones.",
+          "options": [],
+          "correct_answer": "En el hotel hay ciento cincuenta habitaciones.",
+          "explanation": "Y stands only between tens and units, never after ciento."
+        },
+        {
+          "type": "correction",
+          "question": "Los domingos comemos en las dos y media.",
+          "options": [],
+          "correct_answer": "Los domingos comemos a las dos y media.",
+          "explanation": "'At' with an hour is a."
+        },
+        {
+          "type": "correction",
+          "question": "Septiembre es el nueve mes del año.",
+          "options": [],
+          "correct_answer": "Septiembre es el noveno mes del año.",
+          "explanation": "You need the ordinal number, 'ninth': noveno."
+        },
+        {
+          "type": "correction",
+          "question": "La clase de yoga es las jueves.",
+          "options": [],
+          "correct_answer": "La clase de yoga es los jueves.",
+          "explanation": "Days of the week are masculine: los jueves."
+        },
+        {
+          "type": "correction",
+          "question": "Es el primero coche de mi hija.",
+          "options": [],
+          "correct_answer": "Es el primer coche de mi hija.",
+          "explanation": "Before a masculine singular noun primero becomes primer."
+        },
+        {
+          "type": "translation",
+          "question": "It's quarter to nine.",
+          "options": [],
+          "correct_answer": "Son las nueve menos cuarto.",
+          "explanation": "'To' is menos: nine minus a quarter."
+        },
+        {
+          "type": "translation",
+          "question": "The museum closes at eight in the evening.",
+          "options": [],
+          "correct_answer": "El museo cierra a las ocho de la tarde.",
+          "explanation": "With an hour, 'in the evening' is de la tarde."
+        },
+        {
+          "type": "translation",
+          "question": "The flat costs six hundred euros a month.",
+          "options": [],
+          "correct_answer": "El piso cuesta seiscientos euros al mes.",
+          "explanation": "'A month' is al mes with prices."
+        },
+        {
+          "type": "translation",
+          "question": "Christmas is on the twenty-fifth of December.",
+          "options": [],
+          "correct_answer": "La Navidad es el veinticinco de diciembre.",
+          "explanation": "For dates you use el and a normal number."
+        },
+        {
+          "type": "translation",
+          "question": "I have a meeting at half past twelve.",
+          "options": [],
+          "correct_answer": "Tengo una reunión a las doce y media.",
+          "explanation": "'At' with an hour is a las."
+        },
+        {
+          "type": "translation",
+          "question": "On Tuesday mornings I go to the gym.",
+          "options": [],
+          "correct_answer": "Los martes por la mañana voy al gimnasio.",
+          "explanation": "'On Tuesdays' is los martes, without en."
+        },
+        {
+          "type": "translation",
+          "question": "I have thirty-one days of holiday.",
+          "options": [],
+          "correct_answer": "Tengo treinta y un días de vacaciones.",
+          "explanation": "Before a masculine noun uno becomes un: treinta y un días."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_9",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿Es esta ___ mesa, chicos?",
+          "options": [
+            "A) vuestro",
+            "B) vuestra",
+            "C) vuestras",
+            "D) vuestros"
+          ],
+          "correct_answer": "B",
+          "explanation": "Mesa is feminine singular: vuestra."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Bruno trabaja con ___ padre.",
+          "options": [
+            "A) él",
+            "B) suyo",
+            "C) su",
+            "D) sus"
+          ],
+          "correct_answer": "C",
+          "explanation": "One father, so you need the singular su."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ vecinos tienen un perro enorme.",
+          "options": [
+            "A) Nosotros",
+            "B) Nuestras",
+            "C) Nuestros",
+            "D) Nuestro"
+          ],
+          "correct_answer": "C",
+          "explanation": "Vecinos is masculine plural: nuestros."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Es la oficina ___ director.",
+          "options": [
+            "A) de la",
+            "B) de el",
+            "C) al",
+            "D) del"
+          ],
+          "correct_answer": "D",
+          "explanation": "'The director's' is del director: de + el becomes del."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Señores Molina, ¿son estas ___ llaves?",
+          "options": [
+            "A) su",
+            "B) sus",
+            "C) vuestras",
+            "D) tus"
+          ],
+          "correct_answer": "B",
+          "explanation": "Formal 'your' with a plural noun is sus."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Dónde vive ___ hermano, Samuel?",
+          "options": [
+            "A) tu",
+            "B) te",
+            "C) tus",
+            "D) tú"
+          ],
+          "correct_answer": "A",
+          "explanation": "'Your' is tu without an accent. Tú means 'you'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Es la hija de mi hermana.' Who is she?",
+          "options": [
+            "A) mi sobrina",
+            "B) mi abuela",
+            "C) mi prima",
+            "D) mi tía"
+          ],
+          "correct_answer": "A",
+          "explanation": "The daughter of your sister is your niece: la sobrina."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 'my parents' house'?",
+          "options": [
+            "A) la casa de mi padres",
+            "B) mi casa de padres",
+            "C) mis padres casa",
+            "D) la casa de mis padres"
+          ],
+          "correct_answer": "D",
+          "explanation": "Spanish has no 's. You say 'the house of my parents'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿A qué hora sale ___ avión, Silvia? (your)",
+          "options": [],
+          "correct_answer": "tu",
+          "explanation": "You speak to one friend about one thing: tu."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ hija tiene tres años. (our)",
+          "options": [],
+          "correct_answer": "Nuestra",
+          "explanation": "Hija is feminine singular, so 'our' is nuestra."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Cómo se llaman ___ hijos, Pilar y Gonzalo? (your)",
+          "options": [],
+          "correct_answer": "vuestros",
+          "explanation": "Two friends and a masculine plural noun: vuestros."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ móvil no funciona. (my)",
+          "options": [],
+          "correct_answer": "Mi",
+          "explanation": "One thing: mi, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Celia y Marcos buscan a ___ perro. (their)",
+          "options": [],
+          "correct_answer": "su",
+          "explanation": "'Their' with one thing or animal is su, also for two owners."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este es el coche ___ mis tíos. (my uncle and aunt's)",
+          "options": [],
+          "correct_answer": "de",
+          "explanation": "The owner comes after de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Doctor, ¿dónde está ___ clínica? (your, formal)",
+          "options": [],
+          "correct_answer": "su",
+          "explanation": "Formal 'your' is su."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Voy al cine con ___ primos. (my)",
+          "options": [],
+          "correct_answer": "mis",
+          "explanation": "Primos is plural, so you need mis."
+        },
+        {
+          "type": "correction",
+          "question": "Nuestro profesora es de Sevilla.",
+          "options": [],
+          "correct_answer": "Nuestra profesora es de Sevilla.",
+          "explanation": "Nuestro agrees with the noun: profesora is feminine."
+        },
+        {
+          "type": "correction",
+          "question": "Mis hermanos hablan con su amigos por internet.",
+          "options": [],
+          "correct_answer": "Mis hermanos hablan con sus amigos por internet.",
+          "explanation": "Amigos is plural, so 'their' is sus."
+        },
+        {
+          "type": "correction",
+          "question": "Este es el ordenador de el señor Rey.",
+          "options": [],
+          "correct_answer": "Este es el ordenador del señor Rey.",
+          "explanation": "De + el becomes del, also before señor."
+        },
+        {
+          "type": "correction",
+          "question": "Señor Cruz, aquí está tu maleta.",
+          "options": [],
+          "correct_answer": "Señor Cruz, aquí está su maleta.",
+          "explanation": "You speak politely to Mr Cruz, so 'your' is su."
+        },
+        {
+          "type": "correction",
+          "question": "Mis familia es muy grande.",
+          "options": [],
+          "correct_answer": "Mi familia es muy grande.",
+          "explanation": "Familia is one group, so it is singular in Spanish: mi familia."
+        },
+        {
+          "type": "correction",
+          "question": "El Ana gato es muy gordo.",
+          "options": [],
+          "correct_answer": "El gato de Ana es muy gordo.",
+          "explanation": "The thing comes first and the owner after de."
+        },
+        {
+          "type": "correction",
+          "question": "Niñas, ¿dónde está tu madre?",
+          "options": [],
+          "correct_answer": "Niñas, ¿dónde está vuestra madre?",
+          "explanation": "You speak to several girls: vuestra. Tu is for one person."
+        },
+        {
+          "type": "translation",
+          "question": "My sister's boyfriend is a cook.",
+          "options": [],
+          "correct_answer": "El novio de mi hermana es cocinero.",
+          "explanation": "The owner comes after de: el novio de mi hermana."
+        },
+        {
+          "type": "translation",
+          "question": "Our cat is very old.",
+          "options": [],
+          "correct_answer": "Nuestro gato es muy viejo.",
+          "explanation": "Gato is masculine singular: nuestro."
+        },
+        {
+          "type": "translation",
+          "question": "I don't know her parents.",
+          "options": [],
+          "correct_answer": "No conozco a sus padres.",
+          "explanation": "'Her' with a plural noun is sus."
+        },
+        {
+          "type": "translation",
+          "question": "His room is very small.",
+          "options": [],
+          "correct_answer": "Su habitación es muy pequeña.",
+          "explanation": "Su means his, her, its, their and formal 'your'."
+        },
+        {
+          "type": "translation",
+          "question": "Where is your car? (to two friends)",
+          "options": [],
+          "correct_answer": "¿Dónde está vuestro coche?",
+          "explanation": "Two friends and one car: vuestro coche."
+        },
+        {
+          "type": "translation",
+          "question": "The children's toys are in the garden.",
+          "options": [],
+          "correct_answer": "Los juguetes de los niños están en el jardín.",
+          "explanation": "Two articles: los juguetes de los niños."
+        },
+        {
+          "type": "translation",
+          "question": "Your brothers are very funny, Noa.",
+          "options": [],
+          "correct_answer": "Tus hermanos son muy divertidos, Noa.",
+          "explanation": "One friend, several brothers: tus."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_10",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "___ días trabajo en casa.",
+          "options": [
+            "A) Estas",
+            "B) Estes",
+            "C) Estos",
+            "D) Este"
+          ],
+          "correct_answer": "C",
+          "explanation": "Días is masculine plural, so 'these' is estos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi coche no es este, es ___ de allí.",
+          "options": [
+            "A) aquellos",
+            "B) aquella",
+            "C) aquello",
+            "D) aquel"
+          ],
+          "correct_answer": "D",
+          "explanation": "Coche is masculine singular, and allí tells you that it is far away: aquel."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Quiénes son ___ señoras de ahí?",
+          "options": [
+            "A) esa",
+            "B) esas",
+            "C) esos",
+            "D) eso"
+          ],
+          "correct_answer": "B",
+          "explanation": "Señoras is feminine plural, and ahí goes with ese, esa, esos, esas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Cómo se dice ___ en español?",
+          "options": [
+            "A) esto",
+            "B) este",
+            "C) estos",
+            "D) esta"
+          ],
+          "correct_answer": "A",
+          "explanation": "You show a thing without its name, so you use the neutral esto."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ montañas de allí están en Francia.",
+          "options": [
+            "A) Aquellas",
+            "B) Aquella",
+            "C) Aquellos",
+            "D) Aquello"
+          ],
+          "correct_answer": "A",
+          "explanation": "Montañas is feminine plural, and they are far away: aquellas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En ___ hotel hay una piscina muy grande.",
+          "options": [
+            "A) estos",
+            "B) este",
+            "C) esto",
+            "D) esta"
+          ],
+          "correct_answer": "B",
+          "explanation": "Hotel is masculine singular: este. Esto never stands before a noun."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Olga has a blue pen in her hand. You want it. What do you say to her?",
+          "options": [
+            "A) Quiero este bolígrafo, por favor.",
+            "B) Quiero esa bolígrafo, por favor.",
+            "C) Quiero eso bolígrafo, por favor.",
+            "D) Quiero ese bolígrafo, por favor."
+          ],
+          "correct_answer": "D",
+          "explanation": "The pen is near Olga, not near you: ese. Bolígrafo is masculine."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You have a photo in your hand and show it to a friend. What do you say?",
+          "options": [
+            "A) Este es mi familia.",
+            "B) Estos es mi familia.",
+            "C) Esta es mi familia.",
+            "D) Aquella es mi familia."
+          ],
+          "correct_answer": "C",
+          "explanation": "The photo is in your hand, so it is near, and familia is feminine singular."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ galletas de aquí son muy buenas. (near me)",
+          "options": [],
+          "correct_answer": "Estas",
+          "explanation": "Galletas is feminine plural, and aquí goes with estas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Quiero ___ plátanos de ahí, por favor. (not so near)",
+          "options": [],
+          "correct_answer": "esos",
+          "explanation": "Plátanos is masculine plural, and ahí goes with esos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Quién vive en ___ casa blanca de allí? (far away)",
+          "options": [],
+          "correct_answer": "aquella",
+          "explanation": "Casa is feminine singular, and allí goes with aquella."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En ___ barrio hay muchos bares. (this)",
+          "options": [],
+          "correct_answer": "este",
+          "explanation": "Barrio is masculine singular: este."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué es ___ de allí? — Es un castillo. (far away; you don't know what it is)",
+          "options": [],
+          "correct_answer": "aquello",
+          "explanation": "For something that you can't name, you use the neutral form: aquello."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ semana no tengo clase. (this)",
+          "options": [],
+          "correct_answer": "Esta",
+          "explanation": "Semana is feminine singular: esta."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mira, ___ son mis padres. (these)",
+          "options": [],
+          "correct_answer": "estos",
+          "explanation": "You introduce people with este, esta, estos, estas. Padres is masculine plural."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ coche de ahí es de mi jefe. (not so near)",
+          "options": [],
+          "correct_answer": "Ese",
+          "explanation": "Coche is masculine singular, and ahí goes with ese."
+        },
+        {
+          "type": "correction",
+          "question": "Esta problema es difícil.",
+          "options": [],
+          "correct_answer": "Este problema es difícil.",
+          "explanation": "Problema ends in -a, but it is masculine: este problema."
+        },
+        {
+          "type": "correction",
+          "question": "¿Quieres esto manzana de aquí?",
+          "options": [],
+          "correct_answer": "¿Quieres esta manzana de aquí?",
+          "explanation": "Esto never stands before a noun. Manzana is feminine: esta."
+        },
+        {
+          "type": "correction",
+          "question": "Aquel mujer de allí es mi profesora.",
+          "options": [],
+          "correct_answer": "Aquella mujer de allí es mi profesora.",
+          "explanation": "Mujer is feminine: aquella."
+        },
+        {
+          "type": "correction",
+          "question": "Mira, este son mis hermanas.",
+          "options": [],
+          "correct_answer": "Mira, estas son mis hermanas.",
+          "explanation": "Hermanas is feminine plural, so you introduce them with estas."
+        },
+        {
+          "type": "correction",
+          "question": "Eso libros de ahí son de la biblioteca.",
+          "options": [],
+          "correct_answer": "Esos libros de ahí son de la biblioteca.",
+          "explanation": "Eso never stands before a noun. Libros is masculine plural: esos."
+        },
+        {
+          "type": "correction",
+          "question": "¿Qué es este? — Es una fruta de Canarias. (you don't know what the thing is)",
+          "options": [],
+          "correct_answer": "¿Qué es esto? — Es una fruta de Canarias.",
+          "explanation": "With ¿qué es…? you use the neutral form esto."
+        },
+        {
+          "type": "correction",
+          "question": "La llave de este habitación está en la puerta.",
+          "options": [],
+          "correct_answer": "La llave de esta habitación está en la puerta.",
+          "explanation": "Habitación is feminine: esta habitación."
+        },
+        {
+          "type": "translation",
+          "question": "This coffee is cold.",
+          "options": [],
+          "correct_answer": "Este café está frío.",
+          "explanation": "Café is masculine singular: este."
+        },
+        {
+          "type": "translation",
+          "question": "Those children over there, far away, are my cousins.",
+          "options": [],
+          "correct_answer": "Aquellos niños de allí son mis primos.",
+          "explanation": "Far away is aquel, aquella, aquellos, aquellas."
+        },
+        {
+          "type": "translation",
+          "question": "These trousers are very expensive.",
+          "options": [],
+          "correct_answer": "Estos pantalones son muy caros.",
+          "explanation": "Pantalones is masculine plural: estos."
+        },
+        {
+          "type": "translation",
+          "question": "I don't understand this.",
+          "options": [],
+          "correct_answer": "No entiendo esto.",
+          "explanation": "No noun follows and you mean the whole thing, so it is esto."
+        },
+        {
+          "type": "translation",
+          "question": "That lady is my neighbour. (not so near)",
+          "options": [],
+          "correct_answer": "Esa señora es mi vecina.",
+          "explanation": "Señora is feminine singular: esa."
+        },
+        {
+          "type": "translation",
+          "question": "This is my girlfriend, Silvia.",
+          "options": [],
+          "correct_answer": "Esta es mi novia, Silvia.",
+          "explanation": "You introduce a woman with esta es."
+        },
+        {
+          "type": "translation",
+          "question": "We live in that street. (not so near)",
+          "options": [],
+          "correct_answer": "Vivimos en esa calle.",
+          "explanation": "Calle is feminine: esa calle."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_11",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "En el salón ___ una mesa y seis sillas.",
+          "options": [
+            "A) están",
+            "B) está",
+            "C) son",
+            "D) hay"
+          ],
+          "correct_answer": "D",
+          "explanation": "With un, una and numbers you use hay, for one thing or many."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Tus compañeros ___ en el bar.",
+          "options": [
+            "A) está",
+            "B) hay",
+            "C) están",
+            "D) son"
+          ],
+          "correct_answer": "C",
+          "explanation": "You know who they are and say where they are: están."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Cuántos cines ___ en tu ciudad?",
+          "options": [
+            "A) está",
+            "B) están",
+            "C) hay",
+            "D) son"
+          ],
+          "correct_answer": "C",
+          "explanation": "You ask how many exist, so you use hay."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El aeropuerto ___ muy lejos del centro.",
+          "options": [
+            "A) están",
+            "B) está",
+            "C) es",
+            "D) hay"
+          ],
+          "correct_answer": "B",
+          "explanation": "The noun has el: you talk about a known place, so you use está."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En este hotel no ___ ascensor.",
+          "options": [
+            "A) es",
+            "B) hay",
+            "C) están",
+            "D) está"
+          ],
+          "correct_answer": "B",
+          "explanation": "You say that the thing doesn't exist here: no hay, without an article."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ mucha gente en la calle hoy.",
+          "options": [
+            "A) Son",
+            "B) Están",
+            "C) Está",
+            "D) Hay"
+          ],
+          "correct_answer": "D",
+          "explanation": "With mucho, mucha, muchos and muchas you use hay."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You look for your brother Hugo in the house. What do you ask?",
+          "options": [
+            "A) ¿Dónde está Hugo?",
+            "B) ¿Dónde es Hugo?",
+            "C) ¿Dónde hay Hugo?",
+            "D) ¿Hay Hugo aquí?"
+          ],
+          "correct_answer": "A",
+          "explanation": "A name is one known person, so you ask with está."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How can this sentence go on? 'En mi barrio hay…'",
+          "options": [
+            "A) una biblioteca nueva.",
+            "B) mi biblioteca.",
+            "C) el biblioteca nuevo.",
+            "D) la biblioteca nueva."
+          ],
+          "correct_answer": "A",
+          "explanation": "After hay you never use el, la or mi. You use un, una, a number or no article."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Dónde ___ los niños? (hay / está / están)",
+          "options": [],
+          "correct_answer": "están",
+          "explanation": "Los niños has the article and is plural: están."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En esta página ___ un error. (hay / está / están)",
+          "options": [],
+          "correct_answer": "hay",
+          "explanation": "Un error is something new in the conversation: hay."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tu chaqueta ___ en la silla. (hay / está / están)",
+          "options": [],
+          "correct_answer": "está",
+          "explanation": "Tu chaqueta is one known thing, and you say where it is."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy ___ dos exámenes. (hay / está / están)",
+          "options": [],
+          "correct_answer": "hay",
+          "explanation": "With a number you use hay."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis padres no ___ en casa. (hay / está / están)",
+          "options": [],
+          "correct_answer": "están",
+          "explanation": "You know who they are, and they are two: están."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué ___ en esta caja? (hay / está / están)",
+          "options": [],
+          "correct_answer": "hay",
+          "explanation": "You ask what exists in the box: hay."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El restaurante ___ en la plaza. (hay / está / están)",
+          "options": [],
+          "correct_answer": "está",
+          "explanation": "With el you talk about a known place: está."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los vasos ___ al lado de los platos. (hay / está / están)",
+          "options": [],
+          "correct_answer": "están",
+          "explanation": "Los vasos is plural and has the article: están."
+        },
+        {
+          "type": "correction",
+          "question": "En la nevera están tres huevos.",
+          "options": [],
+          "correct_answer": "En la nevera hay tres huevos.",
+          "explanation": "With a number and no article you use hay."
+        },
+        {
+          "type": "correction",
+          "question": "¿Hay Pilar en la oficina?",
+          "options": [],
+          "correct_answer": "¿Está Pilar en la oficina?",
+          "explanation": "Pilar is one known person, so you ask with está."
+        },
+        {
+          "type": "correction",
+          "question": "En el parque son muchos niños.",
+          "options": [],
+          "correct_answer": "En el parque hay muchos niños.",
+          "explanation": "'There are' is hay. Son never means 'there are'."
+        },
+        {
+          "type": "correction",
+          "question": "Los regalos hay en el armario.",
+          "options": [],
+          "correct_answer": "Los regalos están en el armario.",
+          "explanation": "You say where the presents are, and they have the article los: están."
+        },
+        {
+          "type": "correction",
+          "question": "¿Está un médico en el tren?",
+          "options": [],
+          "correct_answer": "¿Hay un médico en el tren?",
+          "explanation": "You don't know if there is one, so you ask with hay un…"
+        },
+        {
+          "type": "correction",
+          "question": "En el baño no están toallas.",
+          "options": [],
+          "correct_answer": "En el baño no hay toallas.",
+          "explanation": "Toallas has no article: you say that there aren't any, no hay."
+        },
+        {
+          "type": "correction",
+          "question": "El jardín es detrás del hotel.",
+          "options": [],
+          "correct_answer": "El jardín está detrás del hotel.",
+          "explanation": "The place of a thing takes estar."
+        },
+        {
+          "type": "translation",
+          "question": "There's a French restaurant in this street.",
+          "options": [],
+          "correct_answer": "En esta calle hay un restaurante francés.",
+          "explanation": "'There is a' is hay un. Hay un restaurante francés en esta calle is also right."
+        },
+        {
+          "type": "translation",
+          "question": "My bike is in the garage.",
+          "options": [],
+          "correct_answer": "Mi bici está en el garaje.",
+          "explanation": "Mi bici is one known thing: está."
+        },
+        {
+          "type": "translation",
+          "question": "How many eggs are there?",
+          "options": [],
+          "correct_answer": "¿Cuántos huevos hay?",
+          "explanation": "With cuántos you ask how many exist: hay."
+        },
+        {
+          "type": "translation",
+          "question": "There's a lot of noise here.",
+          "options": [],
+          "correct_answer": "Aquí hay mucho ruido.",
+          "explanation": "With mucho you use hay. Hay mucho ruido aquí is also right."
+        },
+        {
+          "type": "translation",
+          "question": "Where are the scissors?",
+          "options": [],
+          "correct_answer": "¿Dónde están las tijeras?",
+          "explanation": "Las tijeras is plural in Spanish too: están."
+        },
+        {
+          "type": "translation",
+          "question": "There's no milk for the coffee.",
+          "options": [],
+          "correct_answer": "No hay leche para el café.",
+          "explanation": "'There is no' is no hay, without an article."
+        },
+        {
+          "type": "translation",
+          "question": "Your shoes are under the bed. (informal, one person)",
+          "options": [],
+          "correct_answer": "Tus zapatos están debajo de la cama.",
+          "explanation": "Tus zapatos are known things, and plural: están."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_12",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Busca en el bolso: las llaves están ___.",
+          "options": [
+            "A) dentro",
+            "B) detrás",
+            "C) enfrente",
+            "D) encima"
+          ],
+          "correct_answer": "A",
+          "explanation": "En el bolso means in the bag, so the keys are inside: dentro."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En invierno llevo una camiseta ___ del jersey.",
+          "options": [
+            "A) encima",
+            "B) detrás",
+            "C) lejos",
+            "D) debajo"
+          ],
+          "correct_answer": "D",
+          "explanation": "First you put on the T-shirt and then the jumper, so it is under it: debajo de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El bar está al ___ del cine.",
+          "options": [
+            "A) lado",
+            "B) enfrente",
+            "C) derecha",
+            "D) cerca"
+          ],
+          "correct_answer": "A",
+          "explanation": "Only lado goes with al: al lado de. You say a la derecha, cerca and enfrente."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "La estación está ___ dos kilómetros de mi casa.",
+          "options": [
+            "A) con",
+            "B) a",
+            "C) en",
+            "D) de"
+          ],
+          "correct_answer": "B",
+          "explanation": "With a distance you use a: está a dos kilómetros."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "La cocina está al final, ___ izquierda.",
+          "options": [
+            "A) a",
+            "B) al",
+            "C) a la",
+            "D) en la"
+          ],
+          "correct_answer": "C",
+          "explanation": "'On the left' is a la izquierda."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No veo nada: Samuel está ___ de mí.",
+          "options": [
+            "A) dentro",
+            "B) delante",
+            "C) entre",
+            "D) detrás"
+          ],
+          "correct_answer": "B",
+          "explanation": "You can't see because Samuel is in front of you: delante de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A bank has number 10 and a bar has number 12 in the same street. Where is the bar?",
+          "options": [
+            "A) Dentro del banco",
+            "B) Lejos del banco",
+            "C) Debajo del banco",
+            "D) Al lado del banco"
+          ],
+          "correct_answer": "D",
+          "explanation": "Numbers 10 and 12 are next to each other: al lado de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Your flat is two minutes from the beach. What do you say?",
+          "options": [
+            "A) Vivo lejos de la playa.",
+            "B) Vivo cerca a la playa.",
+            "C) Vivo cerca de la playa.",
+            "D) Vivo cerca la playa."
+          ],
+          "correct_answer": "C",
+          "explanation": "Two minutes is near, and cerca needs de before a noun."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los zapatos están ___ de la mesa, en el suelo. (under)",
+          "options": [],
+          "correct_answer": "debajo",
+          "explanation": "Under a thing is debajo de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El parque está ___ del colegio, no delante. (behind)",
+          "options": [],
+          "correct_answer": "detrás",
+          "explanation": "The opposite of delante de is detrás de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El supermercado está ___ del banco. (opposite)",
+          "options": [],
+          "correct_answer": "enfrente",
+          "explanation": "On the other side of the street is enfrente de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hay una chica ___ del coche. (inside)",
+          "options": [],
+          "correct_answer": "dentro",
+          "explanation": "Inside a thing is dentro de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La panadería está a la ___ del cine. (left)",
+          "options": [],
+          "correct_answer": "izquierda",
+          "explanation": "The left side is la izquierda: a la izquierda de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El colegio está ___ de casa: a cinco minutos. (near)",
+          "options": [],
+          "correct_answer": "cerca",
+          "explanation": "Near a place is cerca de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi hermana estudia ___ Salamanca. (preposition)",
+          "options": [],
+          "correct_answer": "en",
+          "explanation": "A city where something happens takes en."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hay un taxi delante ___ hotel. (of the)",
+          "options": [],
+          "correct_answer": "del",
+          "explanation": "Delante de + el hotel becomes delante del hotel."
+        },
+        {
+          "type": "correction",
+          "question": "Mi casa está cerca del estación.",
+          "options": [],
+          "correct_answer": "Mi casa está cerca de la estación.",
+          "explanation": "Estación is feminine: de la. Only de + el becomes del."
+        },
+        {
+          "type": "correction",
+          "question": "Mi maleta está bajo de la silla.",
+          "options": [],
+          "correct_answer": "Mi maleta está debajo de la silla.",
+          "explanation": "'Under' is debajo de. Bajo takes no de."
+        },
+        {
+          "type": "correction",
+          "question": "El teatro está al lado de el museo.",
+          "options": [],
+          "correct_answer": "El teatro está al lado del museo.",
+          "explanation": "De + el always becomes del."
+        },
+        {
+          "type": "correction",
+          "question": "Los niños juegan a el parque.",
+          "options": [],
+          "correct_answer": "Los niños juegan en el parque.",
+          "explanation": "The place where you do something takes en."
+        },
+        {
+          "type": "correction",
+          "question": "La foto está encima la mesa.",
+          "options": [],
+          "correct_answer": "La foto está encima de la mesa.",
+          "explanation": "Encima needs de before a noun."
+        },
+        {
+          "type": "correction",
+          "question": "Vivo muy cerca aquí.",
+          "options": [],
+          "correct_answer": "Vivo muy cerca de aquí.",
+          "explanation": "Cerca needs de, also before aquí."
+        },
+        {
+          "type": "correction",
+          "question": "El hotel está lado del aeropuerto.",
+          "options": [],
+          "correct_answer": "El hotel está al lado del aeropuerto.",
+          "explanation": "The expression is al lado de, with al."
+        },
+        {
+          "type": "translation",
+          "question": "The car is in front of the house.",
+          "options": [],
+          "correct_answer": "El coche está delante de la casa.",
+          "explanation": "'In front of' is delante de."
+        },
+        {
+          "type": "translation",
+          "question": "The school is opposite the library.",
+          "options": [],
+          "correct_answer": "El colegio está enfrente de la biblioteca.",
+          "explanation": "'Opposite' is enfrente de: on the other side of the street."
+        },
+        {
+          "type": "translation",
+          "question": "My phone is on the table.",
+          "options": [],
+          "correct_answer": "Mi móvil está en la mesa.",
+          "explanation": "En can mean 'on'. Encima de la mesa is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "The supermarket is far from here.",
+          "options": [],
+          "correct_answer": "El supermercado está lejos de aquí.",
+          "explanation": "'Far from' is lejos de."
+        },
+        {
+          "type": "translation",
+          "question": "Our flat is on the right.",
+          "options": [],
+          "correct_answer": "Nuestro piso está a la derecha.",
+          "explanation": "'On the right' is a la derecha."
+        },
+        {
+          "type": "translation",
+          "question": "There's a dog between the two trees.",
+          "options": [],
+          "correct_answer": "Hay un perro entre los dos árboles.",
+          "explanation": "'Between' is entre, without de."
+        },
+        {
+          "type": "translation",
+          "question": "I live next to a hospital.",
+          "options": [],
+          "correct_answer": "Vivo al lado de un hospital.",
+          "explanation": "'Next to' is al lado de."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_13",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Mi hija tiene ___ de los perros grandes.",
+          "options": [
+            "A) hambre",
+            "B) sed",
+            "C) miedo",
+            "D) sueño"
+          ],
+          "correct_answer": "C",
+          "explanation": "'To be afraid of' is tener miedo de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No puedo ir al cine: tengo ___ estudiar.",
+          "options": [
+            "A) para",
+            "B) de",
+            "C) a",
+            "D) que"
+          ],
+          "correct_answer": "D",
+          "explanation": "'To have to do something' is tener que + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vamos en taxi porque tenemos ___.",
+          "options": [
+            "A) años",
+            "B) prisa",
+            "C) suerte",
+            "D) razón"
+          ],
+          "correct_answer": "B",
+          "explanation": "You take a taxi when you are in a hurry: tener prisa."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis hijas ___ nueve y doce años.",
+          "options": [
+            "A) están",
+            "B) hacen",
+            "C) son",
+            "D) tienen"
+          ],
+          "correct_answer": "D",
+          "explanation": "For somebody's age Spanish uses tener."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Samuel lleva dos jerséis: siempre tiene ___.",
+          "options": [
+            "A) sed",
+            "B) calor",
+            "C) frío",
+            "D) suerte"
+          ],
+          "correct_answer": "C",
+          "explanation": "You wear two jumpers when you are cold: tener frío."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Tengo ___ ganas de ver el mar.",
+          "options": [
+            "A) muchas",
+            "B) mucha",
+            "C) muchos",
+            "D) muy"
+          ],
+          "correct_answer": "A",
+          "explanation": "Ganas is feminine plural: muchas ganas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "It's midnight and your friend wants to sleep. What does she say?",
+          "options": [
+            "A) Estoy mucho sueño.",
+            "B) Tengo mucho sueño.",
+            "C) Soy muy sueño.",
+            "D) Tengo muy sueño."
+          ],
+          "correct_answer": "B",
+          "explanation": "'To be sleepy' is tener sueño. Sueño is a noun, so you say mucho, not muy."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say that your sister is twenty?",
+          "options": [
+            "A) Mi hermana tiene veinte años.",
+            "B) Mi hermana es veinte años.",
+            "C) Mi hermana hace veinte años.",
+            "D) Mi hermana está veinte años."
+          ],
+          "correct_answer": "A",
+          "explanation": "In Spanish you 'have' your age: tener … años."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Oye, Rubén, ¿___ prisa? (tener)",
+          "options": [],
+          "correct_answer": "tienes",
+          "explanation": "You ask one friend: tú tienes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este hotel ___ cien años. (tener)",
+          "options": [],
+          "correct_answer": "tiene",
+          "explanation": "Things and buildings 'have' their age, too: tiene cien años."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Por la mañana no como porque no tengo ___. (I don't want to eat)",
+          "options": [],
+          "correct_answer": "hambre",
+          "explanation": "'To be hungry' is tener hambre."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nosotros ___ que esperar aquí. (tener)",
+          "options": [],
+          "correct_answer": "tenemos",
+          "explanation": "For nosotros the form is tenemos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy no tengo ganas ___ cocinar. (preposition)",
+          "options": [],
+          "correct_answer": "de",
+          "explanation": "'To feel like doing something' is tener ganas de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy no hay clase. Tienes ___, Eva. (you are right)",
+          "options": [],
+          "correct_answer": "razón",
+          "explanation": "'To be right' is tener razón."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Voy a la piscina porque tengo ___. (I am hot)",
+          "options": [],
+          "correct_answer": "calor",
+          "explanation": "A person who is hot tiene calor."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tenemos ___ suerte con los vecinos. (a lot of)",
+          "options": [],
+          "correct_answer": "mucha",
+          "explanation": "Suerte is a feminine noun: mucha suerte."
+        },
+        {
+          "type": "correction",
+          "question": "¿Cuántos años eres, Marina?",
+          "options": [],
+          "correct_answer": "¿Cuántos años tienes, Marina?",
+          "explanation": "You ask for somebody's age with tener."
+        },
+        {
+          "type": "correction",
+          "question": "¿Estáis sed, chicos?",
+          "options": [],
+          "correct_answer": "¿Tenéis sed, chicos?",
+          "explanation": "'To be thirsty' is tener sed."
+        },
+        {
+          "type": "correction",
+          "question": "Mi madre tiene mucha miedo de las serpientes.",
+          "options": [],
+          "correct_answer": "Mi madre tiene mucho miedo de las serpientes.",
+          "explanation": "Miedo is masculine: mucho miedo."
+        },
+        {
+          "type": "correction",
+          "question": "Bruno tiene cuidar a su hermana.",
+          "options": [],
+          "correct_answer": "Bruno tiene que cuidar a su hermana.",
+          "explanation": "You need que between tener and the infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Adrián es prisa: su tren sale ahora.",
+          "options": [],
+          "correct_answer": "Adrián tiene prisa: su tren sale ahora.",
+          "explanation": "'To be in a hurry' is tener prisa."
+        },
+        {
+          "type": "correction",
+          "question": "¿Tenemos que pagamos ahora?",
+          "options": [],
+          "correct_answer": "¿Tenemos que pagar ahora?",
+          "explanation": "After tener que the verb is an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "En invierno mi abuela siempre hace frío.",
+          "options": [],
+          "correct_answer": "En invierno mi abuela siempre tiene frío.",
+          "explanation": "Hace frío describes the weather. A person tiene frío."
+        },
+        {
+          "type": "translation",
+          "question": "My car is twenty years old.",
+          "options": [],
+          "correct_answer": "Mi coche tiene veinte años.",
+          "explanation": "Things have an age with tener, too."
+        },
+        {
+          "type": "translation",
+          "question": "Are you sleepy, Lucas?",
+          "options": [],
+          "correct_answer": "¿Tienes sueño, Lucas?",
+          "explanation": "'To be sleepy' is tener sueño."
+        },
+        {
+          "type": "translation",
+          "question": "The children have to eat more vegetables.",
+          "options": [],
+          "correct_answer": "Los niños tienen que comer más verdura.",
+          "explanation": "'Have to' is tener que + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "Olga is never in a hurry.",
+          "options": [],
+          "correct_answer": "Olga nunca tiene prisa.",
+          "explanation": "'To be in a hurry' is tener prisa."
+        },
+        {
+          "type": "translation",
+          "question": "My husband is hot, but I'm cold.",
+          "options": [],
+          "correct_answer": "Mi marido tiene calor, pero yo tengo frío.",
+          "explanation": "A person who feels hot or cold tiene calor or tiene frío."
+        },
+        {
+          "type": "translation",
+          "question": "I feel like going to the beach.",
+          "options": [],
+          "correct_answer": "Tengo ganas de ir a la playa.",
+          "explanation": "'To feel like' is tener ganas de + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "You're right, I have to sleep more. (informal, one person)",
+          "options": [],
+          "correct_answer": "Tienes razón, tengo que dormir más.",
+          "explanation": "Two expressions with tener: tener razón and tener que."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_14",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "A Silvia y a mí ___ gusta el mar.",
+          "options": [
+            "A) les",
+            "B) nos",
+            "C) os",
+            "D) me"
+          ],
+          "correct_answer": "B",
+          "explanation": "Silvia and I are 'we', so the pronoun is nos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿A vosotros ___ gustan las fiestas?",
+          "options": [
+            "A) nos",
+            "B) se",
+            "C) les",
+            "D) os"
+          ],
+          "correct_answer": "D",
+          "explanation": "A vosotros goes with os."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A mi perro le ___ dormir en el sofá.",
+          "options": [
+            "A) gusto",
+            "B) gustan",
+            "C) gustar",
+            "D) gusta"
+          ],
+          "correct_answer": "D",
+          "explanation": "Before an infinitive you always use gusta."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Señor Pardo, ¿___ gusta el vino blanco?",
+          "options": [
+            "A) le",
+            "B) te",
+            "C) les",
+            "D) os"
+          ],
+          "correct_answer": "A",
+          "explanation": "You speak politely to one man: le."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A mis hijas no ___ gusta el pescado.",
+          "options": [
+            "A) le",
+            "B) las",
+            "C) les",
+            "D) se"
+          ],
+          "correct_answer": "C",
+          "explanation": "A mis hijas is 'they', so the pronoun is les. Las is wrong with gustar."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Nos ___ las fotos de tu viaje.",
+          "options": [
+            "A) gustáis",
+            "B) gustan",
+            "C) gustamos",
+            "D) gusta"
+          ],
+          "correct_answer": "B",
+          "explanation": "The verb agrees with las fotos, not with 'we': gustan."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Te gusta bailar?' You love it. Which answer is right?",
+          "options": [
+            "A) Sí, me gusta mucho.",
+            "B) Sí, gusto mucho.",
+            "C) Sí, me gusta muy.",
+            "D) Sí, te gusta mucho."
+          ],
+          "correct_answer": "A",
+          "explanation": "You answer with me, and 'a lot' after a verb is mucho."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Your friend says: 'No me gusta el frío.' You like it. What do you say?",
+          "options": [
+            "A) A mí también.",
+            "B) Me sí.",
+            "C) A mí sí.",
+            "D) A mí tampoco."
+          ],
+          "correct_answer": "C",
+          "explanation": "Your friend says no and you say yes: a mí sí."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A Rubén ___ gustan los trenes. (pronoun)",
+          "options": [],
+          "correct_answer": "le",
+          "explanation": "A Rubén is 'he', so you use le, also with a plural thing."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Te ___ mis gafas nuevas? (gustar)",
+          "options": [],
+          "correct_answer": "gustan",
+          "explanation": "Gafas is plural: gustan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A mis tíos les ___ ir de compras. (gustar)",
+          "options": [],
+          "correct_answer": "gusta",
+          "explanation": "Before an infinitive you use gusta, also when several people like it."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A nosotras no ___ gusta esta música. (pronoun)",
+          "options": [],
+          "correct_answer": "nos",
+          "explanation": "A nosotras goes with nos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Chicos, ¿___ gusta la pizza? (pronoun)",
+          "options": [],
+          "correct_answer": "os",
+          "explanation": "You speak to several friends: os."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A ___ te gusta el azul, pero a mí no. (you, informal)",
+          "options": [],
+          "correct_answer": "ti",
+          "explanation": "After a, 'you' is ti, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Me gusta ___ té con limón. (the)",
+          "options": [],
+          "correct_answer": "el",
+          "explanation": "With gustar the thing needs its article: el té."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Te gusta el piso? — Sí, me gusta ___. (a lot)",
+          "options": [],
+          "correct_answer": "mucho",
+          "explanation": "'A lot' after a verb is mucho."
+        },
+        {
+          "type": "correction",
+          "question": "Yo gusto el pan de este pueblo.",
+          "options": [],
+          "correct_answer": "Me gusta el pan de este pueblo.",
+          "explanation": "In Spanish the bread 'pleases me': me gusta."
+        },
+        {
+          "type": "correction",
+          "question": "A Olga le gustan flores.",
+          "options": [],
+          "correct_answer": "A Olga le gustan las flores.",
+          "explanation": "With gustar the thing needs its article: las flores."
+        },
+        {
+          "type": "correction",
+          "question": "Yo no me gusta el fútbol.",
+          "options": [],
+          "correct_answer": "A mí no me gusta el fútbol.",
+          "explanation": "With gustar the person takes a: a mí."
+        },
+        {
+          "type": "correction",
+          "question": "A mi hermana se gusta cantar.",
+          "options": [],
+          "correct_answer": "A mi hermana le gusta cantar.",
+          "explanation": "The pronoun for 'she' with gustar is le."
+        },
+        {
+          "type": "correction",
+          "question": "¿Te gusta los días de lluvia?",
+          "options": [],
+          "correct_answer": "¿Te gustan los días de lluvia?",
+          "explanation": "Los días is plural: gustan."
+        },
+        {
+          "type": "correction",
+          "question": "A nosotros nos gustamos tu idea.",
+          "options": [],
+          "correct_answer": "A nosotros nos gusta tu idea.",
+          "explanation": "The verb agrees with tu idea, not with 'we'."
+        },
+        {
+          "type": "correction",
+          "question": "No me gusta trabajo los domingos.",
+          "options": [],
+          "correct_answer": "No me gusta trabajar los domingos.",
+          "explanation": "After gusta an action is an infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "Do you like sweets? (informal, one person)",
+          "options": [],
+          "correct_answer": "¿Te gustan los dulces?",
+          "explanation": "Los dulces is plural: gustan. The article is necessary."
+        },
+        {
+          "type": "translation",
+          "question": "My mother doesn't like big dogs.",
+          "options": [],
+          "correct_answer": "A mi madre no le gustan los perros grandes.",
+          "explanation": "No stands before the pronoun: no le gustan."
+        },
+        {
+          "type": "translation",
+          "question": "They like playing cards.",
+          "options": [],
+          "correct_answer": "Les gusta jugar a las cartas.",
+          "explanation": "Before an infinitive you use gusta. To play a game is jugar a."
+        },
+        {
+          "type": "translation",
+          "question": "We don't like the new teacher at all.",
+          "options": [],
+          "correct_answer": "No nos gusta nada el profesor nuevo.",
+          "explanation": "'Not … at all' is no … nada. A woman is la profesora nueva."
+        },
+        {
+          "type": "translation",
+          "question": "Do you like Spanish food? (to two friends)",
+          "options": [],
+          "correct_answer": "¿Os gusta la comida española?",
+          "explanation": "Two friends are vosotros: os."
+        },
+        {
+          "type": "translation",
+          "question": "Samuel likes winter, but I don't.",
+          "options": [],
+          "correct_answer": "A Samuel le gusta el invierno, pero a mí no.",
+          "explanation": "The short answer with gustar is a mí no."
+        },
+        {
+          "type": "translation",
+          "question": "I like studying with music.",
+          "options": [],
+          "correct_answer": "Me gusta estudiar con música.",
+          "explanation": "The action you like is an infinitive: estudiar."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_15",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Nosotros ___ a las ocho.",
+          "options": [
+            "A) se levantamos",
+            "B) nos levantamos",
+            "C) nos levantan",
+            "D) levantamos"
+          ],
+          "correct_answer": "B",
+          "explanation": "Nosotros goes with nos and the ending -amos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Olga ___ con agua fría.",
+          "options": [
+            "A) ducha",
+            "B) se duchan",
+            "C) me ducha",
+            "D) se ducha"
+          ],
+          "correct_answer": "D",
+          "explanation": "Olga washes herself, so you need se: se ducha."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿A qué hora ___, Iker?",
+          "options": [
+            "A) te acuestas",
+            "B) te acuesta",
+            "C) se acuestas",
+            "D) acuestas"
+          ],
+          "correct_answer": "A",
+          "explanation": "Tú goes with te and the ending -as."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis hijos ___ solos.",
+          "options": [
+            "A) visten",
+            "B) nos visten",
+            "C) se visten",
+            "D) se viste"
+          ],
+          "correct_answer": "C",
+          "explanation": "They dress themselves: se visten."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Yo los domingos ___ al perro.",
+          "options": [
+            "A) se baña",
+            "B) me baño",
+            "C) bañarse",
+            "D) baño"
+          ],
+          "correct_answer": "D",
+          "explanation": "You wash the dog, not yourself, so there is no me."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No quiero ___ en casa.",
+          "options": [
+            "A) quedarme",
+            "B) me quedo",
+            "C) quedarse",
+            "D) me quedar"
+          ],
+          "correct_answer": "A",
+          "explanation": "The pronoun joins the infinitive and agrees with yo: quedarme."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You come home and your shoes are wet. What do you do?",
+          "options": [
+            "A) Me pongo los zapatos.",
+            "B) Me quito los zapatos.",
+            "C) Me levanto los zapatos.",
+            "D) Se quita los zapatos."
+          ],
+          "correct_answer": "B",
+          "explanation": "To take off clothes or shoes is quitarse."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you ask an older man for his name?",
+          "options": [
+            "A) ¿Cómo llama usted?",
+            "B) ¿Cómo se llamas usted?",
+            "C) ¿Cómo se llama usted?",
+            "D) ¿Cómo te llamas usted?"
+          ],
+          "correct_answer": "C",
+          "explanation": "Usted takes se and the form of él: se llama."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis padres ___ acuestan temprano. (pronoun)",
+          "options": [],
+          "correct_answer": "se",
+          "explanation": "Ellos goes with se."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ ducho antes de cenar. (pronoun)",
+          "options": [],
+          "correct_answer": "me",
+          "explanation": "Yo goes with me."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿A qué hora ___ levantáis vosotros? (pronoun)",
+          "options": [],
+          "correct_answer": "os",
+          "explanation": "Vosotros goes with os."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tú siempre ___ pones nervioso en los exámenes. (pronoun)",
+          "options": [],
+          "correct_answer": "te",
+          "explanation": "Tú goes with te."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nerea se ___ al lado de Bruno. (sentarse)",
+          "options": [],
+          "correct_answer": "sienta",
+          "explanation": "In sentarse the e changes to ie: se sienta."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nosotros nos ___ a casa a las doce. (irse)",
+          "options": [],
+          "correct_answer": "vamos",
+          "explanation": "Irse has the forms of ir: nos vamos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta noche quiero ___ pronto. (acostarse)",
+          "options": [],
+          "correct_answer": "acostarme",
+          "explanation": "After quiero the verb is an infinitive, and the pronoun agrees with yo: acostarme."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El niño se pone ___ abrigo. (article)",
+          "options": [],
+          "correct_answer": "el",
+          "explanation": "With clothes you use the article: se pone el abrigo."
+        },
+        {
+          "type": "correction",
+          "question": "Mi abuelo levanta a las seis.",
+          "options": [],
+          "correct_answer": "Mi abuelo se levanta a las seis.",
+          "explanation": "'To get up' is levantarse, with a pronoun."
+        },
+        {
+          "type": "correction",
+          "question": "¿Vosotros se quedáis aquí?",
+          "options": [],
+          "correct_answer": "¿Vosotros os quedáis aquí?",
+          "explanation": "Vosotros goes with os."
+        },
+        {
+          "type": "correction",
+          "question": "Yo me llama Samuel.",
+          "options": [],
+          "correct_answer": "Yo me llamo Samuel.",
+          "explanation": "Yo takes the ending -o: me llamo."
+        },
+        {
+          "type": "correction",
+          "question": "Me trabajo en un banco.",
+          "options": [],
+          "correct_answer": "Trabajo en un banco.",
+          "explanation": "Trabajar is not reflexive, so it has no me."
+        },
+        {
+          "type": "correction",
+          "question": "Los niños nos sientan en el suelo.",
+          "options": [],
+          "correct_answer": "Los niños se sientan en el suelo.",
+          "explanation": "Ellos goes with se."
+        },
+        {
+          "type": "correction",
+          "question": "Tengo que ducharse ahora.",
+          "options": [],
+          "correct_answer": "Tengo que ducharme ahora.",
+          "explanation": "I shower myself: the pronoun at the end of the infinitive is me."
+        },
+        {
+          "type": "correction",
+          "question": "Olga se pone la mesa para la cena.",
+          "options": [],
+          "correct_answer": "Olga pone la mesa para la cena.",
+          "explanation": "Ponerse is for clothes. For the table you say poner la mesa, without se."
+        },
+        {
+          "type": "translation",
+          "question": "In summer we go to bed very late.",
+          "options": [],
+          "correct_answer": "En verano nos acostamos muy tarde.",
+          "explanation": "'To go to bed' is acostarse. In the nosotros form the o doesn't change."
+        },
+        {
+          "type": "translation",
+          "question": "I take off my coat in the restaurant.",
+          "options": [],
+          "correct_answer": "Me quito el abrigo en el restaurante.",
+          "explanation": "With clothes Spanish uses the article, not mi."
+        },
+        {
+          "type": "translation",
+          "question": "Do you wash your hair every day, Celia?",
+          "options": [],
+          "correct_answer": "¿Te lavas el pelo todos los días, Celia?",
+          "explanation": "Te already says whose hair it is, so you say el pelo."
+        },
+        {
+          "type": "translation",
+          "question": "I'm leaving now, it's late.",
+          "options": [],
+          "correct_answer": "Me voy ya, es tarde.",
+          "explanation": "'To leave' is irse: me voy. Ya means 'now' here."
+        },
+        {
+          "type": "translation",
+          "question": "They sit next to the door.",
+          "options": [],
+          "correct_answer": "Se sientan al lado de la puerta.",
+          "explanation": "Sentarse changes e to ie: se sientan."
+        },
+        {
+          "type": "translation",
+          "question": "Samuel puts on his glasses to read.",
+          "options": [],
+          "correct_answer": "Samuel se pone las gafas para leer.",
+          "explanation": "Ponerse takes the article: las gafas, not sus gafas."
+        },
+        {
+          "type": "translation",
+          "question": "You have to get up early, Marina.",
+          "options": [],
+          "correct_answer": "Tienes que levantarte temprano, Marina.",
+          "explanation": "The pronoun joins the infinitive and agrees with tú: levantarte."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_16",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Mi hermano estudia ___.",
+          "options": [
+            "A) poca",
+            "B) muy",
+            "C) pocos",
+            "D) poco"
+          ],
+          "correct_answer": "D",
+          "explanation": "After a verb poco never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Tengo ___ fotos de mis viajes.",
+          "options": [
+            "A) mucho",
+            "B) muy",
+            "C) muchos",
+            "D) muchas"
+          ],
+          "correct_answer": "D",
+          "explanation": "Foto is feminine: muchas fotos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Esta película es ___ larga.",
+          "options": [
+            "A) demasiada",
+            "B) mucha",
+            "C) demasiado",
+            "D) muchos"
+          ],
+          "correct_answer": "C",
+          "explanation": "Before an adjective demasiado never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En agosto hay ___ coches en la ciudad.",
+          "options": [
+            "A) muy",
+            "B) demasiados",
+            "C) demasiadas",
+            "D) demasiado"
+          ],
+          "correct_answer": "B",
+          "explanation": "Before a noun demasiado agrees: demasiados coches."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Quiero un café con ___ leche.",
+          "options": [
+            "A) poca",
+            "B) poco",
+            "C) muy",
+            "D) pocas"
+          ],
+          "correct_answer": "A",
+          "explanation": "Leche is feminine singular: poca leche."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Estamos ___ cansados.",
+          "options": [
+            "A) muchos",
+            "B) bastantes",
+            "C) bastante",
+            "D) mucho"
+          ],
+          "correct_answer": "C",
+          "explanation": "Before an adjective bastante never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You need four eggs and you have ten. What do you say?",
+          "options": [
+            "A) Tenemos bastantes huevos.",
+            "B) Tenemos bastante huevos.",
+            "C) Tenemos muy huevos.",
+            "D) Tenemos pocos huevos."
+          ],
+          "correct_answer": "A",
+          "explanation": "Bastante means 'enough', and before a plural noun it is bastantes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Hablas ruso?' You only know three words. Which answer is right?",
+          "options": [
+            "A) Bastantes.",
+            "B) Muy poco.",
+            "C) Muy mucho.",
+            "D) Mucho."
+          ],
+          "correct_answer": "B",
+          "explanation": "Three words is very little: muy poco."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Samuel cocina ___ bien. (very)",
+          "options": [],
+          "correct_answer": "muy",
+          "explanation": "Before bien you use muy."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En mi barrio hay ___ tiendas. (a lot of)",
+          "options": [],
+          "correct_answer": "muchas",
+          "explanation": "Tiendas is feminine plural: muchas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Duermo ___: solo cinco horas. (little)",
+          "options": [],
+          "correct_answer": "poco",
+          "explanation": "After a verb poco never changes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta maleta pesa ___. (a lot)",
+          "options": [],
+          "correct_answer": "mucho",
+          "explanation": "After a verb 'a lot' is mucho."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hay ___ sal en la sopa. (too much)",
+          "options": [],
+          "correct_answer": "demasiada",
+          "explanation": "Sal is feminine: demasiada sal."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En este bar hay ___ mesas libres. (few)",
+          "options": [],
+          "correct_answer": "pocas",
+          "explanation": "Mesas is feminine plural: pocas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El hotel es ___ bueno y no es caro. (quite)",
+          "options": [],
+          "correct_answer": "bastante",
+          "explanation": "Before an adjective 'quite' is bastante, and it never changes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Hay ___ ruido en tu calle? (a lot of)",
+          "options": [],
+          "correct_answer": "mucho",
+          "explanation": "Ruido is masculine singular: mucho."
+        },
+        {
+          "type": "correction",
+          "question": "Me gusta muy esta canción.",
+          "options": [],
+          "correct_answer": "Me gusta mucho esta canción.",
+          "explanation": "With a verb you use mucho. Muy goes before adjectives and adverbs."
+        },
+        {
+          "type": "correction",
+          "question": "Es mucho temprano: son las seis.",
+          "options": [],
+          "correct_answer": "Es muy temprano: son las seis.",
+          "explanation": "Before temprano you use muy."
+        },
+        {
+          "type": "correction",
+          "question": "En la clase hay poco chicos.",
+          "options": [],
+          "correct_answer": "En la clase hay pocos chicos.",
+          "explanation": "Before a noun poco agrees: pocos chicos."
+        },
+        {
+          "type": "correction",
+          "question": "Tengo mucho amigos en Bilbao.",
+          "options": [],
+          "correct_answer": "Tengo muchos amigos en Bilbao.",
+          "explanation": "Amigos is plural: muchos."
+        },
+        {
+          "type": "correction",
+          "question": "Hay demasiado cosas en esta mesa.",
+          "options": [],
+          "correct_answer": "Hay demasiadas cosas en esta mesa.",
+          "explanation": "Cosas is feminine plural: demasiadas."
+        },
+        {
+          "type": "correction",
+          "question": "Olga bebe un poco leche por la noche.",
+          "options": [],
+          "correct_answer": "Olga bebe un poco de leche por la noche.",
+          "explanation": "'A bit of' is un poco de."
+        },
+        {
+          "type": "correction",
+          "question": "Esta calle es bastantes tranquila.",
+          "options": [],
+          "correct_answer": "Esta calle es bastante tranquila.",
+          "explanation": "Before an adjective bastante never changes."
+        },
+        {
+          "type": "translation",
+          "question": "The exam is too difficult.",
+          "options": [],
+          "correct_answer": "El examen es demasiado difícil.",
+          "explanation": "Before an adjective 'too' is demasiado."
+        },
+        {
+          "type": "translation",
+          "question": "I have a lot of work and little time.",
+          "options": [],
+          "correct_answer": "Tengo mucho trabajo y poco tiempo.",
+          "explanation": "Both words agree with their nouns, which are masculine singular."
+        },
+        {
+          "type": "translation",
+          "question": "My sister reads a lot.",
+          "options": [],
+          "correct_answer": "Mi hermana lee mucho.",
+          "explanation": "'A lot' after a verb is mucho."
+        },
+        {
+          "type": "translation",
+          "question": "We have very little money.",
+          "options": [],
+          "correct_answer": "Tenemos muy poco dinero.",
+          "explanation": "Muy can stand before poco: muy poco dinero."
+        },
+        {
+          "type": "translation",
+          "question": "You drink too much coffee, Rubén.",
+          "options": [],
+          "correct_answer": "Bebes demasiado café, Rubén.",
+          "explanation": "'Too much' before a masculine noun is demasiado."
+        },
+        {
+          "type": "translation",
+          "question": "There are few trees in this street.",
+          "options": [],
+          "correct_answer": "Hay pocos árboles en esta calle.",
+          "explanation": "Árboles is masculine plural: pocos."
+        },
+        {
+          "type": "translation",
+          "question": "I need a bit of help.",
+          "options": [],
+          "correct_answer": "Necesito un poco de ayuda.",
+          "explanation": "'A bit of' is un poco de, and it never changes."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a1_17",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Olga canta ___ toca el piano.",
+          "options": [
+            "A) e",
+            "B) u",
+            "C) y",
+            "D) ni"
+          ],
+          "correct_answer": "C",
+          "explanation": "'And' is y. It becomes e only before a word that starts with an i sound."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Samuel ___ Iker son hermanos.",
+          "options": [
+            "A) e",
+            "B) y",
+            "C) u",
+            "D) ni"
+          ],
+          "correct_answer": "A",
+          "explanation": "Before the i sound of Iker, y becomes e."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El examen es largo, ___ fácil.",
+          "options": [
+            "A) porque",
+            "B) que",
+            "C) pero",
+            "D) ni"
+          ],
+          "correct_answer": "C",
+          "explanation": "Long and easy are a contrast, so you use pero."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Olga no tiene hermanos. — Yo ___.",
+          "options": [
+            "A) ni",
+            "B) tampoco no",
+            "C) también",
+            "D) tampoco"
+          ],
+          "correct_answer": "D",
+          "explanation": "You agree with a negative sentence: tampoco, without no."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El libro ___ leo es muy interesante.",
+          "options": [
+            "A) quien",
+            "B) que",
+            "C) qué",
+            "D) cual"
+          ],
+          "correct_answer": "B",
+          "explanation": "Que joins the noun with more information. It has no accent."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Abro la ventana ___ tengo calor.",
+          "options": [
+            "A) por qué",
+            "B) pero",
+            "C) ni",
+            "D) porque"
+          ],
+          "correct_answer": "D",
+          "explanation": "You give a reason: porque, one word."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you join these two ideas: 'No voy al trabajo.' 'Estoy enfermo.'?",
+          "options": [
+            "A) No voy al trabajo porque estoy enfermo.",
+            "B) No voy al trabajo ni estoy enfermo.",
+            "C) No voy al trabajo por qué estoy enfermo.",
+            "D) No voy al trabajo pero estoy enfermo."
+          ],
+          "correct_answer": "A",
+          "explanation": "Being ill is the reason, so you use porque."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Your friend says: 'No tengo coche.' You have one. What do you say?",
+          "options": [
+            "A) Yo no.",
+            "B) Yo sí.",
+            "C) Yo tampoco.",
+            "D) Yo también."
+          ],
+          "correct_answer": "B",
+          "explanation": "Your friend says no and you say yes: yo sí."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Vamos a pie ___ en autobús? (or)",
+          "options": [],
+          "correct_answer": "o",
+          "explanation": "'Or' is o. It becomes u only before an o sound."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi abuelo habla español ___ inglés. (and)",
+          "options": [],
+          "correct_answer": "e",
+          "explanation": "Before the i sound of inglés, y becomes e."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estudio ___ mañana tengo un examen. (because)",
+          "options": [],
+          "correct_answer": "porque",
+          "explanation": "'Because' is porque: one word, without an accent."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Creo ___ no hay clase hoy. (that)",
+          "options": [],
+          "correct_answer": "que",
+          "explanation": "After creo you need que, also when English leaves 'that' out."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Marina no come queso ___ huevos. (or)",
+          "options": [],
+          "correct_answer": "ni",
+          "explanation": "After a negative verb 'or' is ni."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo no bebo café y mi mujer ___. (either)",
+          "options": [],
+          "correct_answer": "tampoco",
+          "explanation": "'Not … either' is tampoco."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El autobús ___ va al centro es el doce. (that)",
+          "options": [],
+          "correct_answer": "que",
+          "explanation": "Que joins the noun el autobús with more information."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Hay diez ___ once sillas? (or)",
+          "options": [],
+          "correct_answer": "u",
+          "explanation": "Before the o sound of once, o becomes u."
+        },
+        {
+          "type": "correction",
+          "question": "Tengo un tío e dos tías.",
+          "options": [],
+          "correct_answer": "Tengo un tío y dos tías.",
+          "explanation": "Y becomes e only before an i sound."
+        },
+        {
+          "type": "correction",
+          "question": "No tengo hambre, porque quiero un café.",
+          "options": [],
+          "correct_answer": "No tengo hambre, pero quiero un café.",
+          "explanation": "The second idea is a contrast, not a reason: pero."
+        },
+        {
+          "type": "correction",
+          "question": "Samuel trabaja y tampoco estudia.",
+          "options": [],
+          "correct_answer": "Samuel trabaja y también estudia.",
+          "explanation": "The sentence is positive, so 'also' is también."
+        },
+        {
+          "type": "correction",
+          "question": "La señora quien vive aquí es médica.",
+          "options": [],
+          "correct_answer": "La señora que vive aquí es médica.",
+          "explanation": "'Who' in the middle of a sentence is que here, not quien."
+        },
+        {
+          "type": "correction",
+          "question": "Voy al médico que estoy enferma.",
+          "options": [],
+          "correct_answer": "Voy al médico porque estoy enferma.",
+          "explanation": "You give a reason: porque."
+        },
+        {
+          "type": "correction",
+          "question": "Mi padre no trabaja y mi madre no también.",
+          "options": [],
+          "correct_answer": "Mi padre no trabaja y mi madre tampoco.",
+          "explanation": "'Not … either' is one word: tampoco."
+        },
+        {
+          "type": "correction",
+          "question": "El billete cuesta siete o ocho euros.",
+          "options": [],
+          "correct_answer": "El billete cuesta siete u ocho euros.",
+          "explanation": "Before the o sound of ocho, o becomes u."
+        },
+        {
+          "type": "translation",
+          "question": "I want to go out, but I have to study.",
+          "options": [],
+          "correct_answer": "Quiero salir, pero tengo que estudiar.",
+          "explanation": "A contrast takes pero."
+        },
+        {
+          "type": "translation",
+          "question": "Is your birthday in March or April? (informal, one person)",
+          "options": [],
+          "correct_answer": "¿Tu cumpleaños es en marzo o en abril?",
+          "explanation": "You can leave out the second en. Before abril, 'or' stays o."
+        },
+        {
+          "type": "translation",
+          "question": "I know that you don't have time. (informal, one person)",
+          "options": [],
+          "correct_answer": "Sé que no tienes tiempo.",
+          "explanation": "After sé you always need que. English can leave 'that' out."
+        },
+        {
+          "type": "translation",
+          "question": "The bag that I want is blue.",
+          "options": [],
+          "correct_answer": "El bolso que quiero es azul.",
+          "explanation": "'That' after a noun is que."
+        },
+        {
+          "type": "translation",
+          "question": "We don't have a car because it's expensive.",
+          "options": [],
+          "correct_answer": "No tenemos coche porque es caro.",
+          "explanation": "A reason takes porque."
+        },
+        {
+          "type": "translation",
+          "question": "I also live in the centre.",
+          "options": [],
+          "correct_answer": "Yo también vivo en el centro.",
+          "explanation": "También stands before the verb here. Vivo también en el centro is possible, too."
+        },
+        {
+          "type": "translation",
+          "question": "My sister doesn't cook and I don't either.",
+          "options": [],
+          "correct_answer": "Mi hermana no cocina y yo tampoco.",
+          "explanation": "You agree with a negative sentence: yo tampoco."
+        }
+      ]
+    }
+  ]
+}

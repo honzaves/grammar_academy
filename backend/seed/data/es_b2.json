@@ -1494,7 +1494,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "A finales de año la empresa ya ___ abierto diez tiendas nuevas en el norte del país. (haber)",
+          "question": "A finales del año que viene la empresa ya ___ abierto diez tiendas nuevas en el norte del país. (haber)",
           "options": [],
           "correct_answer": "habrá",
           "explanation": "Complete before a future moment."
@@ -3971,7 +3971,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "Trabajo con un chico que ___ la batería en un grupo bastante conocido. (tocar)",
+          "question": "Trabajo con un chico que ___ la batería en un grupo bastante conocido. (tocar, present)",
           "options": [],
           "correct_answer": "toca",
           "explanation": "A real person: indicative."

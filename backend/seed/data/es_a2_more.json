@@ -1,0 +1,4597 @@
+{
+  "lang": "es",
+  "level": "A2",
+  "native_lang": "English",
+  "topics": [
+    {
+      "topic_id": "es_a2_1",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Los martes mi clase de yoga ___ a las siete.",
+          "options": [
+            "A) empieza",
+            "B) empiezo",
+            "C) empeza",
+            "D) empezamos"
+          ],
+          "correct_answer": "A",
+          "explanation": "Empezar changes e to ie, except with nosotros and vosotros: empieza."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿A qué hora ___ las tiendas los sábados?",
+          "options": [
+            "A) cierran",
+            "B) cerran",
+            "C) cierra",
+            "D) cerráis"
+          ],
+          "correct_answer": "A",
+          "explanation": "Cerrar changes e to ie, and las tiendas is plural: cierran."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis padres siempre ___ pescado en ese restaurante.",
+          "options": [
+            "A) pide",
+            "B) peden",
+            "C) piden",
+            "D) pieden"
+          ],
+          "correct_answer": "C",
+          "explanation": "Pedir changes e to i, not to ie: piden."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Yo siempre ___ los cumpleaños de mis amigos.",
+          "options": [
+            "A) recuerda",
+            "B) recurdo",
+            "C) recordo",
+            "D) recuerdo"
+          ],
+          "correct_answer": "D",
+          "explanation": "Recordar changes o to ue: recuerdo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vosotros siempre ___ muy tarde a casa.",
+          "options": [
+            "A) vuelvéis",
+            "B) volvemos",
+            "C) vuelven",
+            "D) volvéis"
+          ],
+          "correct_answer": "D",
+          "explanation": "With vosotros the vowel of volver doesn't change: volvéis."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi hija ___ la leche sin azúcar.",
+          "options": [
+            "A) prefire",
+            "B) prefere",
+            "C) prefiere",
+            "D) prefieres"
+          ],
+          "correct_answer": "C",
+          "explanation": "In preferir the second e changes to ie: prefiere."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Your friend needs fifty euros. What does she do?",
+          "options": [
+            "A) Pregunta por dinero a su hermana.",
+            "B) Pide dinero a su hermana.",
+            "C) Piede dinero a su hermana.",
+            "D) Pregunta dinero a su hermana."
+          ],
+          "correct_answer": "B",
+          "explanation": "To ask for a thing is pedir. Preguntar is only for questions."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which verb changes u to ue?",
+          "options": [
+            "A) poder",
+            "B) jugar",
+            "C) pedir",
+            "D) cerrar"
+          ],
+          "correct_answer": "B",
+          "explanation": "Jugar is the only one with u → ue: juego, juegas, juega."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis hermanos ___ mucho en el futuro. (pensar)",
+          "options": [],
+          "correct_answer": "piensan",
+          "explanation": "Pensar changes e to ie: piensan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este autobús ___ al pueblo a las nueve. (volver)",
+          "options": [],
+          "correct_answer": "vuelve",
+          "explanation": "Volver changes o to ue: vuelve."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En vacaciones mi mujer y yo ___ diez horas. (dormir)",
+          "options": [],
+          "correct_answer": "dormimos",
+          "explanation": "My wife and I are nosotros, so the vowel doesn't change: dormimos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ viajar en primavera. (preferir)",
+          "options": [],
+          "correct_answer": "prefiero",
+          "explanation": "The second e of preferir changes to ie: prefiero."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La película ___ dentro de diez minutos. (empezar)",
+          "options": [],
+          "correct_answer": "empieza",
+          "explanation": "Empezar changes e to ie: empieza."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Cuánto ___ estas sillas? (costar)",
+          "options": [],
+          "correct_answer": "cuestan",
+          "explanation": "Costar changes o to ue, and the chairs are plural: cuestan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Vosotras ___ muy bien al baloncesto. (jugar)",
+          "options": [],
+          "correct_answer": "jugáis",
+          "explanation": "With vosotras the vowel doesn't change: jugáis."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En este hotel ___ el desayuno a las siete. (servir, they)",
+          "options": [],
+          "correct_answer": "sirven",
+          "explanation": "Servir changes e to i: sirven."
+        },
+        {
+          "type": "correction",
+          "question": "Mi madre encontra todo en internet.",
+          "options": [],
+          "correct_answer": "Mi madre encuentra todo en internet.",
+          "explanation": "Encontrar changes o to ue: encuentra."
+        },
+        {
+          "type": "correction",
+          "question": "Nosotros puedemos ayudarte esta tarde.",
+          "options": [],
+          "correct_answer": "Nosotros podemos ayudarte esta tarde.",
+          "explanation": "With nosotros the vowel of poder doesn't change: podemos."
+        },
+        {
+          "type": "correction",
+          "question": "Alicia quere estudiar en Salamanca.",
+          "options": [],
+          "correct_answer": "Alicia quiere estudiar en Salamanca.",
+          "explanation": "Querer changes e to ie: quiere."
+        },
+        {
+          "type": "correction",
+          "question": "¿Entendes este ejercicio, Iker?",
+          "options": [],
+          "correct_answer": "¿Entiendes este ejercicio, Iker?",
+          "explanation": "Entender changes e to ie in the tú form: entiendes."
+        },
+        {
+          "type": "correction",
+          "question": "Mis compañeros seguen en la oficina.",
+          "options": [],
+          "correct_answer": "Mis compañeros siguen en la oficina.",
+          "explanation": "Seguir changes e to i, like pedir: siguen."
+        },
+        {
+          "type": "correction",
+          "question": "El niño pide dónde está su madre.",
+          "options": [],
+          "correct_answer": "El niño pregunta dónde está su madre.",
+          "explanation": "He asks a question, so the verb is preguntar. Pedir is to ask for a thing."
+        },
+        {
+          "type": "correction",
+          "question": "Yo dormo muy mal en los hoteles.",
+          "options": [],
+          "correct_answer": "Yo duermo muy mal en los hoteles.",
+          "explanation": "Dormir changes o to ue: duermo."
+        },
+        {
+          "type": "translation",
+          "question": "My team never loses at home.",
+          "options": [],
+          "correct_answer": "Mi equipo nunca pierde en casa.",
+          "explanation": "Perder changes e to ie: pierde."
+        },
+        {
+          "type": "translation",
+          "question": "We want to see the castle.",
+          "options": [],
+          "correct_answer": "Queremos ver el castillo.",
+          "explanation": "With nosotros the vowel of querer doesn't change."
+        },
+        {
+          "type": "translation",
+          "question": "Do you remember the address, Víctor?",
+          "options": [],
+          "correct_answer": "¿Recuerdas la dirección, Víctor?",
+          "explanation": "Recordar changes o to ue. ¿Te acuerdas de la dirección? is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "In this bar they serve breakfast until twelve.",
+          "options": [],
+          "correct_answer": "En este bar sirven desayunos hasta las doce.",
+          "explanation": "Servir changes e to i. El desayuno is also right."
+        },
+        {
+          "type": "translation",
+          "question": "I can't find my glasses.",
+          "options": [],
+          "correct_answer": "No encuentro mis gafas.",
+          "explanation": "Encontrar changes o to ue. Spanish doesn't need poder here."
+        },
+        {
+          "type": "translation",
+          "question": "The children are asking for an ice cream.",
+          "options": [],
+          "correct_answer": "Los niños piden un helado.",
+          "explanation": "To ask for a thing is pedir: piden. Están pidiendo is also right."
+        },
+        {
+          "type": "translation",
+          "question": "We're going back to the hotel by taxi.",
+          "options": [],
+          "correct_answer": "Volvemos al hotel en taxi.",
+          "explanation": "Volver is 'to go back'. With nosotros the o doesn't change."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_2",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Mis padres ___ vender la casa del pueblo.",
+          "options": [
+            "A) van",
+            "B) van de",
+            "C) van a",
+            "D) vamos a"
+          ],
+          "correct_answer": "C",
+          "explanation": "A plan is ir + a + infinitive, and mis padres takes van."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Cuándo vas a ___ el curso?",
+          "options": [
+            "A) empezado",
+            "B) empezar",
+            "C) empiezas",
+            "D) empezando"
+          ],
+          "correct_answer": "B",
+          "explanation": "After ir a the verb is an infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Este año yo no ___ celebrar mi cumpleaños.",
+          "options": [
+            "A) va a",
+            "B) voy a",
+            "C) vas a",
+            "D) voy"
+          ],
+          "correct_answer": "B",
+          "explanation": "Yo takes voy, and you need a before the infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿A qué hora ___ levantar mañana, Iker?",
+          "options": [
+            "A) te vas a",
+            "B) te vas",
+            "C) vas te a",
+            "D) vas a te"
+          ],
+          "correct_answer": "A",
+          "explanation": "The pronoun stands before the form of ir: te vas a levantar."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Cuidado, el niño se va a ___ de la silla.",
+          "options": [
+            "A) caer",
+            "B) cae",
+            "C) caído",
+            "D) cayendo"
+          ],
+          "correct_answer": "A",
+          "explanation": "Something is about to happen: va a + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El tren sale ___ diez minutos.",
+          "options": [
+            "A) después",
+            "B) hace",
+            "C) dentro",
+            "D) dentro de"
+          ],
+          "correct_answer": "D",
+          "explanation": "'In ten minutes' from now is dentro de diez minutos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You're at a party and say to your friends: '¡Vamos a bailar!' What does it mean?",
+          "options": [
+            "A) We danced!",
+            "B) We can't dance!",
+            "C) Let's dance!",
+            "D) We always dance!"
+          ],
+          "correct_answer": "C",
+          "explanation": "Vamos a + infinitive can be a suggestion: 'let's …'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which sentence is a plan?",
+          "options": [
+            "A) Vamos a casa de Alicia todos los días.",
+            "B) Estamos cenando con Alicia.",
+            "C) Cenamos siempre con Alicia.",
+            "D) Vamos a cenar con Alicia."
+          ],
+          "correct_answer": "D",
+          "explanation": "Vamos a + infinitive tells you what you intend to do."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿___ a venir mañana, chicos? (ir)",
+          "options": [],
+          "correct_answer": "Vais",
+          "explanation": "You ask several friends: vais a venir."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta noche Andrés va a ___ una tortilla. (make, 5 letters)",
+          "options": [],
+          "correct_answer": "hacer",
+          "explanation": "After va a the verb is an infinitive: hacer una tortilla."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ a buscar un trabajo nuevo. (ir)",
+          "options": [],
+          "correct_answer": "voy",
+          "explanation": "The yo form of ir is voy."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los niños ya se van ___ acostar. (preposition)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "Ir and the infinitive always need a between them."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ mañana vamos a conocer a su novia. (the day after tomorrow)",
+          "options": [],
+          "correct_answer": "Pasado",
+          "explanation": "'The day after tomorrow' is pasado mañana."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El jueves Nerea ___ a hablar con su jefa. (ir)",
+          "options": [],
+          "correct_answer": "va",
+          "explanation": "One person: va a hablar."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué ___ a tomar ustedes? (ir)",
+          "options": [],
+          "correct_answer": "van",
+          "explanation": "A waiter says ustedes, and the verb is van."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En verano nosotros no ___ a viajar. (ir)",
+          "options": [],
+          "correct_answer": "vamos",
+          "explanation": "With nosotros the form is vamos."
+        },
+        {
+          "type": "correction",
+          "question": "¿Vas a compras el pan?",
+          "options": [],
+          "correct_answer": "¿Vas a comprar el pan?",
+          "explanation": "After ir a the verb is an infinitive: comprar."
+        },
+        {
+          "type": "correction",
+          "question": "Mañana va a hace mucho calor.",
+          "options": [],
+          "correct_answer": "Mañana va a hacer mucho calor.",
+          "explanation": "After va a you need the infinitive hacer."
+        },
+        {
+          "type": "correction",
+          "question": "Rubén y yo van a cocinar esta noche.",
+          "options": [],
+          "correct_answer": "Rubén y yo vamos a cocinar esta noche.",
+          "explanation": "Rubén y yo means nosotros: vamos."
+        },
+        {
+          "type": "correction",
+          "question": "El curso empieza dentro un mes.",
+          "options": [],
+          "correct_answer": "El curso empieza dentro de un mes.",
+          "explanation": "'In a month' is dentro de un mes."
+        },
+        {
+          "type": "correction",
+          "question": "El que viene año vamos a viajar a Japón.",
+          "options": [],
+          "correct_answer": "El año que viene vamos a viajar a Japón.",
+          "explanation": "Que viene stands after the noun: el año que viene."
+        },
+        {
+          "type": "correction",
+          "question": "Voy en estudiar Derecho en Granada.",
+          "options": [],
+          "correct_answer": "Voy a estudiar Derecho en Granada.",
+          "explanation": "Between ir and the infinitive you need a."
+        },
+        {
+          "type": "correction",
+          "question": "Los abuelos no van cenar con nosotros.",
+          "options": [],
+          "correct_answer": "Los abuelos no van a cenar con nosotros.",
+          "explanation": "Before the infinitive cenar you need a."
+        },
+        {
+          "type": "translation",
+          "question": "We're going to buy a new fridge.",
+          "options": [],
+          "correct_answer": "Vamos a comprar una nevera nueva.",
+          "explanation": "A plan: vamos a + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "Are you going to study tonight, Marina?",
+          "options": [],
+          "correct_answer": "¿Vas a estudiar esta noche, Marina?",
+          "explanation": "You ask one friend: vas a estudiar."
+        },
+        {
+          "type": "translation",
+          "question": "My brother is going to be a father.",
+          "options": [],
+          "correct_answer": "Mi hermano va a ser padre.",
+          "explanation": "The infinitive after va a is ser, and padre has no article."
+        },
+        {
+          "type": "translation",
+          "question": "I'm not going to drink coffee today.",
+          "options": [],
+          "correct_answer": "Hoy no voy a tomar café.",
+          "explanation": "No stands before the form of ir."
+        },
+        {
+          "type": "translation",
+          "question": "Next month they're going to open a new school.",
+          "options": [],
+          "correct_answer": "El mes que viene van a abrir un colegio nuevo.",
+          "explanation": "'Next month' is el mes que viene or el próximo mes."
+        },
+        {
+          "type": "translation",
+          "question": "Let's eat something!",
+          "options": [],
+          "correct_answer": "¡Vamos a comer algo!",
+          "explanation": "A suggestion for the whole group is vamos a + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "I'm going to sit here, next to the window.",
+          "options": [],
+          "correct_answer": "Me voy a sentar aquí, al lado de la ventana.",
+          "explanation": "The pronoun can also join the infinitive: voy a sentarme."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_3",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Los niños están ___ en el parque.",
+          "options": [
+            "A) jugando",
+            "B) jugado",
+            "C) jugandos",
+            "D) jugar"
+          ],
+          "correct_answer": "A",
+          "explanation": "An action now is estar + gerund, and the gerund never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Qué estás ___, Iker?",
+          "options": [
+            "A) diciendo",
+            "B) dicendo",
+            "C) deciendo",
+            "D) decir"
+          ],
+          "correct_answer": "A",
+          "explanation": "Decir changes e to i in the gerund: diciendo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis padres ___ comiendo en la terraza.",
+          "options": [
+            "A) tienen",
+            "B) están a",
+            "C) son",
+            "D) están"
+          ],
+          "correct_answer": "D",
+          "explanation": "The gerund goes with estar, never with ser."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Víctor ___ afeitando.",
+          "options": [
+            "A) está se",
+            "B) se es",
+            "C) se está",
+            "D) es"
+          ],
+          "correct_answer": "C",
+          "explanation": "The pronoun stands before estar: se está afeitando."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ un vaso de agua?",
+          "options": [
+            "A) Estás queriendo",
+            "B) Eres queriendo",
+            "C) Queriendo",
+            "D) Quieres"
+          ],
+          "correct_answer": "D",
+          "explanation": "Verbs like querer, saber and tener use the simple present for now."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No te oigo porque estoy ___ música.",
+          "options": [
+            "A) escuchendo",
+            "B) escuchado",
+            "C) escuchando",
+            "D) escuchar"
+          ],
+          "correct_answer": "C",
+          "explanation": "Verbs in -ar have a gerund in -ando."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "The phone rings while you're cooking. What do you say?",
+          "options": [
+            "A) Ahora no puedo, estoy cocinar.",
+            "B) Ahora no puedo, estoy cocinando.",
+            "C) Ahora no puedo, tengo cocinando.",
+            "D) Ahora no puedo, soy cocinando."
+          ],
+          "correct_answer": "B",
+          "explanation": "For an action in progress you use estar + gerund."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which sentence is about every week, not about this moment?",
+          "options": [
+            "A) Mira, Irene está corriendo.",
+            "B) Irene corre los lunes.",
+            "C) Irene está corriendo en el parque ahora.",
+            "D) Irene está corriendo."
+          ],
+          "correct_answer": "B",
+          "explanation": "Habits take the simple present, not estar + gerund."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Quién está ___ la guitarra? (tocar)",
+          "options": [],
+          "correct_answer": "tocando",
+          "explanation": "Verbs in -ar have a gerund in -ando."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estamos ___ los deberes en la cocina. (hacer)",
+          "options": [],
+          "correct_answer": "haciendo",
+          "explanation": "Verbs in -er have a gerund in -iendo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Irene está ___ un correo a su jefa. (escribir)",
+          "options": [],
+          "correct_answer": "escribiendo",
+          "explanation": "Verbs in -ir have a gerund in -iendo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Con quién ___ hablando, Samuel? (estar)",
+          "options": [],
+          "correct_answer": "estás",
+          "explanation": "You ask one friend: estás hablando."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El niño está ___ otro helado. (pedir)",
+          "options": [],
+          "correct_answer": "pidiendo",
+          "explanation": "Pedir changes e to i in the gerund: pidiendo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los vecinos ___ pintando la casa. (estar)",
+          "options": [],
+          "correct_answer": "están",
+          "explanation": "They are several people: están."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Estáis ___ el mismo libro? (leer)",
+          "options": [],
+          "correct_answer": "leyendo",
+          "explanation": "Between two vowels -iendo becomes -yendo: leyendo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La gente está ___ del cine. (salir)",
+          "options": [],
+          "correct_answer": "saliendo",
+          "explanation": "Salir is regular in the gerund: saliendo."
+        },
+        {
+          "type": "correction",
+          "question": "Estoy busco mis gafas.",
+          "options": [],
+          "correct_answer": "Estoy buscando mis gafas.",
+          "explanation": "After estoy you need the gerund."
+        },
+        {
+          "type": "correction",
+          "question": "Las niñas están corrando por la playa.",
+          "options": [],
+          "correct_answer": "Las niñas están corriendo por la playa.",
+          "explanation": "Verbs in -er take -iendo, not -ando."
+        },
+        {
+          "type": "correction",
+          "question": "¿Por qué eres llorando, Noa?",
+          "options": [],
+          "correct_answer": "¿Por qué estás llorando, Noa?",
+          "explanation": "The gerund goes with estar."
+        },
+        {
+          "type": "correction",
+          "question": "Mi hermano está dormendo en el sofá.",
+          "options": [],
+          "correct_answer": "Mi hermano está durmiendo en el sofá.",
+          "explanation": "Dormir changes o to u in the gerund: durmiendo."
+        },
+        {
+          "type": "correction",
+          "question": "Espera, estoy me vistiendo.",
+          "options": [],
+          "correct_answer": "Espera, estoy vistiéndome.",
+          "explanation": "The pronoun joins the end of the gerund. Me estoy vistiendo is also right."
+        },
+        {
+          "type": "correction",
+          "question": "No estoy sabiendo la respuesta.",
+          "options": [],
+          "correct_answer": "No sé la respuesta.",
+          "explanation": "Saber doesn't go in this form: you say no sé."
+        },
+        {
+          "type": "correction",
+          "question": "El agua está caendo al suelo.",
+          "options": [],
+          "correct_answer": "El agua está cayendo al suelo.",
+          "explanation": "Between two vowels -iendo becomes -yendo: cayendo."
+        },
+        {
+          "type": "translation",
+          "question": "The baby is crying.",
+          "options": [],
+          "correct_answer": "El bebé está llorando.",
+          "explanation": "An action now is estar + gerund."
+        },
+        {
+          "type": "translation",
+          "question": "I'm preparing a surprise for Alicia.",
+          "options": [],
+          "correct_answer": "Estoy preparando una sorpresa para Alicia.",
+          "explanation": "Verbs in -ar have a gerund in -ando."
+        },
+        {
+          "type": "translation",
+          "question": "What are you eating, Bruno?",
+          "options": [],
+          "correct_answer": "¿Qué estás comiendo, Bruno?",
+          "explanation": "You ask one friend about this moment: estás comiendo."
+        },
+        {
+          "type": "translation",
+          "question": "We're having breakfast in the garden.",
+          "options": [],
+          "correct_answer": "Estamos desayunando en el jardín.",
+          "explanation": "Desayunar is one word for 'to have breakfast'."
+        },
+        {
+          "type": "translation",
+          "question": "It isn't raining now.",
+          "options": [],
+          "correct_answer": "Ahora no está lloviendo.",
+          "explanation": "Llover is regular in the gerund, and no stands before está."
+        },
+        {
+          "type": "translation",
+          "question": "Who is singing in the shower?",
+          "options": [],
+          "correct_answer": "¿Quién está cantando en la ducha?",
+          "explanation": "Quién takes the singular está."
+        },
+        {
+          "type": "translation",
+          "question": "They're building a new bridge.",
+          "options": [],
+          "correct_answer": "Están construyendo un puente nuevo.",
+          "explanation": "Between two vowels -iendo becomes -yendo: construyendo."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_4",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿___ vivido alguna vez en otro país?",
+          "options": [
+            "A) Tienes",
+            "B) Has",
+            "C) Haces",
+            "D) Eres"
+          ],
+          "correct_answer": "B",
+          "explanation": "The perfect always takes haber, never ser or tener."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Todavía no hemos ___ esa serie.",
+          "options": [
+            "A) viendo",
+            "B) vido",
+            "C) veído",
+            "D) visto"
+          ],
+          "correct_answer": "D",
+          "explanation": "The participle of ver is irregular: visto."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis tíos han ___ hoy de Grecia.",
+          "options": [
+            "A) vuelto",
+            "B) volviendo",
+            "C) vuelvido",
+            "D) volvido"
+          ],
+          "correct_answer": "A",
+          "explanation": "The participle of volver is irregular: vuelto."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Chicos, ¿habéis ___ las ventanas?",
+          "options": [
+            "A) abriendo",
+            "B) abrido",
+            "C) abierto",
+            "D) abiertas"
+          ],
+          "correct_answer": "C",
+          "explanation": "The participle of abrir is abierto, and after haber it never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Esta mañana ___ caído de la bici.",
+          "options": [
+            "A) me soy",
+            "B) he me",
+            "C) me tengo",
+            "D) me he"
+          ],
+          "correct_answer": "D",
+          "explanation": "The pronoun stands before haber: me he caído."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Cuántas veces ___ llamado tu madre hoy?",
+          "options": [
+            "A) ha",
+            "B) han",
+            "C) has",
+            "D) he"
+          ],
+          "correct_answer": "A",
+          "explanation": "Tu madre is one person, so you need ha."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You were late for work this morning. Why? Which sentence is right?",
+          "options": [
+            "A) He pierdo el autobús.",
+            "B) He perdida el autobús.",
+            "C) He perdido el autobús.",
+            "D) Tengo perdido el autobús."
+          ],
+          "correct_answer": "C",
+          "explanation": "The perfect is he + participle, and the participle ends in -o."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Has leído este libro?' You finished it on Monday. What do you say?",
+          "options": [
+            "A) Sí, ya lo he leer.",
+            "B) Sí, ya lo he leído.",
+            "C) Sí, todavía lo he leído.",
+            "D) No, todavía no lo he leído."
+          ],
+          "correct_answer": "B",
+          "explanation": "Ya means 'already'. Todavía no means 'not yet'."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta semana mis padres ___ comprado un coche. (haber)",
+          "options": [],
+          "correct_answer": "han",
+          "explanation": "They are two people: han comprado."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué habéis ___ con mis libros? (hacer)",
+          "options": [],
+          "correct_answer": "hecho",
+          "explanation": "The participle of hacer is irregular: hecho."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi mujer y yo nunca ___ viajado en avión. (haber)",
+          "options": [],
+          "correct_answer": "hemos",
+          "explanation": "My wife and I are nosotros: hemos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy el médico ___ llegado tarde. (haber)",
+          "options": [],
+          "correct_answer": "ha",
+          "explanation": "One person: ha llegado."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Todavía no he ___ la carta. (escribir)",
+          "options": [],
+          "correct_answer": "escrito",
+          "explanation": "The participle of escribir is irregular: escrito."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Te ___ lavado las manos, Iker? (haber)",
+          "options": [],
+          "correct_answer": "has",
+          "explanation": "You ask one child: has, and te stands before it."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este año hemos ___ mucho trabajo. (tener)",
+          "options": [],
+          "correct_answer": "tenido",
+          "explanation": "Verbs in -er have a participle in -ido."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nunca he ___ en un tren. (dormir)",
+          "options": [],
+          "correct_answer": "dormido",
+          "explanation": "Verbs in -ir have a participle in -ido."
+        },
+        {
+          "type": "correction",
+          "question": "¿Has hacido la cama?",
+          "options": [],
+          "correct_answer": "¿Has hecho la cama?",
+          "explanation": "The participle of hacer is irregular: hecho."
+        },
+        {
+          "type": "correction",
+          "question": "Esta mañana soy ido al mercado.",
+          "options": [],
+          "correct_answer": "Esta mañana he ido al mercado.",
+          "explanation": "The perfect always takes haber, also with ir."
+        },
+        {
+          "type": "correction",
+          "question": "¿Tus amigos han ya llegado?",
+          "options": [],
+          "correct_answer": "¿Tus amigos ya han llegado?",
+          "explanation": "Nothing stands between haber and the participle, and ya goes before them here."
+        },
+        {
+          "type": "correction",
+          "question": "Hoy ha comido demasiado. (you talk about yourself)",
+          "options": [],
+          "correct_answer": "Hoy he comido demasiado.",
+          "explanation": "The yo form of haber is he."
+        },
+        {
+          "type": "correction",
+          "question": "Las niñas han rota una silla.",
+          "options": [],
+          "correct_answer": "Las niñas han roto una silla.",
+          "explanation": "After haber the participle always ends in -o."
+        },
+        {
+          "type": "correction",
+          "question": "Yo nunca he decido eso.",
+          "options": [],
+          "correct_answer": "Yo nunca he dicho eso.",
+          "explanation": "The participle of decir is irregular: dicho."
+        },
+        {
+          "type": "correction",
+          "question": "¿Os han divertido en la fiesta, chicos?",
+          "options": [],
+          "correct_answer": "¿Os habéis divertido en la fiesta, chicos?",
+          "explanation": "Os goes with vosotros: habéis."
+        },
+        {
+          "type": "translation",
+          "question": "Have you seen my keys, Irene?",
+          "options": [],
+          "correct_answer": "¿Has visto mis llaves, Irene?",
+          "explanation": "The participle of ver is visto."
+        },
+        {
+          "type": "translation",
+          "question": "We haven't eaten anything today.",
+          "options": [],
+          "correct_answer": "Hoy no hemos comido nada.",
+          "explanation": "No stands before haber, and nada after the participle."
+        },
+        {
+          "type": "translation",
+          "question": "The doctor has written the address here.",
+          "options": [],
+          "correct_answer": "La médica ha escrito la dirección aquí.",
+          "explanation": "Escrito is irregular. A man is el médico."
+        },
+        {
+          "type": "translation",
+          "question": "They've never tried octopus.",
+          "options": [],
+          "correct_answer": "Nunca han probado el pulpo.",
+          "explanation": "Before the verb nunca stands without no."
+        },
+        {
+          "type": "translation",
+          "question": "Have the children gone to bed yet?",
+          "options": [],
+          "correct_answer": "¿Ya se han acostado los niños?",
+          "explanation": "In a question 'yet' is ya. The pronoun se stands before han."
+        },
+        {
+          "type": "translation",
+          "question": "I've been to the dentist this afternoon.",
+          "options": [],
+          "correct_answer": "Esta tarde he ido al dentista.",
+          "explanation": "Esta tarde is part of today, so Spain uses the perfect."
+        },
+        {
+          "type": "translation",
+          "question": "It has rained a lot this week.",
+          "options": [],
+          "correct_answer": "Ha llovido mucho esta semana.",
+          "explanation": "The week isn't over, so you use the perfect."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_5",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Ayer yo ___ solo en la oficina.",
+          "options": [
+            "A) comí",
+            "B) comió",
+            "C) comiste",
+            "D) comieron"
+          ],
+          "correct_answer": "A",
+          "explanation": "The yo form of -er verbs ends in -í."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Dónde ___, chicos?",
+          "options": [
+            "A) nacisteis",
+            "B) nacieron",
+            "C) nacimos",
+            "D) naciste"
+          ],
+          "correct_answer": "A",
+          "explanation": "Vosotros takes -isteis in -er and -ir verbs."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Anoche Irene ___ a las once.",
+          "options": [
+            "A) se acostaron",
+            "B) se acosté",
+            "C) se acostó",
+            "D) acostó"
+          ],
+          "correct_answer": "C",
+          "explanation": "One person: -ó, and acostarse needs se."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El martes pasado yo no ___ ir a clase.",
+          "options": [
+            "A) podí",
+            "B) pude",
+            "C) pudieron",
+            "D) pudo"
+          ],
+          "correct_answer": "B",
+          "explanation": "Poder is irregular: yo pude, without an accent."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis padres me ___ dinero para el viaje.",
+          "options": [
+            "A) daron",
+            "B) diaron",
+            "C) dieron",
+            "D) dio"
+          ],
+          "correct_answer": "C",
+          "explanation": "Dar is irregular in the preterite: di, dio, dieron."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Samuel ___ una hamburguesa y una cerveza.",
+          "options": [
+            "A) pedí",
+            "B) pidieron",
+            "C) pedió",
+            "D) pidió"
+          ],
+          "correct_answer": "D",
+          "explanation": "Pedir changes e to i for él and ellos: pidió."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You bought your bike in March and now it's May. What do you say?",
+          "options": [
+            "A) La compré desde dos meses.",
+            "B) La compré dos meses hace.",
+            "C) La compré en dos meses.",
+            "D) La compré hace dos meses."
+          ],
+          "correct_answer": "D",
+          "explanation": "'Two months ago' is hace dos meses, with hace first."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Fuimos a casa de Irene.' Which verb is this?",
+          "options": [
+            "A) hacer",
+            "B) ir",
+            "C) ser",
+            "D) estar"
+          ],
+          "correct_answer": "B",
+          "explanation": "Ir and ser have the same preterite. A casa shows movement, so it is ir."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Ayer yo ___ al tenis con mi primo. (jugar)",
+          "options": [],
+          "correct_answer": "jugué",
+          "explanation": "Before e, g becomes gu: jugué."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué ___ el domingo pasado, Samuel? (hacer)",
+          "options": [],
+          "correct_answer": "hiciste",
+          "explanation": "Hacer is irregular: hice, hiciste, hizo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis abuelos se ___ en una boda hace cincuenta años. (conocer)",
+          "options": [],
+          "correct_answer": "conocieron",
+          "explanation": "Ellos takes -ieron in -er and -ir verbs."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Anoche vosotros ___ muy tarde. (volver)",
+          "options": [],
+          "correct_answer": "volvisteis",
+          "explanation": "In the preterite the o of volver doesn't change: volvisteis."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El mes pasado Irene ___ diez días en Roma. (estar)",
+          "options": [],
+          "correct_answer": "estuvo",
+          "explanation": "Estar is irregular: estuve, estuviste, estuvo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo ___ la cena el sábado pasado. (pagar)",
+          "options": [],
+          "correct_answer": "pagué",
+          "explanation": "Before e, g becomes gu: pagué."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Ayer los niños ___ un cuento en clase. (leer)",
+          "options": [],
+          "correct_answer": "leyeron",
+          "explanation": "Between two vowels i becomes y: leyeron."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El sábado pasado mis amigos me ___ una tarta. (hacer)",
+          "options": [],
+          "correct_answer": "hicieron",
+          "explanation": "Hacer is irregular: hicieron, without an accent."
+        },
+        {
+          "type": "correction",
+          "question": "Anoche hizimos una fiesta en casa.",
+          "options": [],
+          "correct_answer": "Anoche hicimos una fiesta en casa.",
+          "explanation": "Only hizo has a z. The other forms have a c: hicimos."
+        },
+        {
+          "type": "correction",
+          "question": "Ayer yo buscé trabajo por internet.",
+          "options": [],
+          "correct_answer": "Ayer yo busqué trabajo por internet.",
+          "explanation": "Before e, c becomes qu: busqué."
+        },
+        {
+          "type": "correction",
+          "question": "Mis primos venieron a la boda en tren.",
+          "options": [],
+          "correct_answer": "Mis primos vinieron a la boda en tren.",
+          "explanation": "Venir is irregular: vine, vino, vinieron."
+        },
+        {
+          "type": "correction",
+          "question": "Los turistas pedieron un plano en el hotel.",
+          "options": [],
+          "correct_answer": "Los turistas pidieron un plano en el hotel.",
+          "explanation": "Pedir changes e to i for él and ellos: pidieron."
+        },
+        {
+          "type": "correction",
+          "question": "El sábado tú comistes muy poco.",
+          "options": [],
+          "correct_answer": "El sábado tú comiste muy poco.",
+          "explanation": "The tú form of the preterite has no -s at the end."
+        },
+        {
+          "type": "correction",
+          "question": "Anteayer mi hermana puse la mesa.",
+          "options": [],
+          "correct_answer": "Anteayer mi hermana puso la mesa.",
+          "explanation": "Puse is for yo. For ella it is puso."
+        },
+        {
+          "type": "correction",
+          "question": "El año pasado nosotros viajemos a Italia.",
+          "options": [],
+          "correct_answer": "El año pasado nosotros viajamos a Italia.",
+          "explanation": "Verbs in -ar have -amos in the preterite too."
+        },
+        {
+          "type": "translation",
+          "question": "I lost my wallet on the train yesterday.",
+          "options": [],
+          "correct_answer": "Ayer perdí la cartera en el tren.",
+          "explanation": "Perder is regular in the preterite: perdí."
+        },
+        {
+          "type": "translation",
+          "question": "My parents arrived at midnight.",
+          "options": [],
+          "correct_answer": "Mis padres llegaron a medianoche.",
+          "explanation": "Ellos takes -aron in -ar verbs. A las doce de la noche is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "Did you see the match last night? (to two friends)",
+          "options": [],
+          "correct_answer": "¿Visteis el partido anoche?",
+          "explanation": "The vosotros form of ver is visteis, without an accent."
+        },
+        {
+          "type": "translation",
+          "question": "We walked ten kilometres on Sunday.",
+          "options": [],
+          "correct_answer": "El domingo caminamos diez kilómetros.",
+          "explanation": "Anduvimos, from andar, is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "She lived in Paris for two years.",
+          "options": [],
+          "correct_answer": "Vivió dos años en París.",
+          "explanation": "The two years are finished, so you use the preterite."
+        },
+        {
+          "type": "translation",
+          "question": "The train left an hour ago.",
+          "options": [],
+          "correct_answer": "El tren salió hace una hora.",
+          "explanation": "'An hour ago' is hace una hora. In Spain ha salido is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "He didn't want to come.",
+          "options": [],
+          "correct_answer": "No quiso venir.",
+          "explanation": "Querer is irregular: quise, quisiste, quiso."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_6",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Esta mañana ___ dos veces. (in Spain)",
+          "options": [
+            "A) voy a desayunar",
+            "B) desayunaba",
+            "C) he desayunado",
+            "D) desayuné"
+          ],
+          "correct_answer": "C",
+          "explanation": "Esta mañana is part of today, so Spain uses the perfect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El invierno pasado no ___ ni un día.",
+          "options": [
+            "A) nevó",
+            "B) ha nevado",
+            "C) va a nevar",
+            "D) nieva"
+          ],
+          "correct_answer": "A",
+          "explanation": "El invierno pasado is over: preterite."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ alguna vez en barco? (in Spain)",
+          "options": [
+            "A) Habéis viajar",
+            "B) Viajáis",
+            "C) Viajasteis",
+            "D) Habéis viajado"
+          ],
+          "correct_answer": "D",
+          "explanation": "You ask about experiences in life, with alguna vez: perfect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En 2019 el pueblo ___ su primera biblioteca.",
+          "options": [
+            "A) abrir",
+            "B) abrió",
+            "C) va a abrir",
+            "D) ha abierto"
+          ],
+          "correct_answer": "B",
+          "explanation": "A finished year takes the preterite."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Anoche ___ con mi abuela.",
+          "options": [
+            "A) he soñado",
+            "B) soñar",
+            "C) soñé",
+            "D) sueño"
+          ],
+          "correct_answer": "C",
+          "explanation": "Anoche is a finished time: preterite."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Este año ya ___ dos veces al dentista. (in Spain)",
+          "options": [
+            "A) voy",
+            "B) fui",
+            "C) iba",
+            "D) he ido"
+          ],
+          "correct_answer": "D",
+          "explanation": "Este año isn't over, and you have ya: perfect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which time expression goes with 'llegaron'? (in Spain)",
+          "options": [
+            "A) anteayer",
+            "B) esta semana",
+            "C) este mes",
+            "D) hoy"
+          ],
+          "correct_answer": "A",
+          "explanation": "Anteayer is finished. The others are still going on and take the perfect in Spain."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Qué has hecho hoy?' Which answer fits?",
+          "options": [
+            "A) Estoy en casa todos los domingos.",
+            "B) He estado en casa todo el día.",
+            "C) Mañana voy a estar en casa.",
+            "D) Estuve en casa el lunes."
+          ],
+          "correct_answer": "B",
+          "explanation": "The question is about today and in the perfect, and so is the answer."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El verano pasado mi novio y yo ___ un piso en la costa. (alquilar)",
+          "options": [],
+          "correct_answer": "alquilamos",
+          "explanation": "El verano pasado is a finished time: preterite."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta semana Bruno y yo no ___ visto a los vecinos. (haber)",
+          "options": [],
+          "correct_answer": "hemos",
+          "explanation": "Esta semana isn't over: hemos visto."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi padre ___ en Cuba de 1990 a 1995. (vivir)",
+          "options": [],
+          "correct_answer": "vivió",
+          "explanation": "You know the start and the end, so you use the preterite."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy Irene ___ salido pronto de la oficina. (haber)",
+          "options": [],
+          "correct_answer": "ha",
+          "explanation": "Hoy takes the perfect in Spain: ha salido."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿A qué hora te ___ anoche, Samuel? (acostarse)",
+          "options": [],
+          "correct_answer": "acostaste",
+          "explanation": "Anoche takes the preterite: te acostaste."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Yo todavía no ___ terminado de leer tu novela. (haber)",
+          "options": [],
+          "correct_answer": "he",
+          "explanation": "Todavía no goes with the perfect in Spain."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Ayer yo ___ tres horas en el hospital. (estar)",
+          "options": [],
+          "correct_answer": "estuve",
+          "explanation": "Ayer takes the preterite, and estar is irregular."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Ya ___ elegido el hotel, chicos? (haber)",
+          "options": [],
+          "correct_answer": "habéis",
+          "explanation": "Ya with a question about now takes the perfect."
+        },
+        {
+          "type": "correction",
+          "question": "El jueves pasado he ido al teatro.",
+          "options": [],
+          "correct_answer": "El jueves pasado fui al teatro.",
+          "explanation": "El jueves pasado is finished: preterite."
+        },
+        {
+          "type": "correction",
+          "question": "Hace un año hemos comprado este piso.",
+          "options": [],
+          "correct_answer": "Hace un año compramos este piso.",
+          "explanation": "Hace un año means 'a year ago' and takes the preterite."
+        },
+        {
+          "type": "correction",
+          "question": "Esta mañana perdí el autobús. (you say this at lunch, in Spain)",
+          "options": [],
+          "correct_answer": "Esta mañana he perdido el autobús.",
+          "explanation": "It is still the same day, so Spain uses the perfect."
+        },
+        {
+          "type": "correction",
+          "question": "Anoche los vecinos han hecho mucho ruido.",
+          "options": [],
+          "correct_answer": "Anoche los vecinos hicieron mucho ruido.",
+          "explanation": "Anoche takes the preterite."
+        },
+        {
+          "type": "correction",
+          "question": "¿Fuiste alguna vez a la ópera? (in Spain)",
+          "options": [],
+          "correct_answer": "¿Has ido alguna vez a la ópera?",
+          "explanation": "With alguna vez you ask about life until now: perfect."
+        },
+        {
+          "type": "correction",
+          "question": "En 1992 Barcelona ha organizado los Juegos Olímpicos.",
+          "options": [],
+          "correct_answer": "En 1992 Barcelona organizó los Juegos Olímpicos.",
+          "explanation": "A finished year takes the preterite."
+        },
+        {
+          "type": "correction",
+          "question": "Mis hijos no comieron todavía. (in Spain)",
+          "options": [],
+          "correct_answer": "Mis hijos no han comido todavía.",
+          "explanation": "Todavía no goes with the perfect: it can still happen."
+        },
+        {
+          "type": "translation",
+          "question": "I've bought a lot of things today.",
+          "options": [],
+          "correct_answer": "Hoy he comprado muchas cosas.",
+          "explanation": "Hoy takes the perfect in Spain."
+        },
+        {
+          "type": "translation",
+          "question": "I bought these shoes last week.",
+          "options": [],
+          "correct_answer": "La semana pasada compré estos zapatos.",
+          "explanation": "La semana pasada is finished: preterite."
+        },
+        {
+          "type": "translation",
+          "question": "They've never been to Spain.",
+          "options": [],
+          "correct_answer": "Nunca han estado en España.",
+          "explanation": "Nunca, about life until now, takes the perfect."
+        },
+        {
+          "type": "translation",
+          "question": "Alicia was in Rome last year.",
+          "options": [],
+          "correct_answer": "Alicia estuvo en Roma el año pasado.",
+          "explanation": "El año pasado takes the preterite: estuvo."
+        },
+        {
+          "type": "translation",
+          "question": "Have you had lunch yet, Bruno?",
+          "options": [],
+          "correct_answer": "¿Ya has comido, Bruno?",
+          "explanation": "In a question 'yet' is ya. ¿Has comido ya? is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "My grandfather died in 2012.",
+          "options": [],
+          "correct_answer": "Mi abuelo murió en 2012.",
+          "explanation": "A date takes the preterite. Morir changes o to u: murió."
+        },
+        {
+          "type": "translation",
+          "question": "This month we've worked a lot.",
+          "options": [],
+          "correct_answer": "Este mes hemos trabajado mucho.",
+          "explanation": "Este mes isn't over: perfect."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_7",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Antes mis hermanos ___ habitación.",
+          "options": [
+            "A) compartían",
+            "B) compartíamos",
+            "C) compartía",
+            "D) comparten"
+          ],
+          "correct_answer": "A",
+          "explanation": "Mis hermanos is 'they', and antes describes how things used to be: compartían."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Cuando mi madre ___ pequeña, vivía en Cuba.",
+          "options": [
+            "A) hacía",
+            "B) era",
+            "C) estaba",
+            "D) tenía"
+          ],
+          "correct_answer": "B",
+          "explanation": "'To be little' as a child is ser pequeña."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En aquella foto mi padre ___ barba.",
+          "options": [
+            "A) llevaban",
+            "B) llevábamos",
+            "C) llevaba",
+            "D) llevabas"
+          ],
+          "correct_answer": "C",
+          "explanation": "You describe one person in the past: llevaba."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vosotros ___ muy traviesos de niños.",
+          "options": [
+            "A) eran",
+            "B) éramos",
+            "C) ibais",
+            "D) erais"
+          ],
+          "correct_answer": "D",
+          "explanation": "The vosotros form of ser is erais. Traviesos describes you, so ibais is wrong."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Cuántos años ___ en aquella época?",
+          "options": [
+            "A) estabas",
+            "B) hacías",
+            "C) eras",
+            "D) tenías"
+          ],
+          "correct_answer": "D",
+          "explanation": "For somebody's age you use tener, also in the past."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "De joven, yo ___ muchos cómics.",
+          "options": [
+            "A) leías",
+            "B) leía",
+            "C) leemos",
+            "D) leían"
+          ],
+          "correct_answer": "B",
+          "explanation": "Verbs in -er have -ía in the yo form."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which sentence describes a person in the past?",
+          "options": [
+            "A) Tenía el pelo largo y rubio.",
+            "B) Va a cortarse el pelo.",
+            "C) Tiene el pelo largo.",
+            "D) Se cortó el pelo."
+          ],
+          "correct_answer": "A",
+          "explanation": "Descriptions in the past take the imperfect."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You don't live in Madrid any more. What do you say?",
+          "options": [
+            "A) Todavía vivo en Madrid.",
+            "B) Voy a vivir en Madrid.",
+            "C) Antes vivía en Madrid.",
+            "D) Ahora vivo en Madrid."
+          ],
+          "correct_answer": "C",
+          "explanation": "Antes + imperfect says that something isn't true now."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis abuelos ___ en una casa sin agua caliente. (vivir, imperfect)",
+          "options": [],
+          "correct_answer": "vivían",
+          "explanation": "You describe their life in the past: vivían."
+        },
+        {
+          "type": "fill_blank",
+          "question": "De niño, yo ___ en la cama de mi hermano. (dormir, imperfect)",
+          "options": [],
+          "correct_answer": "dormía",
+          "explanation": "A habit in the past. In the imperfect the vowel doesn't change."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Antes Irene y yo nos ___ todos los días. (ver, imperfect)",
+          "options": [],
+          "correct_answer": "veíamos",
+          "explanation": "Ver is irregular in the imperfect: veía, veíamos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En el colegio nosotros ___ uniforme. (llevar, imperfect)",
+          "options": [],
+          "correct_answer": "llevábamos",
+          "explanation": "The nosotros form of -ar verbs has an accent: llevábamos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿A qué ___ de pequeños, chicos? (jugar, imperfect)",
+          "options": [],
+          "correct_answer": "jugabais",
+          "explanation": "The vosotros form of -ar verbs is -abais."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi abuela siempre ___ la verdad. (decir, imperfect)",
+          "options": [],
+          "correct_answer": "decía",
+          "explanation": "Decir is regular in the imperfect: decía."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Antes las cartas ___ más importantes que ahora. (ser, imperfect)",
+          "options": [],
+          "correct_answer": "eran",
+          "explanation": "Ser is irregular: era, eras, era, éramos, erais, eran."
+        },
+        {
+          "type": "fill_blank",
+          "question": "De pequeño, yo ___ ser piloto. (querer, imperfect)",
+          "options": [],
+          "correct_answer": "quería",
+          "explanation": "A wish that you had for a long time takes the imperfect."
+        },
+        {
+          "type": "correction",
+          "question": "De pequeña, Irene fue a nadar todos los viernes.",
+          "options": [],
+          "correct_answer": "De pequeña, Irene iba a nadar todos los viernes.",
+          "explanation": "Todos los viernes is a habit, so you need the imperfect iba."
+        },
+        {
+          "type": "correction",
+          "question": "Antes mis tíos tenieron una tienda de ropa.",
+          "options": [],
+          "correct_answer": "Antes mis tíos tenían una tienda de ropa.",
+          "explanation": "You describe how things were before: tenían."
+        },
+        {
+          "type": "correction",
+          "question": "Cuando era seis años, me daban miedo los perros.",
+          "options": [],
+          "correct_answer": "Cuando tenía seis años, me daban miedo los perros.",
+          "explanation": "For age you use tener: tenía seis años."
+        },
+        {
+          "type": "correction",
+          "question": "Mi abuelo trabajía en una mina.",
+          "options": [],
+          "correct_answer": "Mi abuelo trabajaba en una mina.",
+          "explanation": "Verbs in -ar have -aba, not -ía."
+        },
+        {
+          "type": "correction",
+          "question": "De niños, mi hermano y yo dormían en la misma habitación.",
+          "options": [],
+          "correct_answer": "De niños, mi hermano y yo dormíamos en la misma habitación.",
+          "explanation": "Mi hermano y yo means nosotros: dormíamos."
+        },
+        {
+          "type": "correction",
+          "question": "Antes yo no usé gafas.",
+          "options": [],
+          "correct_answer": "Antes yo no usaba gafas.",
+          "explanation": "Antes describes a situation in the past: usaba."
+        },
+        {
+          "type": "correction",
+          "question": "Ayer a las ocho ya es de noche.",
+          "options": [],
+          "correct_answer": "Ayer a las ocho ya era de noche.",
+          "explanation": "Time in the past takes the imperfect: era."
+        },
+        {
+          "type": "translation",
+          "question": "As a child, I was afraid of the dark.",
+          "options": [],
+          "correct_answer": "De niño, tenía miedo de la oscuridad.",
+          "explanation": "A feeling over a long time takes the imperfect. A woman says de niña."
+        },
+        {
+          "type": "translation",
+          "question": "My grandparents had a farm.",
+          "options": [],
+          "correct_answer": "Mis abuelos tenían una granja.",
+          "explanation": "You describe their life: imperfect."
+        },
+        {
+          "type": "translation",
+          "question": "We used to eat fish on Fridays.",
+          "options": [],
+          "correct_answer": "Los viernes comíamos pescado.",
+          "explanation": "'Used to' is a habit: imperfect."
+        },
+        {
+          "type": "translation",
+          "question": "It was cold and there was nobody in the street.",
+          "options": [],
+          "correct_answer": "Hacía frío y no había nadie en la calle.",
+          "explanation": "Weather and background take the imperfect."
+        },
+        {
+          "type": "translation",
+          "question": "My father was a postman.",
+          "options": [],
+          "correct_answer": "Mi padre era cartero.",
+          "explanation": "A job in the past, as a description: era, without an article."
+        },
+        {
+          "type": "translation",
+          "question": "The houses were small and white.",
+          "options": [],
+          "correct_answer": "Las casas eran pequeñas y blancas.",
+          "explanation": "Descriptions in the past take the imperfect: eran."
+        },
+        {
+          "type": "translation",
+          "question": "Did you use to have long hair, Samuel?",
+          "options": [],
+          "correct_answer": "¿Antes tenías el pelo largo, Samuel?",
+          "explanation": "'Did you use to' is antes + imperfect."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_8",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿Los billetes? ___ tengo en el bolso.",
+          "options": [
+            "A) Las",
+            "B) Lo",
+            "C) Los",
+            "D) Les"
+          ],
+          "correct_answer": "C",
+          "explanation": "Los billetes is masculine plural and a direct object: los."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A mi hermana ___ he comprado unos pendientes.",
+          "options": [
+            "A) la",
+            "B) lo",
+            "C) les",
+            "D) le"
+          ],
+          "correct_answer": "D",
+          "explanation": "You buy something for her: the indirect object is le, also for women."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "— ¿Me dejas tu boli? — Sí, ___ dejo.",
+          "options": [
+            "A) te le",
+            "B) te lo",
+            "C) te la",
+            "D) lo te"
+          ],
+          "correct_answer": "B",
+          "explanation": "The person comes first and the thing second: te lo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis vecinos ___ han invitado a Irene y a mí.",
+          "options": [
+            "A) os",
+            "B) se",
+            "C) nos",
+            "D) les"
+          ],
+          "correct_answer": "C",
+          "explanation": "Irene and I are 'us': nos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿La tarta? ___ yo.",
+          "options": [
+            "A) La he hecho",
+            "B) He la hecho",
+            "C) La he hecha",
+            "D) Lo he hecho"
+          ],
+          "correct_answer": "A",
+          "explanation": "La stands before haber, and the participle doesn't change."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Rubén no tiene tu número. ¿___ das tú?",
+          "options": [
+            "A) Se lo",
+            "B) Les lo",
+            "C) Le lo",
+            "D) Lo se"
+          ],
+          "correct_answer": "A",
+          "explanation": "Before lo, le becomes se: se lo das."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A friend writes: 'Te las mando mañana.' What are you going to get?",
+          "options": [
+            "A) un libro",
+            "B) unas fotos",
+            "C) una carta",
+            "D) unos documentos"
+          ],
+          "correct_answer": "B",
+          "explanation": "Las stands for something feminine and plural."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you ask a friend for help?",
+          "options": [
+            "A) ¿Puedes me ayudar?",
+            "B) ¿Puedes ayudar mí?",
+            "C) ¿Puedes ayudar yo?",
+            "D) ¿Puedes ayudarme?"
+          ],
+          "correct_answer": "D",
+          "explanation": "The pronoun joins the infinitive or stands before puedes, never between them."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estas naranjas son muy buenas. ¿___ compramos? (them)",
+          "options": [],
+          "correct_answer": "Las",
+          "explanation": "Naranjas is feminine plural: las."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿El coche? Mi padre ___ lleva al taller mañana. (it)",
+          "options": [],
+          "correct_answer": "lo",
+          "explanation": "Coche is masculine singular: lo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A mis hijos no ___ doy mucho chocolate. (to them)",
+          "options": [],
+          "correct_answer": "les",
+          "explanation": "You give something to them: les."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Chicos, ___ espero en la puerta del cine. (you)",
+          "options": [],
+          "correct_answer": "os",
+          "explanation": "You speak to several friends: os."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Tienes un minuto? ___ quiero contar una cosa. (to you, informal)",
+          "options": [],
+          "correct_answer": "Te",
+          "explanation": "You tell something to one friend: te."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Necesito tu ayuda. ¿___ acompañas al banco? (me)",
+          "options": [],
+          "correct_answer": "Me",
+          "explanation": "'Me' as an object is me, before the verb."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta canción es preciosa. ¿___ conoces? (it)",
+          "options": [],
+          "correct_answer": "La",
+          "explanation": "Canción is feminine singular: la."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi jefe quiere estos papeles hoy. ___ los voy a dar ahora. (to him)",
+          "options": [],
+          "correct_answer": "Se",
+          "explanation": "Before los, le becomes se."
+        },
+        {
+          "type": "correction",
+          "question": "¿Las llaves? Los tiene Irene.",
+          "options": [],
+          "correct_answer": "¿Las llaves? Las tiene Irene.",
+          "explanation": "Llaves is feminine plural: las."
+        },
+        {
+          "type": "correction",
+          "question": "A mi madre lo mando flores por su cumpleaños.",
+          "options": [],
+          "correct_answer": "A mi madre le mando flores por su cumpleaños.",
+          "explanation": "You send something to her: the indirect object is le."
+        },
+        {
+          "type": "correction",
+          "question": "¿Tu hermano? No conozco lo.",
+          "options": [],
+          "correct_answer": "¿Tu hermano? No lo conozco.",
+          "explanation": "The pronoun stands before the verb. Many people in Spain say le conozco for a man."
+        },
+        {
+          "type": "correction",
+          "question": "¿El secreto? No le lo voy a contar a Bruno.",
+          "options": [],
+          "correct_answer": "¿El secreto? No se lo voy a contar a Bruno.",
+          "explanation": "Before lo, le becomes se."
+        },
+        {
+          "type": "correction",
+          "question": "¿Los zapatos? Estoy los limpiando.",
+          "options": [],
+          "correct_answer": "¿Los zapatos? Estoy limpiándolos.",
+          "explanation": "The pronoun joins the end of the gerund. Los estoy limpiando is right, too."
+        },
+        {
+          "type": "correction",
+          "question": "¿El periódico? No he lo leído todavía.",
+          "options": [],
+          "correct_answer": "¿El periódico? No lo he leído todavía.",
+          "explanation": "The pronoun stands before haber."
+        },
+        {
+          "type": "correction",
+          "question": "Alicia mi ha regalado este libro.",
+          "options": [],
+          "correct_answer": "Alicia me ha regalado este libro.",
+          "explanation": "The object pronoun is me. Mi means 'my'."
+        },
+        {
+          "type": "translation",
+          "question": "Where are my glasses? — I haven't seen them.",
+          "options": [],
+          "correct_answer": "¿Dónde están mis gafas? — No las he visto.",
+          "explanation": "Gafas is feminine plural: las, before haber."
+        },
+        {
+          "type": "translation",
+          "question": "I'm going to call you tomorrow, Irene.",
+          "options": [],
+          "correct_answer": "Te voy a llamar mañana, Irene.",
+          "explanation": "Voy a llamarte is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "She sent us a postcard from Italy.",
+          "options": [],
+          "correct_answer": "Nos mandó una postal desde Italia.",
+          "explanation": "'To us' is nos, before the verb."
+        },
+        {
+          "type": "translation",
+          "question": "My son? I'm waiting for him here.",
+          "options": [],
+          "correct_answer": "¿Mi hijo? Lo estoy esperando aquí.",
+          "explanation": "For a man many people in Spain say le: le estoy esperando."
+        },
+        {
+          "type": "translation",
+          "question": "Can you tell me the time, please? (informal, one person)",
+          "options": [],
+          "correct_answer": "¿Me puedes decir la hora, por favor?",
+          "explanation": "¿Puedes decirme la hora? is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "The bread? I bought it this morning.",
+          "options": [],
+          "correct_answer": "¿El pan? Lo he comprado esta mañana.",
+          "explanation": "Pan is masculine: lo. In Spain esta mañana takes the perfect."
+        },
+        {
+          "type": "translation",
+          "question": "I've given it to Samuel. (the book)",
+          "options": [],
+          "correct_answer": "Se lo he dado a Samuel.",
+          "explanation": "Before lo, le becomes se."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_9",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "No conozco ___ los padres de Irene.",
+          "options": [
+            "A) de",
+            "B) —",
+            "C) en",
+            "D) a"
+          ],
+          "correct_answer": "D",
+          "explanation": "A person as a direct object takes a."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Quieres ___ un café?",
+          "options": [
+            "A) en",
+            "B) —",
+            "C) de",
+            "D) a"
+          ],
+          "correct_answer": "B",
+          "explanation": "A thing as a direct object takes no a."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Hemos comprado ___ un ordenador para mi hijo.",
+          "options": [
+            "A) —",
+            "B) de",
+            "C) en",
+            "D) a"
+          ],
+          "correct_answer": "A",
+          "explanation": "The direct object is a thing, so there is no a."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "He visto ___ cartero en la escalera.",
+          "options": [
+            "A) el",
+            "B) a el",
+            "C) del",
+            "D) al"
+          ],
+          "correct_answer": "D",
+          "explanation": "A person takes a, and a + el becomes al."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Todos admiran ___ esa actriz.",
+          "options": [
+            "A) por",
+            "B) —",
+            "C) a",
+            "D) de"
+          ],
+          "correct_answer": "C",
+          "explanation": "The actress is a person: a esa actriz."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Anoche no llamé ___.",
+          "options": [
+            "A) a nadie",
+            "B) alguien",
+            "C) a alguien",
+            "D) nadie"
+          ],
+          "correct_answer": "A",
+          "explanation": "Nadie is about people, so it takes a. After no you say nadie, not alguien."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿A quién has visto?' Which answer is right?",
+          "options": [
+            "A) Mi profesora.",
+            "B) Con mi profesora.",
+            "C) A mi profesora.",
+            "D) De mi profesora."
+          ],
+          "correct_answer": "C",
+          "explanation": "The question has a, so the short answer has it too."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 'I'm looking for a flat'?",
+          "options": [
+            "A) Busco para un piso.",
+            "B) Busco un piso.",
+            "C) Busco por un piso.",
+            "D) Busco a un piso."
+          ],
+          "correct_answer": "B",
+          "explanation": "Buscar already means 'look for', and a thing takes no a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tengo que llamar ___ la dentista. (one word)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "The dentist is a person: llamar a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Habéis visto ___ hermano de Bruno? (a + the)",
+          "options": [],
+          "correct_answer": "al",
+          "explanation": "A person takes a, and a + el becomes al."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No quiero molestar a ___. (anybody)",
+          "options": [],
+          "correct_answer": "nadie",
+          "explanation": "In a negative sentence 'anybody' is nadie, here with a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿A ___ has invitado? — A todos mis compañeros. (who, plural)",
+          "options": [],
+          "correct_answer": "quiénes",
+          "explanation": "You ask about several people: a quiénes."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los miércoles cuido ___ mis sobrinos. (one word)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "Your nephews and nieces are people: cuidar a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estoy esperando a ___ muy especial. (somebody)",
+          "options": [],
+          "correct_answer": "alguien",
+          "explanation": "'Somebody' is alguien, and as a direct object it takes a."
+        },
+        {
+          "type": "fill_blank",
+          "question": "He saludado ___ vecino en el ascensor. (a + the)",
+          "options": [],
+          "correct_answer": "al",
+          "explanation": "A person takes a, and a + el becomes al."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Alicia vive en Dublín y echa de menos ___ su familia. (one word)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "Echar de menos means 'to miss'. People take a."
+        },
+        {
+          "type": "correction",
+          "question": "Mañana voy a ver mi abuela.",
+          "options": [],
+          "correct_answer": "Mañana voy a ver a mi abuela.",
+          "explanation": "Your grandmother is a person, so you need a."
+        },
+        {
+          "type": "correction",
+          "question": "He perdido a mi pasaporte.",
+          "options": [],
+          "correct_answer": "He perdido mi pasaporte.",
+          "explanation": "A passport is a thing: no a."
+        },
+        {
+          "type": "correction",
+          "question": "¿Quién has invitado a la boda?",
+          "options": [],
+          "correct_answer": "¿A quién has invitado a la boda?",
+          "explanation": "You invite somebody, so quién is the direct object here and needs a."
+        },
+        {
+          "type": "correction",
+          "question": "Conocemos el alcalde del pueblo.",
+          "options": [],
+          "correct_answer": "Conocemos al alcalde del pueblo.",
+          "explanation": "The mayor is a person: a + el = al."
+        },
+        {
+          "type": "correction",
+          "question": "Tengo a tres hermanos.",
+          "options": [],
+          "correct_answer": "Tengo tres hermanos.",
+          "explanation": "After tener there is normally no a before people."
+        },
+        {
+          "type": "correction",
+          "question": "Samuel ayuda su madre en la cocina.",
+          "options": [],
+          "correct_answer": "Samuel ayuda a su madre en la cocina.",
+          "explanation": "His mother is a person: ayudar a."
+        },
+        {
+          "type": "correction",
+          "question": "Estamos visitando al museo de la ciudad.",
+          "options": [],
+          "correct_answer": "Estamos visitando el museo de la ciudad.",
+          "explanation": "A museum is a place, so there is no a."
+        },
+        {
+          "type": "translation",
+          "question": "I've seen your brother at the gym.",
+          "options": [],
+          "correct_answer": "He visto a tu hermano en el gimnasio.",
+          "explanation": "A person as a direct object takes a."
+        },
+        {
+          "type": "translation",
+          "question": "We're waiting for the bus.",
+          "options": [],
+          "correct_answer": "Estamos esperando el autobús.",
+          "explanation": "Esperar needs no word for 'for', and a bus takes no a."
+        },
+        {
+          "type": "translation",
+          "question": "I don't know your neighbours, Alicia.",
+          "options": [],
+          "correct_answer": "No conozco a tus vecinos, Alicia.",
+          "explanation": "People take a: conocer a."
+        },
+        {
+          "type": "translation",
+          "question": "The teacher is helping Iker.",
+          "options": [],
+          "correct_answer": "La profesora está ayudando a Iker.",
+          "explanation": "A name of a person also takes a."
+        },
+        {
+          "type": "translation",
+          "question": "Irene has a new boyfriend.",
+          "options": [],
+          "correct_answer": "Irene tiene un novio nuevo.",
+          "explanation": "After tener there is no a."
+        },
+        {
+          "type": "translation",
+          "question": "They've invited my parents.",
+          "options": [],
+          "correct_answer": "Han invitado a mis padres.",
+          "explanation": "People take a: invitar a."
+        },
+        {
+          "type": "translation",
+          "question": "I'm looking for a cheap hotel.",
+          "options": [],
+          "correct_answer": "Busco un hotel barato.",
+          "explanation": "A hotel is a thing: no a, and no word for 'for'."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_10",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "A Samuel le ___ una muela.",
+          "options": [
+            "A) duelo",
+            "B) duele",
+            "C) dueles",
+            "D) duelen"
+          ],
+          "correct_answer": "B",
+          "explanation": "One tooth hurts, so the verb is singular: duele."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Os ___ unas tapas?",
+          "options": [
+            "A) apetecen",
+            "B) apetecéis",
+            "C) apetezco",
+            "D) apetece"
+          ],
+          "correct_answer": "A",
+          "explanation": "The verb agrees with unas tapas: apetecen."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A mí ___ interesan las noticias.",
+          "options": [
+            "A) yo",
+            "B) se",
+            "C) me",
+            "D) mi"
+          ],
+          "correct_answer": "C",
+          "explanation": "A mí goes with me."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Estos pantalones me ___ demasiado largos.",
+          "options": [
+            "A) quedan",
+            "B) queda",
+            "C) quedo",
+            "D) quedas"
+          ],
+          "correct_answer": "A",
+          "explanation": "The verb agrees with estos pantalones: quedan."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A Irene y a ti ___ encanta bailar.",
+          "options": [
+            "A) se",
+            "B) os",
+            "C) les",
+            "D) te"
+          ],
+          "correct_answer": "B",
+          "explanation": "Irene and you are vosotros: os."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No me ___ esperar un poco.",
+          "options": [
+            "A) importo",
+            "B) importan",
+            "C) importa",
+            "D) importas"
+          ],
+          "correct_answer": "C",
+          "explanation": "Before an infinitive the verb is singular: importa."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A friend looks ill. What do you ask?",
+          "options": [
+            "A) ¿Qué duele tú?",
+            "B) ¿Qué dueles?",
+            "C) ¿Qué te dueles?",
+            "D) ¿Qué te duele?"
+          ],
+          "correct_answer": "D",
+          "explanation": "Doler works like gustar: the person is te, and the thing hurts."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 'I love this song'?",
+          "options": [
+            "A) Encanto esta canción.",
+            "B) Me encanta mucho esta canción.",
+            "C) Me encanto esta canción.",
+            "D) Me encanta esta canción."
+          ],
+          "correct_answer": "D",
+          "explanation": "Encantar already means 'to like a lot', so you never add mucho."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A mis padres les ___ la música alta. (molestar)",
+          "options": [],
+          "correct_answer": "molesta",
+          "explanation": "The verb agrees with la música: molesta."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Después de correr, me ___ mucho las piernas. (doler)",
+          "options": [],
+          "correct_answer": "duelen",
+          "explanation": "Las piernas is plural: duelen."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A Rubén ___ parece caro este piso. (pronoun)",
+          "options": [],
+          "correct_answer": "le",
+          "explanation": "A Rubén is 'he': le."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A Bruno y a mí ___ da igual la hora. (pronoun)",
+          "options": [],
+          "correct_answer": "nos",
+          "explanation": "Bruno and I are 'we': nos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Me ___ los pueblos de la costa. (encantar)",
+          "options": [],
+          "correct_answer": "encantan",
+          "explanation": "Los pueblos is plural: encantan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Qué tal me ___ esta falda? (quedar)",
+          "options": [],
+          "correct_answer": "queda",
+          "explanation": "One skirt: queda."
+        },
+        {
+          "type": "fill_blank",
+          "question": "A mi hijo no le ___ los deportes. (interesar)",
+          "options": [],
+          "correct_answer": "interesan",
+          "explanation": "Los deportes is plural: interesan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy no me ___ ir al gimnasio. (apetecer)",
+          "options": [],
+          "correct_answer": "apetece",
+          "explanation": "Before an infinitive the verb is singular: apetece."
+        },
+        {
+          "type": "correction",
+          "question": "Alicia le duele el estómago.",
+          "options": [],
+          "correct_answer": "A Alicia le duele el estómago.",
+          "explanation": "With these verbs the person needs a: a Alicia le duele."
+        },
+        {
+          "type": "correction",
+          "question": "Me encanta tus pendientes.",
+          "options": [],
+          "correct_answer": "Me encantan tus pendientes.",
+          "explanation": "Pendientes is plural: encantan."
+        },
+        {
+          "type": "correction",
+          "question": "A mi padre le duele su espalda.",
+          "options": [],
+          "correct_answer": "A mi padre le duele la espalda.",
+          "explanation": "Le already says whose back it is, so you use the article."
+        },
+        {
+          "type": "correction",
+          "question": "A Bruno y a mí les interesa mucho la historia.",
+          "options": [],
+          "correct_answer": "A Bruno y a mí nos interesa mucho la historia.",
+          "explanation": "Bruno and I are 'we': nos."
+        },
+        {
+          "type": "correction",
+          "question": "Estas películas me parecen aburrida.",
+          "options": [],
+          "correct_answer": "Estas películas me parecen aburridas.",
+          "explanation": "After parecer the adjective agrees with películas."
+        },
+        {
+          "type": "correction",
+          "question": "¿Tú apeteces una cerveza?",
+          "options": [],
+          "correct_answer": "¿Te apetece una cerveza?",
+          "explanation": "The beer is the subject, and the person is te."
+        },
+        {
+          "type": "correction",
+          "question": "A mi abuela no le molesto el calor.",
+          "options": [],
+          "correct_answer": "A mi abuela no le molesta el calor.",
+          "explanation": "The verb agrees with el calor: molesta."
+        },
+        {
+          "type": "translation",
+          "question": "My ears hurt when I travel by plane.",
+          "options": [],
+          "correct_answer": "Me duelen los oídos cuando viajo en avión.",
+          "explanation": "Me says whose ears they are: los oídos. The plural takes duelen."
+        },
+        {
+          "type": "translation",
+          "question": "She loves chocolate.",
+          "options": [],
+          "correct_answer": "Le encanta el chocolate.",
+          "explanation": "The thing you love takes its article: el chocolate."
+        },
+        {
+          "type": "translation",
+          "question": "What do you think of my idea, Nerea?",
+          "options": [],
+          "correct_answer": "¿Qué te parece mi idea, Nerea?",
+          "explanation": "To ask for an opinion you say ¿qué te parece…?"
+        },
+        {
+          "type": "translation",
+          "question": "I only have one clean shirt left.",
+          "options": [],
+          "correct_answer": "Solo me queda una camisa limpia.",
+          "explanation": "What is left is quedar, and it agrees with una camisa."
+        },
+        {
+          "type": "translation",
+          "question": "Blue suits you, Irene.",
+          "options": [],
+          "correct_answer": "El azul te queda bien, Irene.",
+          "explanation": "For clothes and colours you use quedar bien."
+        },
+        {
+          "type": "translation",
+          "question": "Old cars don't interest me.",
+          "options": [],
+          "correct_answer": "No me interesan los coches antiguos.",
+          "explanation": "Los coches is plural: interesan."
+        },
+        {
+          "type": "translation",
+          "question": "The noise bothers my neighbours.",
+          "options": [],
+          "correct_answer": "A mis vecinos les molesta el ruido.",
+          "explanation": "The people take a and les; the verb agrees with el ruido."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_11",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Samuel, ___ aquí un momento.",
+          "options": [
+            "A) ven",
+            "B) vienes",
+            "C) viene",
+            "D) vene"
+          ],
+          "correct_answer": "A",
+          "explanation": "The tú command of venir is irregular: ven."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Niños, ___ la verdura.",
+          "options": [
+            "A) comed",
+            "B) come",
+            "C) comen",
+            "D) comáis"
+          ],
+          "correct_answer": "A",
+          "explanation": "The vosotros command of -er verbs ends in -ed."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Doctor Rey, ___ esta foto, por favor.",
+          "options": [
+            "A) mirad",
+            "B) mira",
+            "C) miras",
+            "D) mire"
+          ],
+          "correct_answer": "D",
+          "explanation": "With usted, -ar verbs take -e: mire."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Irene, ___ la verdad.",
+          "options": [
+            "A) diceme",
+            "B) dime",
+            "C) decidme",
+            "D) me di"
+          ],
+          "correct_answer": "B",
+          "explanation": "The tú command of decir is di, and the pronoun joins it: dime."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Señores, ___ al salón, por favor.",
+          "options": [
+            "A) pasan",
+            "B) pasad",
+            "C) pasa",
+            "D) pasen"
+          ],
+          "correct_answer": "D",
+          "explanation": "With ustedes, -ar verbs take -en: pasen."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Rubén, ___ las manos.",
+          "options": [
+            "A) lavaos",
+            "B) te lava",
+            "C) lávate",
+            "D) lávete"
+          ],
+          "correct_answer": "C",
+          "explanation": "You speak to one child: lava + te, with an accent."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "What can you say to your two best friends?",
+          "options": [
+            "A) Venga a mi casa.",
+            "B) Venid a mi casa.",
+            "C) Vengan a mi casa.",
+            "D) Viene a mi casa."
+          ],
+          "correct_answer": "B",
+          "explanation": "Two friends are vosotros: venid. Vengan is formal."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A recipe says: 'Corta las patatas y ponlas en agua.' What do you put in the water?",
+          "options": [
+            "A) the knife",
+            "B) the recipe",
+            "C) the potatoes",
+            "D) your hands"
+          ],
+          "correct_answer": "C",
+          "explanation": "Las stands for las patatas and joins the command pon."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Bruno, ___ a la cama, que es tarde. (irse, tú)",
+          "options": [],
+          "correct_answer": "vete",
+          "explanation": "The tú command of irse is vete."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Chicos, ___ los platos en la mesa. (poner, vosotros)",
+          "options": [],
+          "correct_answer": "poned",
+          "explanation": "The vosotros command changes the -r of the infinitive to -d."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Señora, ___ todo recto hasta la plaza. (seguir, usted)",
+          "options": [],
+          "correct_answer": "siga",
+          "explanation": "With usted, seguir is siga."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Alicia, ___ paciencia, por favor. (tener, tú)",
+          "options": [],
+          "correct_answer": "ten",
+          "explanation": "The tú command of tener is irregular: ten."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Niñas, ___, que son las ocho. (levantarse, vosotras)",
+          "options": [],
+          "correct_answer": "levantaos",
+          "explanation": "Before os the -d disappears: levantaos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ tu nombre en esta hoja, Iker. (escribir, tú)",
+          "options": [],
+          "correct_answer": "Escribe",
+          "explanation": "The regular tú command is the same as the él form."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Señor Molina, ___ esta pastilla después de comer. (tomar, usted)",
+          "options": [],
+          "correct_answer": "tome",
+          "explanation": "With usted, -ar verbs take -e."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La puerta está abierta. ___, por favor, Bruno. (cerrar + la, tú)",
+          "options": [],
+          "correct_answer": "Ciérrala",
+          "explanation": "The pronoun joins the command, and the e takes an accent."
+        },
+        {
+          "type": "correction",
+          "question": "Irene, haces la cama, por favor.",
+          "options": [],
+          "correct_answer": "Irene, haz la cama, por favor.",
+          "explanation": "The tú command of hacer is irregular: haz."
+        },
+        {
+          "type": "correction",
+          "question": "Chicos, salen de la piscina ya.",
+          "options": [],
+          "correct_answer": "Chicos, salid de la piscina ya.",
+          "explanation": "You speak to several children in Spain: salid."
+        },
+        {
+          "type": "correction",
+          "question": "Señora Cruz, quítate el abrigo si tiene calor.",
+          "options": [],
+          "correct_answer": "Señora Cruz, quítese el abrigo si tiene calor.",
+          "explanation": "Tiene shows that you say usted, so the command is quítese."
+        },
+        {
+          "type": "correction",
+          "question": "Iker, pone la televisión.",
+          "options": [],
+          "correct_answer": "Iker, pon la televisión.",
+          "explanation": "The tú command of poner is irregular: pon."
+        },
+        {
+          "type": "correction",
+          "question": "Samuel, me espera en la puerta.",
+          "options": [],
+          "correct_answer": "Samuel, espérame en la puerta.",
+          "explanation": "In a positive command the pronoun joins the end of the verb."
+        },
+        {
+          "type": "correction",
+          "question": "Nerea, trae me el periódico del salón, por favor.",
+          "options": [],
+          "correct_answer": "Nerea, tráeme el periódico del salón, por favor.",
+          "explanation": "The pronoun and the command are one word, with an accent."
+        },
+        {
+          "type": "correction",
+          "question": "Perdone, di su nombre, por favor.",
+          "options": [],
+          "correct_answer": "Perdone, diga su nombre, por favor.",
+          "explanation": "Perdone and su are formal, so the command is diga."
+        },
+        {
+          "type": "translation",
+          "question": "Turn off the light, Irene.",
+          "options": [],
+          "correct_answer": "Apaga la luz, Irene.",
+          "explanation": "The tú command of -ar verbs ends in -a."
+        },
+        {
+          "type": "translation",
+          "question": "Children, listen to your teacher.",
+          "options": [],
+          "correct_answer": "Niños, escuchad a vuestra profesora.",
+          "explanation": "Several children are vosotros: escuchad and vuestra. A man is vuestro profesor."
+        },
+        {
+          "type": "translation",
+          "question": "Read this page, please. (formal, one person)",
+          "options": [],
+          "correct_answer": "Lea esta página, por favor.",
+          "explanation": "With usted, -er verbs take -a: lea."
+        },
+        {
+          "type": "translation",
+          "question": "Come to my party on Saturday! (to two friends)",
+          "options": [],
+          "correct_answer": "¡Venid a mi fiesta el sábado!",
+          "explanation": "Two friends are vosotros: venid."
+        },
+        {
+          "type": "translation",
+          "question": "Buy milk and eggs, please. (informal, one person)",
+          "options": [],
+          "correct_answer": "Compra leche y huevos, por favor.",
+          "explanation": "The tú command of -ar verbs ends in -a."
+        },
+        {
+          "type": "translation",
+          "question": "Bring your passport, Mr Rey.",
+          "options": [],
+          "correct_answer": "Traiga su pasaporte, señor Rey.",
+          "explanation": "With usted, traer is traiga, and 'your' is su."
+        },
+        {
+          "type": "translation",
+          "question": "Take bus number five and get off at the park. (informal, one person)",
+          "options": [],
+          "correct_answer": "Coge el autobús número cinco y baja en el parque.",
+          "explanation": "In Spain you coges a bus or a taxi, and to get off is bajar."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_12",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Este sofá es ___ que el mío.",
+          "options": [
+            "A) más cómodo",
+            "B) muy cómodo",
+            "C) tan cómodo",
+            "D) mejor cómodo"
+          ],
+          "correct_answer": "A",
+          "explanation": "Before que you need más or menos."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Sofía es la alumna ___ rápida de la clase.",
+          "options": [
+            "A) mejor",
+            "B) muy",
+            "C) más",
+            "D) tan"
+          ],
+          "correct_answer": "C",
+          "explanation": "'The fastest' is la … más rápida."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi maleta pesa ___ que la tuya.",
+          "options": [
+            "A) poco",
+            "B) menos",
+            "C) menor",
+            "D) tan"
+          ],
+          "correct_answer": "B",
+          "explanation": "With a verb you compare with más que and menos que."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Tengo ___ veinte euros.",
+          "options": [
+            "A) menos como",
+            "B) menos",
+            "C) menos de",
+            "D) menos que"
+          ],
+          "correct_answer": "C",
+          "explanation": "Before a number you say menos de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Este invierno no es tan frío ___ el otro.",
+          "options": [
+            "A) como",
+            "B) cuanto",
+            "C) que",
+            "D) de"
+          ],
+          "correct_answer": "A",
+          "explanation": "Tan always goes with como."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Víctor es ___ que yo: tiene cinco años menos.",
+          "options": [
+            "A) tan menor",
+            "B) menor",
+            "C) más menor",
+            "D) menos"
+          ],
+          "correct_answer": "B",
+          "explanation": "Menor already means 'younger', so it takes no más."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A coffee costs two euros and a tea costs one euro fifty. What is right?",
+          "options": [
+            "A) El café es tan caro como el té.",
+            "B) El té es más caro que el café.",
+            "C) El café es menos caro que el té.",
+            "D) El café es más caro que el té."
+          ],
+          "correct_answer": "D",
+          "explanation": "The coffee costs more: más caro que."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which word means 'very, very easy'?",
+          "options": [
+            "A) más fácil",
+            "B) tan fácil",
+            "C) el más fácil",
+            "D) facilísimo"
+          ],
+          "correct_answer": "D",
+          "explanation": "The ending -ísimo makes an adjective stronger."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Este restaurante es ___ bueno como el de la plaza. (as)",
+          "options": [],
+          "correct_answer": "tan",
+          "explanation": "Before an adjective 'as' is tan."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi hermano tiene ___ libros como yo. (as many)",
+          "options": [],
+          "correct_answer": "tantos",
+          "explanation": "Before a noun you use tanto, and it agrees with libros."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta tortilla es ___ que la de mi madre. (malo +)",
+          "options": [],
+          "correct_answer": "peor",
+          "explanation": "The comparative of malo is peor."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Tu casa es más grande ___ la mía. (one word)",
+          "options": [],
+          "correct_answer": "que",
+          "explanation": "After más the second part starts with que."
+        },
+        {
+          "type": "fill_blank",
+          "question": "En agosto trabajo ___ que en enero. (−)",
+          "options": [],
+          "correct_answer": "menos",
+          "explanation": "'Less than' is menos que."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Son los zapatos más caros ___ la tienda. (one word)",
+          "options": [],
+          "correct_answer": "de",
+          "explanation": "After 'the most …' the group takes de, not en."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi tía es la ___ de las tres hermanas: tiene setenta años. (the oldest)",
+          "options": [],
+          "correct_answer": "mayor",
+          "explanation": "For the age of people you use mayor and menor."
+        },
+        {
+          "type": "fill_blank",
+          "question": "«Estoy ___», dice Sofía. (cansado + -ísimo)",
+          "options": [],
+          "correct_answer": "cansadísima",
+          "explanation": "The ending agrees with the woman who speaks: -ísima."
+        },
+        {
+          "type": "correction",
+          "question": "Mi hijo ya es tan alto que su padre.",
+          "options": [],
+          "correct_answer": "Mi hijo ya es tan alto como su padre.",
+          "explanation": "Tan goes with como."
+        },
+        {
+          "type": "correction",
+          "question": "Mi jefa es la persona más simpática en la oficina.",
+          "options": [],
+          "correct_answer": "Mi jefa es la persona más simpática de la oficina.",
+          "explanation": "After 'the most …' Spanish uses de for the group."
+        },
+        {
+          "type": "correction",
+          "question": "Hay tan mesas como en el otro restaurante.",
+          "options": [],
+          "correct_answer": "Hay tantas mesas como en el otro restaurante.",
+          "explanation": "Before a noun you use tanto, tanta, tantos or tantas."
+        },
+        {
+          "type": "correction",
+          "question": "Mi hija es el más alta del equipo.",
+          "options": [],
+          "correct_answer": "Mi hija es la más alta del equipo.",
+          "explanation": "The article agrees with the girl: la más alta."
+        },
+        {
+          "type": "correction",
+          "question": "Estas naranjas están buenísimos.",
+          "options": [],
+          "correct_answer": "Estas naranjas están buenísimas.",
+          "explanation": "The ending -ísimo agrees with naranjas."
+        },
+        {
+          "type": "correction",
+          "question": "En el pueblo hay menos de ruido que aquí.",
+          "options": [],
+          "correct_answer": "En el pueblo hay menos ruido que aquí.",
+          "explanation": "You say menos de only before a number. Before a noun it is menos."
+        },
+        {
+          "type": "correction",
+          "question": "El concierto dura más que dos horas.",
+          "options": [],
+          "correct_answer": "El concierto dura más de dos horas.",
+          "explanation": "Before a number or a quantity you say más de."
+        },
+        {
+          "type": "translation",
+          "question": "Your sofa is more modern than mine. (informal, one person)",
+          "options": [],
+          "correct_answer": "Tu sofá es más moderno que el mío.",
+          "explanation": "You compare two sofas: más moderno que."
+        },
+        {
+          "type": "translation",
+          "question": "Irene runs as fast as me.",
+          "options": [],
+          "correct_answer": "Irene corre tan rápido como yo.",
+          "explanation": "After como you use yo, not mí."
+        },
+        {
+          "type": "translation",
+          "question": "It's the cheapest restaurant in the city.",
+          "options": [],
+          "correct_answer": "Es el restaurante más barato de la ciudad.",
+          "explanation": "The city takes de after 'the cheapest'."
+        },
+        {
+          "type": "translation",
+          "question": "This film is less interesting than the book.",
+          "options": [],
+          "correct_answer": "Esta película es menos interesante que el libro.",
+          "explanation": "'Less … than' is menos … que."
+        },
+        {
+          "type": "translation",
+          "question": "My brother speaks German better than me.",
+          "options": [],
+          "correct_answer": "Mi hermano habla alemán mejor que yo.",
+          "explanation": "The comparative of bien is mejor, and after que you use yo."
+        },
+        {
+          "type": "translation",
+          "question": "There aren't as many tourists as in August.",
+          "options": [],
+          "correct_answer": "No hay tantos turistas como en agosto.",
+          "explanation": "Turistas is a noun: tantos … como."
+        },
+        {
+          "type": "translation",
+          "question": "The soup is very, very hot. (use one word for 'very, very hot')",
+          "options": [],
+          "correct_answer": "La sopa está calentísima.",
+          "explanation": "Caliente loses its first i sound: calentísima."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_13",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Perdona, ese asiento es ___.",
+          "options": [
+            "A) el mi",
+            "B) mi",
+            "C) mía",
+            "D) mío"
+          ],
+          "correct_answer": "D",
+          "explanation": "After ser you use the long form, and asiento is masculine: mío."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi jefe es simpático, pero ___ es antipático.",
+          "options": [
+            "A) tu",
+            "B) el tuyo",
+            "C) tuyo",
+            "D) la tuya"
+          ],
+          "correct_answer": "B",
+          "explanation": "The noun isn't repeated, so you need the article: el tuyo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Unas amigas ___ viven en París.",
+          "options": [
+            "A) nuestros",
+            "B) las nuestras",
+            "C) nuestras",
+            "D) nuestra"
+          ],
+          "correct_answer": "C",
+          "explanation": "'Friends of ours' has the possessive after the noun: amigas nuestras."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿Estas botas son ___, Noa?",
+          "options": [
+            "A) tuyas",
+            "B) tuya",
+            "C) tus",
+            "D) tuyos"
+          ],
+          "correct_answer": "A",
+          "explanation": "Botas is feminine plural: tuyas."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A Samuel le duele ___ brazo.",
+          "options": [
+            "A) el",
+            "B) su",
+            "C) lo",
+            "D) suyo"
+          ],
+          "correct_answer": "A",
+          "explanation": "Le already says whose arm it is, so you use the article."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Vuestras hijas y ___ van al mismo colegio.",
+          "options": [
+            "A) la nuestras",
+            "B) las nuestras",
+            "C) nuestras",
+            "D) nuestra"
+          ],
+          "correct_answer": "B",
+          "explanation": "'Ours' in the place of nuestras hijas is las nuestras."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Bruno's flat is big and my flat is small. Which sentence can I say?",
+          "options": [
+            "A) La mía es más pequeña.",
+            "B) El suyo es más pequeño.",
+            "C) El mío es más pequeño.",
+            "D) Mío es más pequeño."
+          ],
+          "correct_answer": "C",
+          "explanation": "'Mine' is el mío, because piso is masculine."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You find a hat and ask Mrs Cruz politely. What do you say?",
+          "options": [
+            "A) ¿Este sombrero es su?",
+            "B) ¿Este sombrero es vuestro?",
+            "C) ¿Este sombrero es tuyo?",
+            "D) ¿Este sombrero es suyo?"
+          ],
+          "correct_answer": "D",
+          "explanation": "Formal 'yours' is suyo."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estas llaves no son ___, son de Irene. (mine)",
+          "options": [],
+          "correct_answer": "mías",
+          "explanation": "Llaves is feminine plural: mías."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Chicos, ¿este balón es ___? (yours)",
+          "options": [],
+          "correct_answer": "vuestro",
+          "explanation": "You ask several children about one ball: vuestro."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Nuestro equipo es mejor que el ___. (theirs)",
+          "options": [],
+          "correct_answer": "suyo",
+          "explanation": "'Theirs' is el suyo, and equipo is masculine."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Un tío ___ tiene un restaurante en Bilbao. (of mine)",
+          "options": [],
+          "correct_answer": "mío",
+          "explanation": "After the noun you use the long form: un tío mío."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La casa blanca es la ___. (ours)",
+          "options": [],
+          "correct_answer": "nuestra",
+          "explanation": "Casa is feminine: la nuestra."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Me duelen ___ pies después de andar tanto. (article)",
+          "options": [],
+          "correct_answer": "los",
+          "explanation": "Me says whose feet they are, so you use the article."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estos apuntes no son de ___, son de su hermano. (her)",
+          "options": [],
+          "correct_answer": "ella",
+          "explanation": "De ella makes clear that you mean a woman."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis gafas están aquí. ¿Dónde están las ___, Iker? (yours)",
+          "options": [],
+          "correct_answer": "tuyas",
+          "explanation": "Gafas is feminine plural: las tuyas."
+        },
+        {
+          "type": "correction",
+          "question": "Las gafas negras son de mí.",
+          "options": [],
+          "correct_answer": "Las gafas negras son mías.",
+          "explanation": "'Mine' is mío, mía, míos, mías. You never say de mí for that."
+        },
+        {
+          "type": "correction",
+          "question": "Mi bici es roja y su es negra. (you talk about Alicia's bike)",
+          "options": [],
+          "correct_answer": "Mi bici es roja y la suya es negra.",
+          "explanation": "Without the noun you need the article and the long form: la suya."
+        },
+        {
+          "type": "correction",
+          "question": "Ese perro no es nuestra.",
+          "options": [],
+          "correct_answer": "Ese perro no es nuestro.",
+          "explanation": "Perro is masculine: nuestro."
+        },
+        {
+          "type": "correction",
+          "question": "Esta noche ceno con un amigo de mí.",
+          "options": [],
+          "correct_answer": "Esta noche ceno con un amigo mío.",
+          "explanation": "'A friend of mine' is un amigo mío."
+        },
+        {
+          "type": "correction",
+          "question": "Samuel se lava sus dientes tres veces al día.",
+          "options": [],
+          "correct_answer": "Samuel se lava los dientes tres veces al día.",
+          "explanation": "With parts of the body you use the article."
+        },
+        {
+          "type": "correction",
+          "question": "Nerea, ¿esta mochila azul es tu?",
+          "options": [],
+          "correct_answer": "Nerea, ¿esta mochila azul es tuya?",
+          "explanation": "After ser you use the long form: tuya."
+        },
+        {
+          "type": "correction",
+          "question": "Tus padres son más jóvenes que míos.",
+          "options": [],
+          "correct_answer": "Tus padres son más jóvenes que los míos.",
+          "explanation": "In the place of mis padres you say los míos, with the article."
+        },
+        {
+          "type": "translation",
+          "question": "These suitcases are ours.",
+          "options": [],
+          "correct_answer": "Estas maletas son nuestras.",
+          "explanation": "Maletas is feminine plural: nuestras."
+        },
+        {
+          "type": "translation",
+          "question": "My exam was easier than yours. (informal, one person)",
+          "options": [],
+          "correct_answer": "Mi examen fue más fácil que el tuyo.",
+          "explanation": "Examen is masculine: el tuyo."
+        },
+        {
+          "type": "translation",
+          "question": "Is this jacket yours, Irene?",
+          "options": [],
+          "correct_answer": "¿Esta chaqueta es tuya, Irene?",
+          "explanation": "Chaqueta is feminine: tuya."
+        },
+        {
+          "type": "translation",
+          "question": "A friend of hers works in Berlin. (a woman)",
+          "options": [],
+          "correct_answer": "Una amiga suya trabaja en Berlín.",
+          "explanation": "You can also say una amiga de ella, which is clearer."
+        },
+        {
+          "type": "translation",
+          "question": "He takes off his shoes at the door.",
+          "options": [],
+          "correct_answer": "Se quita los zapatos en la puerta.",
+          "explanation": "With clothes Spanish uses the article, not su."
+        },
+        {
+          "type": "translation",
+          "question": "The blue car isn't his, it's hers.",
+          "options": [],
+          "correct_answer": "El coche azul no es de él, es de ella.",
+          "explanation": "Suyo could be both, so you say de él and de ella."
+        },
+        {
+          "type": "translation",
+          "question": "Our children are at home. Where are yours? (to two friends)",
+          "options": [],
+          "correct_answer": "Nuestros hijos están en casa. ¿Dónde están los vuestros?",
+          "explanation": "Two friends: los vuestros."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_14",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Mi hermana trabaja ___ una empresa alemana.",
+          "options": [
+            "A) para",
+            "B) hacia",
+            "C) por",
+            "D) desde"
+          ],
+          "correct_answer": "A",
+          "explanation": "The company that you work for takes para."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El gato ha salido ___ la ventana.",
+          "options": [
+            "A) sin",
+            "B) por",
+            "C) en",
+            "D) para"
+          ],
+          "correct_answer": "B",
+          "explanation": "The way in or out takes por."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Hemos pagado cien euros ___ la bici.",
+          "options": [
+            "A) por",
+            "B) a",
+            "C) en",
+            "D) para"
+          ],
+          "correct_answer": "A",
+          "explanation": "The thing you get for your money takes por."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El tren ___ Málaga sale a las dos.",
+          "options": [
+            "A) por",
+            "B) entre",
+            "C) para",
+            "D) en"
+          ],
+          "correct_answer": "C",
+          "explanation": "A destination takes para."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mi abuelo usa una aplicación ___ aprender inglés.",
+          "options": [
+            "A) por",
+            "B) para",
+            "C) a",
+            "D) con"
+          ],
+          "correct_answer": "B",
+          "explanation": "A purpose is para + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Han cerrado el aeropuerto ___ la nieve.",
+          "options": [
+            "A) para",
+            "B) porque",
+            "C) de",
+            "D) por"
+          ],
+          "correct_answer": "D",
+          "explanation": "The snow is the cause: por + noun."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A friend brings a big present to your birthday party. What do you ask?",
+          "options": [
+            "A) ¿Es por mí?",
+            "B) ¿Es para yo?",
+            "C) ¿Es por yo?",
+            "D) ¿Es para mí?"
+          ],
+          "correct_answer": "D",
+          "explanation": "The person who receives something takes para, with mí."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Lo hago por ti.' What does it mean?",
+          "options": [
+            "A) I'm doing it before you.",
+            "B) I'm doing it with you.",
+            "C) I'm doing it for your sake.",
+            "D) I'm doing it at your house."
+          ],
+          "correct_answer": "C",
+          "explanation": "Por gives the reason: you are why I do it."
+        },
+        {
+          "type": "fill_blank",
+          "question": "He comprado flores ___ mi abuela. (por / para)",
+          "options": [],
+          "correct_answer": "para",
+          "explanation": "She receives the flowers: para."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Vamos a salir ___ la tarde, cuando hace menos calor. (por / para)",
+          "options": [],
+          "correct_answer": "por",
+          "explanation": "Parts of the day take por."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ aprender un idioma, hay que practicar mucho. (por / para)",
+          "options": [],
+          "correct_answer": "Para",
+          "explanation": "The purpose is para + infinitive."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Os doy las gracias ___ vuestra paciencia. (por / para)",
+          "options": [],
+          "correct_answer": "por",
+          "explanation": "Gracias always takes por."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El trabajo tiene que estar listo ___ mañana. (por / para)",
+          "options": [],
+          "correct_answer": "para",
+          "explanation": "A deadline takes para."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Sofía se enfadó ___ una tontería. (por / para)",
+          "options": [],
+          "correct_answer": "por",
+          "explanation": "The cause of her anger takes por."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hemos viajado ___ toda Andalucía. (por / para)",
+          "options": [],
+          "correct_answer": "por",
+          "explanation": "Moving through or around a place takes por."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta crema es buena ___ la piel. (por / para)",
+          "options": [],
+          "correct_answer": "para",
+          "explanation": "What something is useful for takes para."
+        },
+        {
+          "type": "correction",
+          "question": "Necesito una mesa por el salón.",
+          "options": [],
+          "correct_answer": "Necesito una mesa para el salón.",
+          "explanation": "The place where the table is going to be takes para."
+        },
+        {
+          "type": "correction",
+          "question": "Muchas gracias para invitarme a tu boda.",
+          "options": [],
+          "correct_answer": "Muchas gracias por invitarme a tu boda.",
+          "explanation": "Gracias always takes por, also before an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Vendió el coche para dos mil euros.",
+          "options": [],
+          "correct_answer": "Vendió el coche por dos mil euros.",
+          "explanation": "A price takes por."
+        },
+        {
+          "type": "correction",
+          "question": "Vamos a la costa para la autopista.",
+          "options": [],
+          "correct_answer": "Vamos a la costa por la autopista.",
+          "explanation": "The route takes por."
+        },
+        {
+          "type": "correction",
+          "question": "Por mí, este libro es aburrido. (in my opinion)",
+          "options": [],
+          "correct_answer": "Para mí, este libro es aburrido.",
+          "explanation": "'In my opinion' is para mí."
+        },
+        {
+          "type": "correction",
+          "question": "El tren va a cien kilómetros para hora.",
+          "options": [],
+          "correct_answer": "El tren va a cien kilómetros por hora.",
+          "explanation": "'Per hour' is por hora."
+        },
+        {
+          "type": "correction",
+          "question": "Tenemos que llegar al hotel por las cinco. (before five o'clock)",
+          "options": [],
+          "correct_answer": "Tenemos que llegar al hotel para las cinco.",
+          "explanation": "A deadline takes para."
+        },
+        {
+          "type": "translation",
+          "question": "I need a knife to cut the bread.",
+          "options": [],
+          "correct_answer": "Necesito un cuchillo para cortar el pan.",
+          "explanation": "A purpose is para + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "We walked along the beach.",
+          "options": [],
+          "correct_answer": "Paseamos por la playa.",
+          "explanation": "Moving along a place takes por."
+        },
+        {
+          "type": "translation",
+          "question": "There's a letter for you on the table, Irene.",
+          "options": [],
+          "correct_answer": "Hay una carta para ti en la mesa, Irene.",
+          "explanation": "The person who receives it takes para."
+        },
+        {
+          "type": "translation",
+          "question": "He's late because of the traffic.",
+          "options": [],
+          "correct_answer": "Llega tarde por el tráfico.",
+          "explanation": "The cause takes por."
+        },
+        {
+          "type": "translation",
+          "question": "I've sent it by email.",
+          "options": [],
+          "correct_answer": "Lo he mandado por correo electrónico.",
+          "explanation": "The means of communication takes por."
+        },
+        {
+          "type": "translation",
+          "question": "She paid ten euros for the lamp.",
+          "options": [],
+          "correct_answer": "Pagó diez euros por la lámpara.",
+          "explanation": "You pay money por a thing."
+        },
+        {
+          "type": "translation",
+          "question": "Do you have a room for tonight? (formal)",
+          "options": [],
+          "correct_answer": "¿Tiene una habitación para esta noche?",
+          "explanation": "A time in the future that you need something for takes para."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_15",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Hay que ___ el móvil en el cine.",
+          "options": [
+            "A) apagar",
+            "B) apaga",
+            "C) apagamos",
+            "D) apagado"
+          ],
+          "correct_answer": "A",
+          "explanation": "After hay que the verb is an infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Alicia ___ salir, todavía está en la calle.",
+          "options": [
+            "A) acaba de",
+            "B) acaba a",
+            "C) acaba que",
+            "D) acaba"
+          ],
+          "correct_answer": "A",
+          "explanation": "Something that happened a moment ago is acabar de + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El niño ha empezado ___ llorar.",
+          "options": [
+            "A) de",
+            "B) en",
+            "C) a",
+            "D) que"
+          ],
+          "correct_answer": "C",
+          "explanation": "Empezar takes a before an infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Este verano ___ trabajar en el hotel.",
+          "options": [
+            "A) vuelvo de",
+            "B) vuelvo a",
+            "C) vuelvo en",
+            "D) vuelvo"
+          ],
+          "correct_answer": "B",
+          "explanation": "'To do something again' is volver a + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Para entrar ___ enseñar el carné.",
+          "options": [
+            "A) es que",
+            "B) hay",
+            "C) hay de",
+            "D) hay que"
+          ],
+          "correct_answer": "D",
+          "explanation": "A general rule is hay que + infinitive."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "¿___ repetir la pregunta, por favor?",
+          "options": [
+            "A) Conoce",
+            "B) Puede",
+            "C) Acaba",
+            "D) Sabe"
+          ],
+          "correct_answer": "B",
+          "explanation": "You ask somebody to do something with poder."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You finished dinner two minutes ago. What do you say?",
+          "options": [
+            "A) Empiezo a cenar.",
+            "B) Tengo que cenar.",
+            "C) Vuelvo a cenar.",
+            "D) Acabo de cenar."
+          ],
+          "correct_answer": "D",
+          "explanation": "Acabar de + infinitive means 'to have just done something'."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "'Hay que reservar mesa.' What does it mean?",
+          "options": [
+            "A) I've just booked a table.",
+            "B) There is a table free.",
+            "C) It's necessary to book a table.",
+            "D) They have booked a table again."
+          ],
+          "correct_answer": "C",
+          "explanation": "Hay que says that something is necessary, for everybody."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi padre ___ hablar cinco idiomas. (skill)",
+          "options": [],
+          "correct_answer": "sabe",
+          "explanation": "A skill that you have learned takes saber."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Aquí no se ___ aparcar. (poder)",
+          "options": [],
+          "correct_answer": "puede",
+          "explanation": "Se puede means that it is allowed."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mi hermana ha ___ a vivir con mis padres. (volver)",
+          "options": [],
+          "correct_answer": "vuelto",
+          "explanation": "In the perfect the participle of volver is vuelto."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis hijos acaban ___ llegar del colegio. (one word)",
+          "options": [],
+          "correct_answer": "de",
+          "explanation": "Acabar takes de before the infinitive."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Cuándo ___ a trabajar en la clínica, Nerea? (empezar, present)",
+          "options": [],
+          "correct_answer": "empiezas",
+          "explanation": "Empezar changes e to ie: empiezas."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Para ir al castillo ___ que subir muchas escaleras. (general rule)",
+          "options": [],
+          "correct_answer": "hay",
+          "explanation": "What everybody has to do is hay que."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El médico dice que yo ___ que dormir más. (tener)",
+          "options": [],
+          "correct_answer": "tengo",
+          "explanation": "One person has to do it: tener que."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Volvemos ___ pintar la casa cada dos años. (one word)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "'To do something again' is volver a + infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Los albañiles acaban de terminado el baño.",
+          "options": [],
+          "correct_answer": "Los albañiles acaban de terminar el baño.",
+          "explanation": "After acabar de the verb is an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Los platos hay que los lavar ahora.",
+          "options": [],
+          "correct_answer": "Los platos hay que lavarlos ahora.",
+          "explanation": "The pronoun joins the infinitive after hay que."
+        },
+        {
+          "type": "correction",
+          "question": "¿Sabes abrir la puerta, por favor? (you ask for help)",
+          "options": [],
+          "correct_answer": "¿Puedes abrir la puerta, por favor?",
+          "explanation": "You ask somebody to do something with poder. Saber is about skills."
+        },
+        {
+          "type": "correction",
+          "question": "Vuelvo a llamo más tarde.",
+          "options": [],
+          "correct_answer": "Vuelvo a llamar más tarde.",
+          "explanation": "After volver a the verb is an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Empezamos comer a las dos.",
+          "options": [],
+          "correct_answer": "Empezamos a comer a las dos.",
+          "explanation": "Empezar needs a before an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Para estar sano hay que duermes ocho horas.",
+          "options": [],
+          "correct_answer": "Para estar sano hay que dormir ocho horas.",
+          "explanation": "After hay que the verb is an infinitive."
+        },
+        {
+          "type": "correction",
+          "question": "Acabamos en mudarnos a este barrio.",
+          "options": [],
+          "correct_answer": "Acabamos de mudarnos a este barrio.",
+          "explanation": "The expression is acabar de + infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "My boss has just called.",
+          "options": [],
+          "correct_answer": "Mi jefa acaba de llamar.",
+          "explanation": "'Has just called' is acaba de llamar. A man is mi jefe."
+        },
+        {
+          "type": "translation",
+          "question": "You have to take off your shoes in this museum. (a general rule)",
+          "options": [],
+          "correct_answer": "Hay que quitarse los zapatos en este museo.",
+          "explanation": "You mean everybody, so you use hay que, and the pronoun is se."
+        },
+        {
+          "type": "translation",
+          "question": "I can't sleep with the light on.",
+          "options": [],
+          "correct_answer": "No puedo dormir con la luz encendida.",
+          "explanation": "'Can't' for a situation is no poder."
+        },
+        {
+          "type": "translation",
+          "question": "Alicia has started to learn Japanese.",
+          "options": [],
+          "correct_answer": "Alicia ha empezado a aprender japonés.",
+          "explanation": "Empezar takes a before the infinitive."
+        },
+        {
+          "type": "translation",
+          "question": "We've eaten at that restaurant again.",
+          "options": [],
+          "correct_answer": "Hemos vuelto a comer en ese restaurante.",
+          "explanation": "'Again' is volver a + infinitive: hemos vuelto a comer."
+        },
+        {
+          "type": "translation",
+          "question": "Can I pay by card?",
+          "options": [],
+          "correct_answer": "¿Puedo pagar con tarjeta?",
+          "explanation": "To ask for permission you use poder."
+        },
+        {
+          "type": "translation",
+          "question": "Do you know how to make paella, Bruno?",
+          "options": [],
+          "correct_answer": "¿Sabes hacer paella, Bruno?",
+          "explanation": "'To know how to' is saber + infinitive, without cómo."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_16",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "¿Hay ___ farmacia abierta?",
+          "options": [
+            "A) alguna",
+            "B) alguno",
+            "C) algún",
+            "D) alguien"
+          ],
+          "correct_answer": "A",
+          "explanation": "Farmacia is feminine: alguna."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "No tengo ___ problema con mi jefe.",
+          "options": [
+            "A) nada",
+            "B) ningún",
+            "C) nadie",
+            "D) ninguno"
+          ],
+          "correct_answer": "B",
+          "explanation": "Before a masculine noun ninguno becomes ningún."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ ha llamado a la puerta.",
+          "options": [
+            "A) Algún",
+            "B) Algo",
+            "C) Alguien",
+            "D) Alguna"
+          ],
+          "correct_answer": "C",
+          "explanation": "A person knocks: alguien."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "___ las noches leo un poco.",
+          "options": [
+            "A) Todos",
+            "B) Toda",
+            "C) Cada",
+            "D) Todas"
+          ],
+          "correct_answer": "D",
+          "explanation": "'Every night' is todas las noches, and noche is feminine."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Quiero ___ trozo de tarta: el primero estaba riquísimo.",
+          "options": [
+            "A) otros",
+            "B) un otro",
+            "C) otro",
+            "D) otra"
+          ],
+          "correct_answer": "C",
+          "explanation": "'Another' is otro, without un."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "En la caja no había ___.",
+          "options": [
+            "A) ningún",
+            "B) nada",
+            "C) algo",
+            "D) nadie"
+          ],
+          "correct_answer": "B",
+          "explanation": "For things in a negative sentence you use nada."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Somebody asks: '¿Has visto a alguien en el parque?' There were no people. What do you say?",
+          "options": [
+            "A) No, a nada.",
+            "B) No, ningún.",
+            "C) No, a alguien.",
+            "D) No, a nadie."
+          ],
+          "correct_answer": "D",
+          "explanation": "The negative of alguien is nadie, and it keeps the a."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "How do you say 'every day'?",
+          "options": [
+            "A) todos los días",
+            "B) cada los días",
+            "C) todo los días",
+            "D) todos días"
+          ],
+          "correct_answer": "A",
+          "explanation": "Todos needs the article: todos los días."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy no hay ___ en la piscina. (nobody)",
+          "options": [],
+          "correct_answer": "nadie",
+          "explanation": "For people in a negative sentence you use nadie."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ alumnos ya saben leer. (some)",
+          "options": [],
+          "correct_answer": "Algunos",
+          "explanation": "Alumnos is masculine plural: algunos."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Tienes ___ amigo en Londres? (any)",
+          "options": [],
+          "correct_answer": "algún",
+          "explanation": "Before a masculine noun alguno becomes algún."
+        },
+        {
+          "type": "fill_blank",
+          "question": "He buscado en ___ la casa, pero no encuentro mis gafas. (the whole)",
+          "options": [],
+          "correct_answer": "toda",
+          "explanation": "Casa is feminine: toda la casa."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No me gusta ___ de estos sombreros. (none)",
+          "options": [],
+          "correct_answer": "ninguno",
+          "explanation": "Without a noun after it, the form is ninguno."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Estás muy blanco, Iker. ¿Te pasa ___? (something)",
+          "options": [],
+          "correct_answer": "algo",
+          "explanation": "In a question you use algo for a thing or a problem."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Voy a ver a mi abuela ___ semana. (every)",
+          "options": [],
+          "correct_answer": "cada",
+          "explanation": "Cada never changes and takes no article."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta camisa está sucia. Necesito ___. (another one)",
+          "options": [],
+          "correct_answer": "otra",
+          "explanation": "Camisa is feminine: otra, without una."
+        },
+        {
+          "type": "correction",
+          "question": "¿Hay algún silla libre?",
+          "options": [],
+          "correct_answer": "¿Hay alguna silla libre?",
+          "explanation": "Silla is feminine: alguna."
+        },
+        {
+          "type": "correction",
+          "question": "En la reunión de ayer Víctor no dijo algo.",
+          "options": [],
+          "correct_answer": "En la reunión de ayer Víctor no dijo nada.",
+          "explanation": "In a negative sentence algo becomes nada."
+        },
+        {
+          "type": "correction",
+          "question": "Todo mi familia vive en Murcia.",
+          "options": [],
+          "correct_answer": "Toda mi familia vive en Murcia.",
+          "explanation": "Familia is feminine: toda mi familia."
+        },
+        {
+          "type": "correction",
+          "question": "No ha venido ningún a la reunión.",
+          "options": [],
+          "correct_answer": "No ha venido nadie a la reunión.",
+          "explanation": "'Nobody' is nadie. Ningún needs a noun after it."
+        },
+        {
+          "type": "correction",
+          "question": "Tengo hambre. Voy a comer alguna antes de salir.",
+          "options": [],
+          "correct_answer": "Tengo hambre. Voy a comer algo antes de salir.",
+          "explanation": "'Something' without a noun is algo."
+        },
+        {
+          "type": "correction",
+          "question": "Nada me ha ayudado con las maletas.",
+          "options": [],
+          "correct_answer": "Nadie me ha ayudado con las maletas.",
+          "explanation": "You mean people: nadie. Nada is for things."
+        },
+        {
+          "type": "correction",
+          "question": "Sofía viene a clase cada días.",
+          "options": [],
+          "correct_answer": "Sofía viene a clase todos los días.",
+          "explanation": "Before a plural noun you say todos los. Cada takes the singular: cada día."
+        },
+        {
+          "type": "translation",
+          "question": "Nobody knows my new address.",
+          "options": [],
+          "correct_answer": "Nadie sabe mi nueva dirección.",
+          "explanation": "Before the verb nadie stands without no."
+        },
+        {
+          "type": "translation",
+          "question": "I want something cold.",
+          "options": [],
+          "correct_answer": "Quiero algo frío.",
+          "explanation": "After algo the adjective is masculine singular."
+        },
+        {
+          "type": "translation",
+          "question": "Is there any problem?",
+          "options": [],
+          "correct_answer": "¿Hay algún problema?",
+          "explanation": "Problema is masculine: algún."
+        },
+        {
+          "type": "translation",
+          "question": "All my shirts are dirty.",
+          "options": [],
+          "correct_answer": "Todas mis camisas están sucias.",
+          "explanation": "Camisas is feminine plural: todas mis camisas."
+        },
+        {
+          "type": "translation",
+          "question": "We don't know any doctors here.",
+          "options": [],
+          "correct_answer": "No conocemos a ningún médico aquí.",
+          "explanation": "Ningún is normally singular, and people take a."
+        },
+        {
+          "type": "translation",
+          "question": "Every room has its own bathroom.",
+          "options": [],
+          "correct_answer": "Cada habitación tiene su propio baño.",
+          "explanation": "Cada takes a singular noun. Todas las habitaciones tienen baño propio is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "Can you bring another chair, Iker?",
+          "options": [],
+          "correct_answer": "¿Puedes traer otra silla, Iker?",
+          "explanation": "'Another' is otra, without una."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_17",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Voy a quedarme en Madrid ___ el lunes.",
+          "options": [
+            "A) hasta",
+            "B) desde",
+            "C) sobre",
+            "D) sin"
+          ],
+          "correct_answer": "A",
+          "explanation": "Monday is the end of your stay: hasta."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Fuimos a la isla ___ barco.",
+          "options": [
+            "A) de",
+            "B) en",
+            "C) a",
+            "D) por"
+          ],
+          "correct_answer": "B",
+          "explanation": "Means of transport take en."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El avión sale ___ Bilbao a las siete.",
+          "options": [
+            "A) en",
+            "B) sobre",
+            "C) con",
+            "D) de"
+          ],
+          "correct_answer": "D",
+          "explanation": "The starting point takes de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Samuel viene al cine ___.",
+          "options": [
+            "A) conmigo",
+            "B) con mí",
+            "C) con me",
+            "D) con yo"
+          ],
+          "correct_answer": "A",
+          "explanation": "'With me' is one word: conmigo."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Siempre me lavo los dientes ___ comer.",
+          "options": [
+            "A) después",
+            "B) después que",
+            "C) desde",
+            "D) después de"
+          ],
+          "correct_answer": "D",
+          "explanation": "Before an infinitive you say después de."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Las clases empiezan ___ septiembre.",
+          "options": [
+            "A) a",
+            "B) el",
+            "C) en",
+            "D) por"
+          ],
+          "correct_answer": "C",
+          "explanation": "Months take en, without an article."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "A shop opens at nine and closes at two. What is on the door?",
+          "options": [
+            "A) Abierto a nueve de dos",
+            "B) Abierto de nueve a dos",
+            "C) Abierto en nueve a dos",
+            "D) Abierto desde nueve a dos"
+          ],
+          "correct_answer": "B",
+          "explanation": "From … to with hours is de … a, without articles."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "You started to work here in 2020 and you still work here. What do you say?",
+          "options": [
+            "A) Trabajé aquí en 2020.",
+            "B) Trabajo aquí a 2020.",
+            "C) Trabajo aquí desde 2020.",
+            "D) Trabajo aquí hasta 2020."
+          ],
+          "correct_answer": "C",
+          "explanation": "Desde gives the start of something that goes on."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Esta tarde vamos ___ médico. (to the)",
+          "options": [],
+          "correct_answer": "al",
+          "explanation": "The destination takes a, and a + el becomes al."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hoy estamos ___ tres de mayo. (preposition)",
+          "options": [],
+          "correct_answer": "a",
+          "explanation": "For the date you say estamos a + number."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No he comido nada ___ ayer. (since)",
+          "options": [],
+          "correct_answer": "desde",
+          "explanation": "The starting point in time is desde."
+        },
+        {
+          "type": "fill_blank",
+          "question": "¿Queréis venir ___ nosotros? (with)",
+          "options": [],
+          "correct_answer": "con",
+          "explanation": "'With us' is con nosotros. Only conmigo and contigo are special."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Bajé ___ autobús en la plaza. (from the)",
+          "options": [],
+          "correct_answer": "del",
+          "explanation": "You get off with bajar de, and de + el becomes del."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Hemos vuelto ___ la playa a las seis. (from)",
+          "options": [],
+          "correct_answer": "de",
+          "explanation": "The place that you come from takes de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ de salir, apaga la luz. (before)",
+          "options": [],
+          "correct_answer": "Antes",
+          "explanation": "Before an infinitive you say antes de."
+        },
+        {
+          "type": "fill_blank",
+          "question": "No puedo leer ___ gafas. (without)",
+          "options": [],
+          "correct_answer": "sin",
+          "explanation": "'Without' is sin, and there is no article here."
+        },
+        {
+          "type": "correction",
+          "question": "Mis padres han ido en Francia.",
+          "options": [],
+          "correct_answer": "Mis padres han ido a Francia.",
+          "explanation": "After ir the destination takes a."
+        },
+        {
+          "type": "correction",
+          "question": "Mis abuelos viajaron a Roma con tren.",
+          "options": [],
+          "correct_answer": "Mis abuelos viajaron a Roma en tren.",
+          "explanation": "Means of transport take en."
+        },
+        {
+          "type": "correction",
+          "question": "Alicia quiere hablar con mí.",
+          "options": [],
+          "correct_answer": "Alicia quiere hablar conmigo.",
+          "explanation": "'With me' is one word: conmigo."
+        },
+        {
+          "type": "correction",
+          "question": "Después comer dormimos la siesta.",
+          "options": [],
+          "correct_answer": "Después de comer dormimos la siesta.",
+          "explanation": "Before an infinitive you need de."
+        },
+        {
+          "type": "correction",
+          "question": "Trabajo desde ocho hasta las tres.",
+          "options": [],
+          "correct_answer": "Trabajo desde las ocho hasta las tres.",
+          "explanation": "With desde and hasta the hours keep their article."
+        },
+        {
+          "type": "correction",
+          "question": "La reunión es en las cuatro.",
+          "options": [],
+          "correct_answer": "La reunión es a las cuatro.",
+          "explanation": "'At' with an hour is a: a las cuatro."
+        },
+        {
+          "type": "correction",
+          "question": "Esta mañana he salido a casa sin paraguas.",
+          "options": [],
+          "correct_answer": "Esta mañana he salido de casa sin paraguas.",
+          "explanation": "You leave a place with salir de."
+        },
+        {
+          "type": "translation",
+          "question": "We travelled from Seville to Cádiz by train.",
+          "options": [],
+          "correct_answer": "Viajamos de Sevilla a Cádiz en tren.",
+          "explanation": "From … to is de … a, and the transport takes en."
+        },
+        {
+          "type": "translation",
+          "question": "I want to go with you, Nerea.",
+          "options": [],
+          "correct_answer": "Quiero ir contigo, Nerea.",
+          "explanation": "'With you' is one word: contigo."
+        },
+        {
+          "type": "translation",
+          "question": "Today I'm working until six.",
+          "options": [],
+          "correct_answer": "Hoy trabajo hasta las seis.",
+          "explanation": "The end point is hasta."
+        },
+        {
+          "type": "translation",
+          "question": "In winter it's dark at six.",
+          "options": [],
+          "correct_answer": "En invierno es de noche a las seis.",
+          "explanation": "Seasons take en, and hours take a."
+        },
+        {
+          "type": "translation",
+          "question": "I'm looking for a book about plants.",
+          "options": [],
+          "correct_answer": "Busco un libro sobre plantas.",
+          "explanation": "The topic of a book takes sobre. De plantas is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "After work I go to the gym.",
+          "options": [],
+          "correct_answer": "Después de trabajar, voy al gimnasio.",
+          "explanation": "Después del trabajo is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "They came without their children.",
+          "options": [],
+          "correct_answer": "Vinieron sin sus hijos.",
+          "explanation": "'Without' is sin."
+        }
+      ]
+    },
+    {
+      "topic_id": "es_a2_18",
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "question": "Alicia conduce muy ___.",
+          "options": [
+            "A) buena",
+            "B) bueno",
+            "C) bien",
+            "D) buenas"
+          ],
+          "correct_answer": "C",
+          "explanation": "You say how she drives, so you need the adverb bien."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Abre la caja ___, por favor.",
+          "options": [
+            "A) lentemente",
+            "B) lentamento",
+            "C) lentomente",
+            "D) lentamente"
+          ],
+          "correct_answer": "D",
+          "explanation": "You add -mente to the feminine form: lenta + mente."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El examen de ayer fue muy ___.",
+          "options": [
+            "A) facilidad",
+            "B) fácil",
+            "C) fáciles",
+            "D) fácilmente"
+          ],
+          "correct_answer": "B",
+          "explanation": "You describe the exam, a noun, so you need the adjective."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Nerea entiende el inglés ___.",
+          "options": [
+            "A) perfectas",
+            "B) perfecta",
+            "C) perfectomente",
+            "D) perfectamente"
+          ],
+          "correct_answer": "D",
+          "explanation": "You say how she understands: the adverb ends in -mente."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Mis hijos son muy ___: siempre ganan.",
+          "options": [
+            "A) rápidos",
+            "B) rápidas",
+            "C) rápido",
+            "D) rápidamente"
+          ],
+          "correct_answer": "A",
+          "explanation": "You describe your children, so the adjective agrees with them."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "El bebé duerme ___.",
+          "options": [
+            "A) tranquilamente",
+            "B) tranquilomente",
+            "C) tranquilamento",
+            "D) tranquilmente"
+          ],
+          "correct_answer": "A",
+          "explanation": "The feminine tranquila + mente gives tranquilamente."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "Which word means 'slowly'?",
+          "options": [
+            "A) pronto",
+            "B) deprisa",
+            "C) despacio",
+            "D) mucho"
+          ],
+          "correct_answer": "C",
+          "explanation": "Despacio is an adverb and never changes."
+        },
+        {
+          "type": "multiple_choice",
+          "question": "What is the adverb of 'feliz'?",
+          "options": [
+            "A) felicemente",
+            "B) felizmente",
+            "C) felicesmente",
+            "D) felizamente"
+          ],
+          "correct_answer": "B",
+          "explanation": "Adjectives in a consonant add -mente without any change."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Habla más ___, por favor, no te entiendo. (slowly, 8 letters)",
+          "options": [],
+          "correct_answer": "despacio",
+          "explanation": "Despacio is an adverb. Lentamente means the same, but it is longer."
+        },
+        {
+          "type": "fill_blank",
+          "question": "El equipo jugó ___ y perdió el partido. (bad, badly)",
+          "options": [],
+          "correct_answer": "mal",
+          "explanation": "You say how they played: the adverb mal."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Irene siempre contesta ___. (amable)",
+          "options": [],
+          "correct_answer": "amablemente",
+          "explanation": "Adjectives in -e add -mente without any change."
+        },
+        {
+          "type": "fill_blank",
+          "question": "___ cenamos a las nueve. (normal)",
+          "options": [],
+          "correct_answer": "Normalmente",
+          "explanation": "Normal ends in a consonant, so you only add -mente."
+        },
+        {
+          "type": "fill_blank",
+          "question": "La comida de este bar es muy ___. (good, well)",
+          "options": [],
+          "correct_answer": "buena",
+          "explanation": "You describe la comida, so you need the adjective buena."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Escribe tu nombre ___, en letras grandes. (claro)",
+          "options": [],
+          "correct_answer": "claramente",
+          "explanation": "The feminine clara + mente gives claramente."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Los bomberos llegaron ___. (rápido, with -mente)",
+          "options": [],
+          "correct_answer": "rápidamente",
+          "explanation": "The adverb keeps the accent of rápida."
+        },
+        {
+          "type": "fill_blank",
+          "question": "Mis tíos viven ___ en el campo. (cómodo)",
+          "options": [],
+          "correct_answer": "cómodamente",
+          "explanation": "The adverb keeps the accent of cómoda."
+        },
+        {
+          "type": "correction",
+          "question": "Víctor canta muy bueno.",
+          "options": [],
+          "correct_answer": "Víctor canta muy bien.",
+          "explanation": "You say how he sings: the adverb bien."
+        },
+        {
+          "type": "correction",
+          "question": "Tu coche nuevo es muy rápidamente.",
+          "options": [],
+          "correct_answer": "Tu coche nuevo es muy rápido.",
+          "explanation": "You describe the car, so you need the adjective."
+        },
+        {
+          "type": "correction",
+          "question": "Sofía me miró tristamente.",
+          "options": [],
+          "correct_answer": "Sofía me miró tristemente.",
+          "explanation": "Triste doesn't change before -mente."
+        },
+        {
+          "type": "correction",
+          "question": "Hoy hace un día perfectamente.",
+          "options": [],
+          "correct_answer": "Hoy hace un día perfecto.",
+          "explanation": "You describe un día, a noun: the adjective perfecto."
+        },
+        {
+          "type": "correction",
+          "question": "Por favor, conteste sinceromente a mis preguntas.",
+          "options": [],
+          "correct_answer": "Por favor, conteste sinceramente a mis preguntas.",
+          "explanation": "The adverb comes from the feminine: sincera + mente."
+        },
+        {
+          "type": "correction",
+          "question": "Anda con cuidadosamente, el suelo está mojado.",
+          "options": [],
+          "correct_answer": "Anda con cuidado, el suelo está mojado.",
+          "explanation": "After con you need the noun: con cuidado."
+        },
+        {
+          "type": "correction",
+          "question": "Final, hemos encontrado piso.",
+          "options": [],
+          "correct_answer": "Finalmente, hemos encontrado piso.",
+          "explanation": "'Finally' is an adverb: finalmente."
+        },
+        {
+          "type": "translation",
+          "question": "She speaks very quickly.",
+          "options": [],
+          "correct_answer": "Habla muy rápido.",
+          "explanation": "Rápido works as an adverb here. Muy rápidamente and muy deprisa are right, too."
+        },
+        {
+          "type": "translation",
+          "question": "I slept well last night.",
+          "options": [],
+          "correct_answer": "Anoche dormí bien.",
+          "explanation": "You say how you slept: bien."
+        },
+        {
+          "type": "translation",
+          "question": "Luckily, there was nobody at home.",
+          "options": [],
+          "correct_answer": "Afortunadamente, no había nadie en casa.",
+          "explanation": "The feminine afortunada + mente. Por suerte is right, too."
+        },
+        {
+          "type": "translation",
+          "question": "Do it immediately, Bruno.",
+          "options": [],
+          "correct_answer": "Hazlo inmediatamente, Bruno.",
+          "explanation": "The feminine inmediata + mente gives inmediatamente."
+        },
+        {
+          "type": "translation",
+          "question": "In this restaurant you eat very badly. (use 'se')",
+          "options": [],
+          "correct_answer": "En este restaurante se come muy mal.",
+          "explanation": "You say how one eats: the adverb mal."
+        },
+        {
+          "type": "translation",
+          "question": "I generally get up at seven.",
+          "options": [],
+          "correct_answer": "Generalmente me levanto a las siete.",
+          "explanation": "General ends in a consonant, so you only add -mente."
+        },
+        {
+          "type": "translation",
+          "question": "Drive carefully, Alicia.",
+          "options": [],
+          "correct_answer": "Conduce con cuidado, Alicia.",
+          "explanation": "Con cuidado is more common than cuidadosamente."
+        }
+      ]
+    }
+  ]
+}

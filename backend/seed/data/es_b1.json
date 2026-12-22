@@ -306,7 +306,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "Estábamos en el parque cuando ___ a tu profesora con su perro. (ver)",
+          "question": "Estábamos en el parque cuando ___ a tu profesora con su perro. (ver, nosotros)",
           "options": [],
           "correct_answer": "vimos",
           "explanation": "The event interrupts the situation: preterite."
@@ -4810,7 +4810,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "Los domingos mi padre ___ hacer una paella para toda la familia. (soler)",
+          "question": "Los domingos mi padre ___ hacer una paella para toda la familia. (soler, present)",
           "options": [],
           "correct_answer": "suele",
           "explanation": "Soler changes o → ue."

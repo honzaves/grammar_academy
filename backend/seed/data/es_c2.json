@@ -293,7 +293,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "Largas ___ las noches de aquel invierno, y más largas todavía las cartas que él nunca se atrevió a enviar. (ser)",
+          "question": "Largas ___ las noches de aquel invierno, y más largas todavía las cartas que él nunca se atrevió a enviar. (ser, imperfect)",
           "options": [],
           "correct_answer": "eran",
           "explanation": "Hyperbaton: the adjective opens the sentence."
@@ -1500,7 +1500,7 @@
         },
         {
           "type": "fill_blank",
-          "question": "El ladrón, siempre según la prensa local, ___ entrado por la claraboya mientras el vigilante veía el partido en la televisión. (haber)",
+          "question": "El ladrón, siempre según la prensa local, ___ entrado por la claraboya mientras el vigilante veía el partido en la televisión. (haber; not confirmed)",
           "options": [],
           "correct_answer": "habría",
           "explanation": "The conditional perfect of rumour."

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Load a generated seed .sql into a throwaway temp DB and assert its integrity.
+"""Load generated seed .sql files into a throwaway temp DB and assert its integrity.
 
 Checks performed:
-  1. executescript runs with zero SQL errors;
+  1. executescript runs with zero SQL errors, file after file;
   2. every row satisfies the content contract (MC options/letter, non-MC empty options,
      theory content is valid JSON with all four required keys);
   3. running the script a second time is a no-op (upsert idempotency);
   4. optional row-count assertion: --expect-topics N => theory==N, exercises==N*per_topic.
+     With several files this also shows that no question replaces one of an earlier file.
 
 Exits non-zero if any check fails.
 
 Usage:
     python verify_seed.py sql/seed_es_a1.sql --expect-topics 1
-    python verify_seed.py sql/seed_es_a1.sql --expect-topics 10 --per-topic 15
+    python verify_seed.py sql/seed_es_a1.sql --expect-topics 17 --per-topic 30
+    python verify_seed.py sql/seed_es_a1.sql sql/seed_es_a1_more.sql --expect-topics 17 --per-topic 60
 """
 import argparse
 import json
@@ -31,7 +33,7 @@ THEORY_KEYS = ("summary", "sections", "examples", "mistakes")
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("sql_file")
+    ap.add_argument("sql_files", nargs="+")
     ap.add_argument("--expect-topics", type=int, default=None)
     ap.add_argument("--per-topic", type=int, default=15)
     args = ap.parse_args()
@@ -44,13 +46,16 @@ def main() -> None:
     from database import get_db, init_db
 
     errors: list[str] = []
-    with open(args.sql_file, encoding="utf-8") as f:
-        script = f.read()
+    scripts = []
+    for path in args.sql_files:
+        with open(path, encoding="utf-8") as f:
+            scripts.append(f.read())
 
     try:
         init_db()
         with get_db() as conn:
-            conn.executescript(script)
+            for script in scripts:
+                conn.executescript(script)
 
         with get_db() as conn:
             n_theory = conn.execute("SELECT COUNT(*) AS c FROM theory").fetchone()["c"]
@@ -108,7 +113,8 @@ def main() -> None:
 
         # ── idempotency: second run must not change counts ──────────────────
         with get_db() as conn:
-            conn.executescript(script)
+            for script in scripts:
+                conn.executescript(script)
             n_theory2 = conn.execute("SELECT COUNT(*) AS c FROM theory").fetchone()["c"]
             n_ex2 = conn.execute("SELECT COUNT(*) AS c FROM exercises").fetchone()["c"]
         if (n_theory2, n_ex2) != (n_theory, n_ex):
@@ -128,7 +134,7 @@ def main() -> None:
     finally:
         os.unlink(tmp.name)
 
-    print(f"file:      {args.sql_file}")
+    print(f"file:      {', '.join(args.sql_files)}")
     print(f"theory:    {n_theory}")
     print(f"exercises: {n_ex}")
     if errors:
