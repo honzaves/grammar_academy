@@ -15,7 +15,8 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
    tailscale serve status     # lists the new :8444 entry, and your other apps as before
    ```
 
-   It stays set up after a restart. To undo it: `tailscale serve --https=8444 off`.
+   It stays set up after a restart. To undo it: `tailscale serve --https=8444 off` (the
+   first command also prints how).
    Don't use `tailscale serve reset`: it removes your other apps' entries too.
 3. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8444` in Safari, then
    Share → **Add to Home Screen**.

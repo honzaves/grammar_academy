@@ -433,6 +433,8 @@ def interrupt(*_):
 
 
 def main():
+    # Playwright's Node driver would leave a cache in the temporary folder.
+    os.environ["NODE_DISABLE_COMPILE_CACHE"] = "1"
     signal.signal(signal.SIGTERM, interrupt)
     signal.signal(signal.SIGHUP, interrupt)
     started = time.monotonic()
