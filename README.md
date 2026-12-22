@@ -23,6 +23,7 @@ backend/
 ├── serve.py             What run.sh runs: build the UI if stale, serve it with the API, open the browser
 ├── main.py              FastAPI app — thin orchestrator: startup checks, routers, /api/health, built UI
 ├── ui.py                Serves frontend/dist at /
+├── access.py            Hosts other than localhost get only the UI and the phone's two endpoints
 ├── config.py            Env vars and language name map
 ├── database.py          SQLite context manager and schema init
 ├── duplicate.py         Near-duplicate exercise detection (Levenshtein)
@@ -160,11 +161,11 @@ App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (167 tests)
+# Backend (213 tests)
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (266 tests)
+# Frontend (301 tests)
 cd frontend
 npm test
 ```

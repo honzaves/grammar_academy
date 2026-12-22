@@ -18,13 +18,18 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
    It stays set up after a restart. To undo it: `tailscale serve --https=8444 off` (the
    first command also prints how).
    Don't use `tailscale serve reset`: it removes your other apps' entries too.
+   At this address the Mac offers only the app and its sync: generating, deleting, the
+   database viewer and the API docs work only at `localhost`, on the Mac itself.
 3. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8444` in Safari
    (`tailscale serve status` on the Mac prints the real address), then
    Share → **Add to Home Screen**.
 4. Open it **from the home screen** and wait until the home page says "… synced …".
+   Always practise from this icon: Safari keeps a separate copy, and results made in the
+   Safari tab wait there.
 5. Check that it opens without the Mac: close it in the app switcher, turn on airplane mode
    (with Wi-Fi off) and open it again. It must open and show your exercise and lesson counts.
-   If it doesn't, turn airplane mode off, open it once more and repeat this step.
+   If it doesn't: close the app, turn airplane mode off, open it, wait for "synced", then
+   repeat this step.
 
 ## Before a trip
 
@@ -40,6 +45,9 @@ The phone can only practise what the Mac has generated.
    continues where it stopped.
 3. Open the app on the phone while the Mac is still running (or use **Settings → Sync now**)
    and wait for "synced" with the new counts.
+
+Don't start a **⟳ Reset & Generate All** shortly before a trip: it deletes the language's
+exercises and lessons first, and the phone copies whatever exists when it syncs.
 
 A lesson shows on the phone only if the phone's explanation language is the one it was
 generated in.

@@ -53,7 +53,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 167 backend, 266 frontend (433 total). All must pass before merging.**
+**Current test counts: 213 backend, 301 frontend (514 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -82,6 +82,7 @@ grammar_academy/
 │   ├── serve.py             # Bind port → build UI if stale → uvicorn; forced exit on quit
 │   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, include_router, /api/health, mount_ui (last)
 │   ├── ui.py                # mount_ui(): serves frontend/dist at / (no-cache outside assets/)
+│   ├── access.py            # HostCheck middleware: what hosts other than localhost may call
 │   ├── config.py            # Env vars + LANG_NAMES map
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
@@ -103,6 +104,7 @@ grammar_academy/
 │   ├── requirements.txt
 │   └── tests/
 │       ├── conftest.py      # Fresh temp-DB + LLM mock fixtures
+│       ├── test_access.py   # Requests by local and other host names, JSON content type
 │       ├── test_api.py      # Integration tests (every REST endpoint)
 │       ├── test_mlx_client.py, test_config_mlx.py # mlx backend, no model needed
 │       ├── test_llm.py      # Unit tests (JSON extraction strategies + required-key retry)
@@ -174,6 +176,8 @@ grammar_academy/
 
 **Phone sync.** The phone resends each result until it gets its id back, so `applied_results` records the ids and each result is one transaction that starts by claiming its id. An invalid result goes to `rejected` (the phone drops it), so only reject what could never be stored; a database error must fail the request instead. A result without `exercise_id` is valid. `/api/exercise` and the sync count a use through `store.mark_used`, which never moves `last_used` back. `store.read_content` replaces lone surrogates (broken model output) with `?`, so one row can't fail the download. `content_version` is `OFFLINE_FORMAT` plus a hash of the content without use counts: raise `OFFLINE_FORMAT` in `routes/offline.py` whenever the content's shape changes.
 
+**Other hosts.** If the `Host` header is not `localhost`, `127.0.0.1` or `[::1]`, `HostCheck` (`access.py`) lets through only the UI files and the phone's two endpoints. Every other `/api/` path, the API docs and `/db-viewer.html` answer 403, so neither a browser on another device nor a website using DNS rebinding can load the model or delete content. It is no login: a program that sends a false `Host` gets through. A new endpoint is closed to the phone unless added there. Tests must call as localhost, as the `client` fixture does.
+
 **Near-duplicate detection.** Before inserting a new exercise, `is_near_duplicate()` computes normalised Levenshtein similarity against all existing questions for that topic. Anything ≥ 85% similar is discarded. There is also a DB-level `UNIQUE` constraint on `(lang, topic_id, question)` for exact duplicates as a safety net.
 
 **Robust JSON extraction + theory validation.** `llm._extract_json()` tries three strategies: greedy `{...}` extraction, markdown fence stripping, and backwards scanning for the longest valid JSON prefix (handles truncated model output). `generate_json()` accepts a `required_keys` tuple — a missing or empty key counts as a failure and triggers a retry, exactly like malformed JSON. Theory generation passes `("summary", "sections", "examples", "mistakes")`, so a lesson is only accepted (and cached) when all four keys are present and non-empty.
@@ -184,9 +188,15 @@ grammar_academy/
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
-**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount. The phone also keeps its own copy in IndexedDB (see "Phone data").
+**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API, on mount and (progress and XP) when the tab becomes visible again. The phone also keeps its own copy in IndexedDB (see "Phone data").
 
-**Phone mode.** The screens get exercises, lessons, progress, XP and settings from `getData()`; `App` asks once, and only `TheoryPanel` asks itself. Views get a `phone` prop where they differ (`CurriculumView` also `counts`, null until known). `App` reads again with `load()` whenever `subscribe` reports a change, and drops an answer older than the one on screen. When a `record()` fails, also late, `App` says so on the session and results pages until the next question arrives, and never in a later session. Leaving a session drops a question still on its way. A subscriber must never call `sync()`: each sync notifies, so that would loop while the Mac is unreachable. On the phone:
+**Phone mode.** The screens get exercises, lessons, progress, XP and settings from `getData()`; `App` asks once, and only `TheoryPanel` asks itself. Views get a `phone` prop where they differ (`CurriculumView` also `counts`, null until known). `App` reads again with `load()` whenever `subscribe` reports a change, and drops an answer older than the one on screen. When a `record()` fails, also late, `App` says so on the session and results pages until the next question arrives, and never in a later session. Leaving a session drops a question still on its way. A subscriber must never call `sync()`: each sync notifies, so that would loop while the Mac is unreachable. On the Mac:
+- `subscribe` reports that the tab is visible again, because the phone may have synced meanwhile.
+- `load()` gives null for each request that failed, and `App` keeps what is on screen.
+- `recordResult` adds a result to the totals before it is stored, so `App` waits for results being saved before it reads, and reads again if one was given meanwhile.
+- The settings are taken over only once, so another tab can't change a session under way.
+
+On the phone:
 - Totals come only from `load()`, which already includes the outbox. `recordResult` adds to them on the Mac only.
 - `ok: false` means the storage could not be read: `App` says so and keeps what is on screen.
 - `nextExercise` gives null when none are left, which ends the session.
@@ -196,7 +206,10 @@ grammar_academy/
 
 **Installed app.** `sw/worker.js` keeps only the app's own files, so it opens with the Mac unreachable. The build lists every file of `dist` except the DB viewer and hashes them into the version, so a new build is a new worker and cache; it is fetched in the background and used from the next launch. If one file fails to download, the old version stays. The stored copy is always served first; `/api/` is never answered or stored; nothing is added to a cache after install (an emptied one means network until the next version). No `clients.claim()`. Fonts and all other files must come from the build, never from another server. `registerWorker` registers only a production build in phone mode; on localhost it needs `?phone=1&sw=1`. Try that on a spare port only: the worker stays registered and would keep serving the stored app to the normal Mac page at that address.
 
-**Phone data.** `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again except `last_played`, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. A `sync()` call during a sync joins it, and the sync runs once more if it failed or results were added meanwhile. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone.
+**Phone data.** `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again except `last_played`, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. A `sync()` call during a sync joins it, and the sync runs once more if it failed or results were added meanwhile. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone. For changes to this data:
+- A phone may still run the old app when the content's shape changes. That app must be able to read the new content, or refuse it (`isContent` in `phone.js`; it then keeps its old copy).
+- Never add a required field to a result (`OfflineResult`): results queued by an old app would be rejected, and the phone would delete them.
+- Raising `VERSION` in `data/db.js` needs a real upgrade step: the current one creates every store, which fails where they exist.
 
 **LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: only checks that the packages are installed; ollama: pings the server). The mlx model is loaded on the first generation (about 15s for the first answer; ~26GB with the default model) and released after `MLX_IDLE_UNLOAD` idle seconds by `mlx_client.unload_loop`, which `lifespan` runs; load, generate and release all happen on the one mlx thread, so they can't overlap. At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 
@@ -251,7 +264,8 @@ npx vitest run src/__tests__/App.test.jsx
 ## Gotchas
 
 - `database.py` reads `config.DB_PATH` lazily (via the module reference, not a cached import-time value) so that test monkeypatching of the env var works correctly. Never change this to `from config import DB_PATH` — that would cache the value at import time and break tests.
-- There is deliberately no CORS middleware: UI and API share one address, and an open rule would let any website call the delete endpoints.
+- There is deliberately no CORS middleware: UI and API share one address, and an open rule would let any website call the delete endpoints. Don't lower the `fastapi` minimum either: old versions accept JSON sent without a content type, which any website can send.
+- Never run a server with another `DB_PATH` on port 8001; set `PORT` too. The phone syncs with whatever answers there, and deletes the results it confirms.
 - Quitting `serve.py` ends with `os._exit`, because a normal exit waits for the generation running on the mlx thread.
 - `tests/conftest.py` sets `DB_PATH` and `UI_DIST` before any app import so tests never touch the real database or a local build. Keep that at the top.
 - `generate_json` must be patched in the modules that imported it: `theory.generate_json` and `exercises.generate_json` — the conftest does this already.
