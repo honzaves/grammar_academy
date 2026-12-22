@@ -26,3 +26,14 @@ LANG_NAMES = {
     "pt": "Portuguese",
     "ru": "Russian",
 }
+
+# Which variety of a language the model must write, where it matters. Added to both prompts.
+LANG_VARIETY = {
+    "es": (
+        "Use only the Spanish of Spain. Address several people informally as vosotros "
+        "(ustedes is only formal) and one person as tú, never vos. Use the present perfect for "
+        "what has happened today (Hoy he comido tarde). Use the words of Spain: coche, ordenador, "
+        "móvil, piso, zumo, patata, coger, conducir. Never use words or forms that are "
+        "only used in Latin America."
+    ),
+}

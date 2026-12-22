@@ -3,6 +3,7 @@ import json
 import logging
 import traceback
 
+from config import LANG_VARIETY
 from database import get_db
 from duplicate import is_near_duplicate
 from llm import generate_json, _pool_lock
@@ -20,7 +21,8 @@ SCENARIOS = [
 
 
 def build_exercise_prompt(lang_name, level, topic_title, topic_desc, ex_type, native_lang,
-                           existing_questions: list[str] = None, scenario: str = None):
+                           existing_questions: list[str] = None, scenario: str = None,
+                           variety: str = None):
     type_rules = {
         "multiple_choice": f"""Exercise type: multiple_choice
 - The question must be a {lang_name} grammar question (may be in {lang_name} or {native_lang})
@@ -61,6 +63,8 @@ Your new question must test a DIFFERENT sentence, word, or scenario:
         f"Use vocabulary, situations, and characters related to {scenario}.\n"
     ) if scenario else ""
 
+    variety_block = f"\nLANGUAGE VARIETY: {variety}\n" if variety else ""
+
     return f"""You are a professional {lang_name} teacher creating a grammar exercise.
 
 CONTEXT:
@@ -69,7 +73,7 @@ CONTEXT:
 - Grammar topic: {topic_title}
 - Topic detail: {topic_desc}
 - Student's language for explanations: {native_lang}
-{scenario_block}{avoid_block}
+{variety_block}{scenario_block}{avoid_block}
 {type_rules.get(ex_type, type_rules['fill_blank'])}
 
 EXPLANATION:
@@ -102,6 +106,7 @@ async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic
     prompt = build_exercise_prompt(
         lang_name, level, topic_title, topic_desc, ex_type, native_lang,
         existing_questions=existing_questions, scenario=scenario,
+        variety=LANG_VARIETY.get(lang),
     )
     try:
         data = await generate_json(prompt, model)

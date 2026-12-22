@@ -340,6 +340,42 @@ def test_post_theory_without_force_serves_cache(client):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Which Spanish the model is asked for
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _prompts_for(lang, monkeypatch):
+    """The prompts that a lesson and an exercise in this language send to the model."""
+    import exercises
+    import theory
+    from config import LANG_NAMES
+    prompts = []
+
+    async def _record(prompt, model, **kwargs):
+        prompts.append(prompt)
+        return {"question": "q", "correct_answer": "a"}
+
+    monkeypatch.setattr(exercises, "generate_json", _record)
+    monkeypatch.setattr(theory, "generate_json", _record)
+    topic = (lang, LANG_NAMES[lang], "A1", f"{lang}_a1_1", "Pronouns", "who does it")
+    asyncio.run(theory.get_or_generate_theory(*topic, "English", "model"))
+    asyncio.run(exercises.generate_exercise(*topic, "fill_blank", "English", "model"))
+    assert len(prompts) == 2
+    return prompts
+
+
+def test_spanish_prompts_ask_for_the_spanish_of_spain(client, monkeypatch):
+    for prompt in _prompts_for("es", monkeypatch):
+        assert "Spanish of Spain" in prompt
+        assert "vosotros" in prompt
+
+
+def test_other_languages_get_no_rule_about_spain(client, monkeypatch):
+    for prompt in _prompts_for("pt", monkeypatch):
+        assert "Spain" not in prompt
+        assert "None" not in prompt
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # /api/exercise  (POST)
 # ─────────────────────────────────────────────────────────────────────────────
 

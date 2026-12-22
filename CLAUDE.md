@@ -53,7 +53,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 213 backend, 315 frontend (528 total). All must pass before merging.**
+**Current test counts: 215 backend, 315 frontend (530 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -83,7 +83,7 @@ grammar_academy/
 │   ├── main.py              # FastAPI app entry point — thin orchestrator: lifespan, include_router, /api/health, mount_ui (last)
 │   ├── ui.py                # mount_ui(): serves frontend/dist at / (no-cache outside assets/)
 │   ├── access.py            # HostCheck middleware: what hosts other than localhost may call
-│   ├── config.py            # Env vars + LANG_NAMES map
+│   ├── config.py            # Env vars + LANG_NAMES map + LANG_VARIETY (Spanish of Spain)
 │   ├── database.py          # get_db() context manager + init_db() schema
 │   ├── duplicate.py         # Near-duplicate detection (_normalise, _levenshtein, _similarity, is_near_duplicate)
 │   ├── llm.py               # Backend-agnostic generate()/generate_json() — retry + dispatch + JSON extraction + pool locks
@@ -244,7 +244,7 @@ On the phone:
 
 ## Common tasks
 
-**Add a new language.** Add the code → name mapping to `LANG_NAMES` in `backend/config.py` and to `LANGS` in `frontend/src/constants.js`. Add the topic curriculum to `TOPICS` in `frontend/src/topics.js`. No other changes needed — the exercise and theory generation is fully data-driven.
+**Add a new language.** Add the code → name mapping to `LANG_NAMES` in `backend/config.py` and to `LANGS` in `frontend/src/constants.js`. Add the topic curriculum to `TOPICS` in `frontend/src/topics.js`. If the model must write one variety of the language, describe it in `LANG_VARIETY` (`backend/config.py`), as for the Spanish of Spain; both prompts include it. No other changes needed — the exercise and theory generation is fully data-driven.
 
 **Add a new exercise type.** Add the type ID and prompt rules to the `type_rules` dict in `build_exercise_prompt()` in `backend/exercises.py`. Add the display entry to `ALL_TYPES` in `frontend/src/constants.js`. Add it to `SELF_GRADE_TYPES` if it requires self-grading.
 

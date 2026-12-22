@@ -1,6 +1,7 @@
 import json
 import logging
 
+from config import LANG_VARIETY
 from database import get_db
 from llm import generate_json
 
@@ -9,14 +10,15 @@ log = logging.getLogger("course")
 REQUIRED_KEYS = ("summary", "sections", "examples", "mistakes")
 
 
-def build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang):
+def build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang, variety=None):
+    variety_block = f"\nLANGUAGE VARIETY: {variety}\n" if variety else ""
     return f"""You are a professional {lang_name} grammar teacher writing a comprehensive reference lesson for a {level} student.
 
 Language being taught: {lang_name}
 Student's native language: {native_lang}
 Topic: {topic_title}
 Description: {topic_desc}
-
+{variety_block}
 Write a LONG, DETAILED, THOROUGH lesson — aim for at least 2500 words total. Write like a chapter of a grammar textbook: never terse. Explain the reasoning behind every rule, spell out patterns step by step, and illustrate each point with {lang_name} examples. Whenever a point covers a SET of situations, uses, triggers, or exceptions, lay them out as a bulleted list rather than burying them in a paragraph.
 
 Return ONLY a valid JSON object (no markdown, no text outside JSON):
@@ -75,7 +77,8 @@ async def get_or_generate_theory(lang, lang_name, level, topic_id, topic_title,
     log.info("[theory] generating (force=%s)", force)
 
     # ── Build prompt ──────────────────────────────────────────────────────────
-    prompt = build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang)
+    prompt = build_theory_prompt(lang_name, level, topic_title, topic_desc, native_lang,
+                                 variety=LANG_VARIETY.get(lang))
     log.debug("[theory] prompt length=%d chars", len(prompt))
 
     # ── Generate + parse (unlimited tokens; generate_json retries the whole
