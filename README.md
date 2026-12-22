@@ -52,6 +52,7 @@ frontend/src/
 │   ├── Spinner.jsx
 │   ├── XpBar.jsx
 │   ├── TopicRing.jsx    SVG accuracy ring
+│   ├── BulkProgress.jsx Progress list of a bulk generation run
 │   ├── SourceBadge.jsx  "⚡ cached" / "✦ live" pill
 │   └── TheoryPanel.jsx  Full-screen theory overlay
 ├── views/
@@ -61,6 +62,7 @@ frontend/src/
 │   ├── ResultsView.jsx  End-of-session grade and stats
 │   └── SettingsView.jsx Model, language, exercise types, cache table
 └── utils/
+    ├── bulkGenerate.js  Bulk generation loop; waits for backend fill tasks
     └── fuzzyGrade.js    levenshtein / norm / fuzzyGrade
 ```
 
@@ -111,6 +113,15 @@ LLM_BACKEND=ollama ./run.sh
 
 Interactive API docs: http://localhost:8001/docs
 
+## Filling up content
+
+The curriculum page of a language has two bulk buttons:
+
+- **＋ Generate missing** keeps everything, adds a lesson to each topic that has none, and tops each topic up to 50 exercises. Script topics get a lesson only. Running it again continues where it stopped.
+- **⟳ Reset & Generate All** deletes the language's exercises and lessons first, then generates them again (script topics are left alone).
+
+Either can take hours, and the tab must stay open. A topic that fails is marked in the progress list and the run goes on. Going to another page of the app does not stop a run, but its progress list is not shown again when you come back.
+
 ## Development
 
 Two processes, with hot reload:
@@ -131,11 +142,11 @@ App: http://localhost:5173. The Vite dev server proxies all `/api/*` requests to
 Tests are fully self-contained — no LLM backend needs to be running or installed.
 
 ```bash
-# Backend (121 tests)
+# Backend (125 tests)
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (55 tests)
+# Frontend (72 tests)
 cd frontend
 npm test
 ```
@@ -168,6 +179,7 @@ LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b ./run.sh
 | POST | `/api/theory` | Get or generate a theory lesson |
 | POST | `/api/exercise` | Get next exercise (cache or live) |
 | POST | `/api/pregenerate` | Queue background exercise generation |
+| GET | `/api/pregenerate/{lang}/{topic_id}` | Whether that generation is still running, and the exercise count |
 | GET | `/api/progress` | All progress keyed by lang → topic |
 | POST | `/api/progress` | Record a single attempt result |
 | GET | `/api/xp` | XP totals per language |

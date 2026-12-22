@@ -7,7 +7,9 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException
 import config
 from config import DEFAULT_MODEL, LANG_NAMES, POOL_TARGET
 from database import get_db
-from exercises import fill_pool, generate_exercise
+from exercises import (
+    fill_pool, fill_queued, fill_running, generate_exercise, tracked_fill_pool,
+)
 from models import ExerciseRequest, PregenRequest
 
 router = APIRouter()
@@ -91,9 +93,23 @@ async def pregenerate(req: PregenRequest, background_tasks: BackgroundTasks):
             (req.lang, req.topic_id),
         ).fetchone()["c"]
     new_target = current + req.count
+    fill_queued(req.lang, req.topic_id)
     background_tasks.add_task(
-        fill_pool, req.lang, lang_name, req.level, req.topic_id,
+        tracked_fill_pool, req.lang, lang_name, req.level, req.topic_id,
         req.topic_title, req.topic_desc,
         req.exercise_types, req.native_lang, model, new_target,
     )
     return {"ok": True, "current": current, "generating": req.count, "new_target": new_target}
+
+
+@router.get("/api/pregenerate/{lang}/{topic_id}")
+async def pregenerate_status(lang: str, topic_id: str):
+    """Whether a queued fill is still going, and how many exercises exist."""
+    # Read `running` first: the other order can report "finished" with a stale count.
+    running = fill_running(lang, topic_id)
+    with get_db() as conn:
+        cached = conn.execute(
+            "SELECT COUNT(*) AS c FROM exercises WHERE lang=? AND topic_id=?",
+            (lang, topic_id),
+        ).fetchone()["c"]
+    return {"running": running, "cached": cached}

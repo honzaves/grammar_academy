@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import {
-  LEVELS, LEVEL_INFO, LANGS, NATIVE_LANGS,
-  EXERCISE_POOL_TARGET, EXERCISE_BULK_TARGET, PREGEN_TIMEOUT, THEORY_TIMEOUT,
-} from "../constants";
+import { LEVELS, LEVEL_INFO, LANGS, EXERCISE_BULK_TARGET } from "../constants";
 import { getTopics } from "../topics";
-import api from "../api";
+import { requestExercises, runBulk, waitForFill } from "../utils/bulkGenerate";
+import BulkProgress from "../components/BulkProgress";
 import XpBar from "../components/XpBar";
 import TopicRing from "../components/TopicRing";
 import TheoryPanel from "../components/TheoryPanel";
@@ -12,10 +10,10 @@ import TheoryPanel from "../components/TheoryPanel";
 export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBack }) {
   const [activeLevel, setActiveLevel] = useState("A1");
   const [theoryTopic, setTheoryTopic] = useState(null);
-  // pregenning[topic.id] = { count: N, target: N } while generating, false/absent otherwise
+  // pregenning[topic.id] = { count: N, target: N } while generating, absent/null otherwise
   const [pregenning, setPregenning] = useState({});
-  const [resetProgress, setResetProgress] = useState(null);
-  const pollRefs = useRef({});
+  const [bulk, setBulk] = useState(null);
+  const leftRef = useRef(false);
   const cancelRef = useRef(false);
 
   const langInfo = LANGS[lang];
@@ -23,147 +21,64 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
   const langXp = xp[lang] || 0;
   const getTP = (id) => progress[lang]?.[id] || { attempts: 0, correct: 0, best_streak: 0 };
 
+  // Stops "Generate more" from polling after the view is left. A bulk run is
+  // deliberately left going: it takes hours and only its panel is lost.
   useEffect(() => {
-    const refs = pollRefs.current;
-    return () => Object.values(refs).forEach(clearInterval);
+    leftRef.current = false;
+    return () => { leftRef.current = true; };
   }, []);
 
-  const getPoolCount = async (topicId) => {
-    try {
-      const stats = await api.get("/api/cache/stats");
-      return stats.find(s => s.lang === lang && s.topic_id === topicId)?.cached ?? 0;
-    } catch { return 0; }
-  };
-
-  const stopPolling = (topicId, delay = 0) => {
-    clearInterval(pollRefs.current[topicId]);
-    delete pollRefs.current[topicId];
-    setTimeout(() => setPregenning(p => ({ ...p, [topicId]: false })), delay);
-  };
-
   const handlePregen = async (topic, level) => {
-    if (pollRefs.current[topic.id]) clearInterval(pollRefs.current[topic.id]);
-
-    const initial = await getPoolCount(topic.id);
-    setPregenning(p => ({ ...p, [topic.id]: { count: initial, target: initial + 10 } }));
-
-    let new_target = initial + 10;
+    const show = (state) => setPregenning(p => ({ ...p, [topic.id]: state }));
+    show({ count: 0, target: 10 });   // before any await, so a second click finds the button disabled
     try {
-      const res = await api.post("/api/pregenerate", {
-        lang, level, topic_id: topic.id, topic_title: topic.title, topic_desc: topic.desc,
-        exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice", "fill_blank"],
-        native_lang: NATIVE_LANGS[cfg.nativeLang] || "English",
-        model: cfg.model, count: 10,
+      const res = await requestExercises(lang, { ...topic, level }, cfg, 10);
+      await waitForFill({
+        lang, topicId: topic.id, cancelled: () => leftRef.current,
+        onCount: (count) => show({ count, target: res.new_target }),
       });
-      if (res?.new_target) {
-        new_target = res.new_target;
-        setPregenning(p => p[topic.id] ? { ...p, [topic.id]: { ...p[topic.id], target: new_target } } : p);
-      }
-    } catch (e) { console.warn("Pregen failed", e); }
-
-    pollRefs.current[topic.id] = setInterval(async () => {
-      const count = await getPoolCount(topic.id);
-      setPregenning(p => p[topic.id] ? { ...p, [topic.id]: { ...p[topic.id], count } } : p);
-      if (count >= new_target) stopPolling(topic.id, 1500);
-    }, 1500);
-
-    setTimeout(() => stopPolling(topic.id), PREGEN_TIMEOUT);
+    } catch (e) {
+      console.warn("Pregen failed", e);
+    } finally {
+      show(null);
+    }
   };
 
-  const patchReset = (state, topicId, updates) => ({
-    ...state,
-    topics: state.topics.map(t => t.id === topicId ? { ...t, ...updates } : t),
-  });
+  const handleBulk = async (wipe) => {
+    const all = LEVELS.flatMap(lv => (topics[lv] || []).map(t => ({ ...t, level: lv })));
+    const selected = wipe ? all.filter(t => !t.writing_system) : all;
 
-  const handleResetAndGenerate = async () => {
-    const allTopics = LEVELS.flatMap(lv =>
-      (topics[lv] || []).filter(t => !t.writing_system).map(t => ({ ...t, level: lv }))
-    );
-    const nativeLang = NATIVE_LANGS[cfg.nativeLang] || "English";
-
-    if (!confirm(
-      `Reset and regenerate ALL content for ${langInfo.name}?\n\n` +
-      `• Deletes all exercises and theory for ${allTopics.length} topics\n` +
-      `• Generates detailed theory for each topic\n` +
-      `• Generates ${EXERCISE_BULK_TARGET} exercises per topic\n\n` +
-      `This is a multi-hour operation. The tab must stay open.`
+    if (!confirm(wipe
+      ? `Reset and regenerate ALL content for ${langInfo.name}?\n\n` +
+        `• Deletes all exercises and theory for ${selected.length} topics\n` +
+        `• Generates detailed theory for each topic\n` +
+        `• Generates ${EXERCISE_BULK_TARGET} exercises per topic\n\n` +
+        `This is a multi-hour operation. The tab must stay open.`
+      : `Generate missing content for ${langInfo.name}?\n\n` +
+        `• Keeps everything you have\n` +
+        `• Adds a lesson where there is none\n` +
+        `• Tops up each topic to ${EXERCISE_BULK_TARGET} exercises\n\n` +
+        `This can take hours. The tab must stay open.`
     )) return;
 
     cancelRef.current = false;
-
-    setResetProgress({
-      running: true, cancelled: false, done: false,
-      topics: allTopics.map(t => ({
-        id: t.id, title: t.title, level: t.level,
-        theoryStatus: "pending", exerciseStatus: "pending",
+    setBulk({
+      running: true, cancelled: false,
+      topics: selected.map(t => ({
+        ...t, theoryStatus: "pending", exerciseStatus: "pending",
         exerciseCount: 0, exerciseTarget: EXERCISE_BULK_TARGET,
       })),
     });
 
-    // Wipe all existing data for this language
-    for (const t of allTopics) {
-      if (cancelRef.current) break;
-      await api.del(`/api/cache/${lang}/${t.id}`).catch(() => {});
-      await api.del(`/api/theory/${lang}/${t.id}`).catch(() => {});
-    }
+    await runBulk({
+      lang, topics: selected, cfg, wipe,
+      cancelled: () => cancelRef.current,
+      onUpdate: (topicId, patch) => setBulk(b => ({
+        ...b, topics: b.topics.map(t => t.id === topicId ? { ...t, ...patch } : t),
+      })),
+    });
 
-    // Generate each topic sequentially
-    for (const t of allTopics) {
-      if (cancelRef.current) break;
-
-      // Theory
-      setResetProgress(p => patchReset(p, t.id, { theoryStatus: "running" }));
-      try {
-        await api.post("/api/theory", {
-          lang, level: t.level, topic_id: t.id, topic_title: t.title, topic_desc: t.desc,
-          native_lang: nativeLang, model: cfg.model,
-        }, THEORY_TIMEOUT);
-        setResetProgress(p => patchReset(p, t.id, { theoryStatus: "done" }));
-      } catch {
-        setResetProgress(p => patchReset(p, t.id, { theoryStatus: "error" }));
-      }
-
-      if (cancelRef.current) break;
-
-      // Exercises — fire pregenerate then poll until stable or target reached
-      setResetProgress(p => patchReset(p, t.id, { exerciseStatus: "running", exerciseCount: 0 }));
-      try {
-        const res = await api.post("/api/pregenerate", {
-          lang, level: t.level, topic_id: t.id, topic_title: t.title, topic_desc: t.desc,
-          exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice", "fill_blank"],
-          native_lang: nativeLang, model: cfg.model, count: EXERCISE_BULK_TARGET,
-        });
-        const target = res?.new_target ?? EXERCISE_BULK_TARGET;
-        setResetProgress(p => patchReset(p, t.id, { exerciseTarget: target }));
-
-        // Poll until count reaches target OR count stops changing (fill_pool gave up)
-        await new Promise(resolve => {
-          let lastCount = 0, stableFor = 0;
-          const interval = setInterval(async () => {
-            if (cancelRef.current) { clearInterval(interval); resolve(); return; }
-            const count = await getPoolCount(t.id);
-            setResetProgress(p => patchReset(p, t.id, { exerciseCount: count }));
-            if (count >= target) {
-              clearInterval(interval);
-              setResetProgress(p => patchReset(p, t.id, { exerciseStatus: "done", exerciseCount: count }));
-              resolve();
-              return;
-            }
-            if (count === lastCount) {
-              if (++stableFor >= 5) {  // 5 × 5s = 25s with no new exercises → done
-                clearInterval(interval);
-                setResetProgress(p => patchReset(p, t.id, { exerciseStatus: "done", exerciseCount: count }));
-                resolve();
-              }
-            } else { stableFor = 0; lastCount = count; }
-          }, 5000);
-        });
-      } catch {
-        setResetProgress(p => patchReset(p, t.id, { exerciseStatus: "error" }));
-      }
-    }
-
-    setResetProgress(p => ({ ...p, running: false, cancelled: cancelRef.current, done: !cancelRef.current }));
+    setBulk(b => ({ ...b, running: false, cancelled: cancelRef.current }));
   };
 
   return (
@@ -181,69 +96,11 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
         <div style={{ marginLeft: "auto", minWidth: 160 }}><XpBar xp={langXp} size="md" /></div>
       </div>
 
-      {/* Reset & Generate All progress panel — persists until user closes it */}
-      {resetProgress && (
-        <div className="card" style={{ marginBottom: 16, padding: "14px 18px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <div style={{ flex: 1 }}>
-              <span style={{ fontWeight: 600, fontSize: 14 }}>
-                {resetProgress.done ? "✓ Generation complete" :
-                 resetProgress.cancelled ? "Generation cancelled" :
-                 `Generating ${langInfo.name}…`}
-              </span>
-              <span style={{ marginLeft: 10, fontSize: 12, color: "var(--dim)" }}>
-                {resetProgress.topics.filter(t => t.exerciseStatus === "done").length} / {resetProgress.topics.length} topics done
-              </span>
-            </div>
-            {resetProgress.running && (
-              <button className="btn" style={{ fontSize: 12, padding: "4px 10px" }}
-                onClick={() => { cancelRef.current = true; }}>
-                Cancel
-              </button>
-            )}
-            {!resetProgress.running && (
-              <button className="btn" style={{ fontSize: 12, padding: "4px 10px" }}
-                onClick={() => setResetProgress(null)}>
-                Close
-              </button>
-            )}
-          </div>
-          <div style={{ maxHeight: 280, overflowY: "auto", display: "flex", flexDirection: "column", gap: 1 }}>
-            {LEVELS.map(lv => {
-              const lvTopics = resetProgress.topics.filter(t => t.level === lv);
-              if (!lvTopics.length) return null;
-              return (
-                <div key={lv}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: LEVEL_INFO[lv].color, textTransform: "uppercase", letterSpacing: ".05em", marginTop: 8, marginBottom: 3 }}>
-                    {lv} · {LEVEL_INFO[lv].label}
-                  </div>
-                  {lvTopics.map(t => {
-                    const bothDone = t.theoryStatus === "done" && t.exerciseStatus === "done";
-                    const isRunning = t.theoryStatus === "running" || t.exerciseStatus === "running";
-                    const hasError = t.theoryStatus === "error" || t.exerciseStatus === "error";
-                    const icon = bothDone ? "✓" : hasError ? "✗" : isRunning ? "⟳" : "·";
-                    const iconColor = bothDone ? "var(--ok)" : hasError ? "var(--err)" : isRunning ? "var(--gold)" : "var(--muted)";
-                    let detail = "";
-                    if (t.theoryStatus === "running") detail = "generating theory…";
-                    else if (t.exerciseStatus === "running") detail = `exercises ${t.exerciseCount} / ${t.exerciseTarget}`;
-                    else if (bothDone) detail = `theory ✓ · ${t.exerciseCount} exercises`;
-                    else if (hasError) detail = [
-                      t.theoryStatus === "error" && "theory failed",
-                      t.exerciseStatus === "error" && "exercises failed",
-                    ].filter(Boolean).join(", ");
-                    return (
-                      <div key={t.id} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 12, padding: "2px 4px" }}>
-                        <span style={{ width: 14, textAlign: "center", color: iconColor, fontWeight: 700, fontSize: 11, flexShrink: 0 }}>{icon}</span>
-                        <span style={{ flex: 1, color: t.theoryStatus === "pending" ? "var(--muted)" : "var(--fg)", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.title}</span>
-                        <span style={{ color: isRunning ? "var(--gold)" : "var(--dim)", fontSize: 11, flexShrink: 0 }}>{detail}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+      {/* Bulk generation progress — persists until the user closes it */}
+      {bulk && (
+        <BulkProgress run={bulk} langName={langInfo.name}
+          onCancel={() => { cancelRef.current = true; }}
+          onClose={() => setBulk(null)} />
       )}
 
       <div style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap", alignItems: "center" }}>
@@ -268,9 +125,14 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
             </button>
           );
         })}
-        <button className="btn" style={{ marginLeft: "auto", fontSize: 12, padding: "6px 14px", color: "var(--err)", borderColor: "var(--err)", opacity: resetProgress?.running ? 0.5 : 1 }}
-          disabled={!!resetProgress?.running}
-          onClick={handleResetAndGenerate}>
+        <button className="btn" style={{ marginLeft: "auto", fontSize: 12, padding: "6px 14px" }}
+          disabled={!!bulk?.running}
+          onClick={() => handleBulk(false)}>
+          ＋ Generate missing
+        </button>
+        <button className="btn" style={{ fontSize: 12, padding: "6px 14px", color: "var(--err)", borderColor: "var(--err)" }}
+          disabled={!!bulk?.running}
+          onClick={() => handleBulk(true)}>
           ⟳ Reset &amp; Generate All
         </button>
       </div>

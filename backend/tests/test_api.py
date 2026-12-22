@@ -2,6 +2,7 @@
 Integration tests for every REST endpoint in main.py.
 Uses a fresh in-memory SQLite DB per test (see conftest.py).
 """
+import asyncio
 import json
 import pytest
 
@@ -400,3 +401,74 @@ def test_pregenerate_response_shape(client):
     assert "generating" in body
     assert body["generating"] == 3
     assert "new_target" in body
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Fill tracking and /api/pregenerate/{lang}/{topic_id}  (GET)
+# ─────────────────────────────────────────────────────────────────────────────
+
+_FILL_ARGS = ("ja", "Japanese", "A2", "ja_a2_1", "て-Form", "Connecting clauses",
+              ["fill_blank"], "English", "model", 0)
+
+
+def test_fill_is_running_from_queue_to_finish(client, monkeypatch):
+    import exercises
+    seen = []
+
+    async def fake_fill_pool(lang, lang_name, level, topic_id, *args):
+        seen.append(exercises.fill_running(lang, topic_id))
+
+    monkeypatch.setattr(exercises, "fill_pool", fake_fill_pool)
+
+    exercises.fill_queued("ja", "ja_a2_1")
+    assert exercises.fill_running("ja", "ja_a2_1") is True
+    asyncio.run(exercises.tracked_fill_pool(*_FILL_ARGS))
+    assert exercises.fill_running("ja", "ja_a2_1") is False
+
+    r = client.post("/api/pregenerate", json={
+        "lang": "ja", "level": "A2", "topic_id": "ja_a2_1",
+        "topic_title": "て-Form", "topic_desc": "Connecting clauses", "count": 3,
+    })
+    assert r.status_code == 200
+    assert seen == [True, True]
+    assert exercises.fill_running("ja", "ja_a2_1") is False
+
+
+def test_fill_not_running_after_failure(client, monkeypatch):
+    import exercises
+
+    async def broken_fill_pool(*args):
+        raise RuntimeError("model fell over")
+
+    monkeypatch.setattr(exercises, "fill_pool", broken_fill_pool)
+    exercises.fill_queued("ja", "ja_a2_1")
+    with pytest.raises(RuntimeError):
+        asyncio.run(exercises.tracked_fill_pool(*_FILL_ARGS))
+    assert exercises.fill_running("ja", "ja_a2_1") is False
+
+
+def test_two_fills_for_one_topic_are_both_tracked(client):
+    import exercises
+    exercises.fill_queued("ja", "ja_a2_1")
+    exercises.fill_queued("ja", "ja_a2_1")
+    asyncio.run(exercises.tracked_fill_pool(*_FILL_ARGS))   # target 0: generates nothing
+    assert exercises.fill_running("ja", "ja_a2_1") is True
+    asyncio.run(exercises.tracked_fill_pool(*_FILL_ARGS))
+    assert exercises.fill_running("ja", "ja_a2_1") is False
+
+
+def test_pregenerate_status(client, monkeypatch):
+    import routes.exercises as routes_mod
+
+    async def no_fill(*args):   # keep /api/exercise's top-up out of this test
+        pass
+
+    monkeypatch.setattr(routes_mod, "fill_pool", no_fill)
+    r = client.get("/api/pregenerate/ja/ja_a2_1")
+    assert r.status_code == 200
+    assert r.json() == {"running": False, "cached": 0}
+    client.post("/api/exercise", json={
+        "lang": "ja", "level": "A2", "topic_id": "ja_a2_1",
+        "topic_title": "て-Form", "topic_desc": "Connecting clauses",
+    })
+    assert client.get("/api/pregenerate/ja/ja_a2_1").json() == {"running": False, "cached": 1}

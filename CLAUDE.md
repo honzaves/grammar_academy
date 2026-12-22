@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 121 backend, 55 frontend (176 total). All must pass before merging.**
+**Current test counts: 125 backend, 72 frontend (197 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -86,7 +86,7 @@ grammar_academy/
 │   ├── routes/
 │   │   ├── cache.py         # GET /api/cache/stats, DELETE /api/cache + /api/theory (per-topic and per-lang)
 │   │   ├── db_viewer.py     # GET/DELETE /api/db/* (read-only viewer + safe deletes)
-│   │   ├── exercises.py     # POST /api/exercise, POST /api/pregenerate
+│   │   ├── exercises.py     # POST /api/exercise, POST + GET /api/pregenerate
 │   │   ├── progress.py      # GET/POST /api/progress, GET/POST /api/xp
 │   │   ├── settings.py      # GET/POST /api/settings
 │   │   └── theory.py        # POST /api/theory
@@ -110,20 +110,24 @@ grammar_academy/
     │   │   ├── Spinner.jsx
     │   │   ├── XpBar.jsx
     │   │   ├── TopicRing.jsx     # SVG accuracy ring per topic
+    │   │   ├── BulkProgress.jsx  # Progress list of a bulk generation run
     │   │   ├── SourceBadge.jsx   # "⚡ cached" / "✦ live" pill
     │   │   └── TheoryPanel.jsx   # Full-screen theory overlay
     │   ├── views/
     │   │   ├── HomeView.jsx      # Language selection grid
-    │   │   ├── CurriculumView.jsx # Level tabs + topic rows + pregen
+    │   │   ├── CurriculumView.jsx # Level tabs + topic rows + generation buttons
     │   │   ├── SessionView.jsx   # Exercise card + all feedback states
     │   │   ├── ResultsView.jsx   # End-of-session grade + stats
     │   │   └── SettingsView.jsx  # Model, language, exercise types, cache table
     │   ├── utils/
+    │   │   ├── bulkGenerate.js   # runBulk() + waitForFill()
     │   │   └── fuzzyGrade.js     # levenshtein + norm + fuzzyGrade
     │   └── __tests__/
     │       ├── setup.js
     │       ├── App.test.jsx      # Integration tests (render + navigate)
     │       ├── session.test.jsx  # Practice session (no extra queueing, question counter)
+    │       ├── bulkGenerate.test.js # Bulk generation loop against a fake backend
+    │       ├── curriculumGenerate.test.jsx # Generation buttons in the curriculum view
     │       ├── constants.test.js # Unit tests for constants module
     │       └── fuzzyGrade.test.js # Unit tests for grading logic
     ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer)
@@ -140,6 +144,8 @@ grammar_academy/
 
 **Per-topic async locks.** `fill_pool()` acquires a per-topic `asyncio.Lock` before generating to prevent multiple concurrent fill tasks for the same topic from racing each other and producing duplicates.
 
+**Following generation.** The frontend never infers that generation finished from the exercise count. `POST /api/pregenerate` counts a fill as running (`fill_queued` → `tracked_fill_pool`) and `GET /api/pregenerate/{lang}/{topic_id}` reports it; `waitForFill()` polls that. `/api/exercise` queues plain `fill_pool` on purpose: when the request raises, its background task never runs, so a tracked fill would stay "running" forever. The counter is in memory.
+
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
@@ -154,6 +160,7 @@ grammar_academy/
 | POST | `/api/theory` | Get or generate a theory lesson (`force: true` regenerates) |
 | POST | `/api/exercise` | Get next exercise (cache or live) |
 | POST | `/api/pregenerate` | Queue background exercise generation |
+| GET | `/api/pregenerate/{lang}/{topic_id}` | `{running, cached}` for a topic's queued generation |
 | GET | `/api/progress` | All progress keyed by lang → topic_id |
 | POST | `/api/progress` | Record a single attempt result |
 | GET | `/api/xp` | XP totals keyed by lang |

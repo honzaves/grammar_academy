@@ -47,8 +47,6 @@ export const XP_STREAK_BONUS = 5;
 export const GRADE_THRESHOLDS = { S: 90, A: 75, B: 60, C: 45 };
 
 export const API_TIMEOUT    = 300_000_000;   // ms — default for all API calls
-export const THEORY_TIMEOUT = 3000_600_000;  // ms — theory generation on large models can be slow
+export const THEORY_TIMEOUT = 3_600_000;    // ms (1 hour) — theory generation on large models can be slow
 
-export const EXERCISE_POOL_TARGET = 15;    // must match backend POOL_TARGET default
-export const EXERCISE_BULK_TARGET = 50;    // target for Reset & Generate All
-export const PREGEN_TIMEOUT = 3_000_600_000;  // 1 hour — large models can be slow
+export const EXERCISE_BULK_TARGET = 50;    // per-topic target of the bulk generation buttons

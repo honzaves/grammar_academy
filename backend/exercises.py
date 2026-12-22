@@ -140,6 +140,31 @@ async def generate_exercise(lang, lang_name, level, topic_id, topic_title, topic
         return None
 
 
+# (lang, topic_id) -> number of /api/pregenerate fills queued or running
+_fills: dict[tuple[str, str], int] = {}
+
+
+def fill_queued(lang, topic_id):
+    """Count a fill from the moment it is queued. tracked_fill_pool uncounts it."""
+    _fills[(lang, topic_id)] = _fills.get((lang, topic_id), 0) + 1
+
+
+def fill_running(lang, topic_id) -> bool:
+    return (lang, topic_id) in _fills
+
+
+async def tracked_fill_pool(lang, lang_name, level, topic_id, topic_title, topic_desc,
+                            ex_types, native_lang, model, target):
+    """fill_pool for a fill announced with fill_queued."""
+    try:
+        await fill_pool(lang, lang_name, level, topic_id, topic_title, topic_desc,
+                        ex_types, native_lang, model, target)
+    finally:
+        _fills[(lang, topic_id)] -= 1
+        if not _fills[(lang, topic_id)]:
+            del _fills[(lang, topic_id)]
+
+
 async def fill_pool(lang, lang_name, level, topic_id, topic_title, topic_desc,
                     ex_types, native_lang, model, target):
     """
