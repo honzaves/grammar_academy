@@ -2,7 +2,7 @@ import { LANGS } from "../constants";
 import { getTopics } from "../topics";
 import XpBar from "../components/XpBar";
 
-export default function HomeView({ onSelect, progress, xp, backendOk }) {
+export default function HomeView({ onSelect, progress, xp, backendOk, copyStatus }) {
   return (
     <div className="fade-in">
       {!backendOk && (
@@ -20,6 +20,7 @@ export default function HomeView({ onSelect, progress, xp, backendOk }) {
         <p style={{ color: "var(--dim)", marginTop: 8, fontSize: 15 }}>
           AI-powered grammar practice. Choose a language to begin.
         </p>
+        {copyStatus && <p style={{ color: "var(--dim)", marginTop: 14, fontSize: 13 }}>{copyStatus}</p>}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 12 }}>
         {Object.entries(LANGS).map(([code, lang]) => {

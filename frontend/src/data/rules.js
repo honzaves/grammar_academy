@@ -44,7 +44,8 @@ export function overlay(state, outbox) {
   return { progress, xp };
 }
 
-const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+/** "1 exercise", "3 exercises" */
+export const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 
 /** `status` in words, for the home and settings screens. */
 export function describeCopy({ exercises, lessons, syncedAt, waiting, reachable }) {

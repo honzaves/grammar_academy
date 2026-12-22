@@ -33,6 +33,8 @@ npm run dev                        # listens on http://localhost:5173
 
 The Vite dev server proxies `/api/*` requests to `localhost:8001` (or `$PORT`), so the frontend talks to the backend transparently. Ports 8000 and 8080 belong to other apps on this Mac.
 
+Add `?phone=1` to the address to try the phone's screens and data on the Mac.
+
 ## Running tests
 
 ```bash
@@ -45,9 +47,9 @@ npm test                           # alias for: vitest run
 
 All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
-- Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` fails on any console warning not listed in `expectedWarnings`.
+- Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 167 backend, 172 frontend (339 total). All must pass before merging.**
+**Current test counts: 167 backend, 216 frontend (383 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -119,10 +121,10 @@ grammar_academy/
     │   │   └── TheoryPanel.jsx   # Full-screen theory overlay
     │   ├── views/
     │   │   ├── HomeView.jsx      # Language selection grid
-    │   │   ├── CurriculumView.jsx # Level tabs + topic rows + generation buttons
+    │   │   ├── CurriculumView.jsx # Level tabs + topic rows + generation buttons (phone: exercise counts)
     │   │   ├── SessionView.jsx   # Exercise card + all feedback states
     │   │   ├── ResultsView.jsx   # End-of-session grade + stats
-    │   │   └── SettingsView.jsx  # Model, language, exercise types, cache table
+    │   │   └── SettingsView.jsx  # Model, language, exercise types, cache table (phone: language, questions, Sync now)
     │   ├── data/                 # One interface to the app's data, two implementations
     │   │   ├── index.js          # getData(): phoneData in phone mode, else serverData
     │   │   ├── mode.js           # isLocalhost() / isPhoneMode() (any other address, or ?phone=1)
@@ -136,6 +138,7 @@ grammar_academy/
     │   └── __tests__/
     │       ├── setup.js
     │       ├── App.test.jsx      # Integration tests (render + navigate)
+    │       ├── phoneApp.test.jsx # The whole app in phone mode, and what must stay the same on the Mac
     │       ├── session.test.jsx  # Practice session (no extra queueing, question counter)
     │       ├── bulkGenerate.test.js # Bulk generation loop against a fake backend
     │       ├── curriculumGenerate.test.jsx # Generation buttons in the curriculum view
@@ -164,9 +167,17 @@ grammar_academy/
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
-**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount. The phone also keeps its own copy in IndexedDB (next paragraph).
+**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount. The phone also keeps its own copy in IndexedDB (see "Phone data").
 
-**Phone data.** `data/` is not used by the screens yet. `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again except `last_played`, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. A `sync()` call during a sync joins it, and the sync runs once more if it failed or results were added meanwhile. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone.
+**Phone mode.** The screens get exercises, lessons, progress, XP and settings from `getData()`; `App` asks once, and only `TheoryPanel` asks itself. Views get a `phone` prop where they differ (`CurriculumView` also `counts`, null until known). `App` reads again with `load()` whenever `subscribe` reports a change, and drops an answer older than the one on screen. A subscriber must never call `sync()`: each sync notifies, so that would loop while the Mac is unreachable. On the phone:
+- Totals come only from `load()`, which already includes the outbox. `recordResult` adds to them on the Mac only.
+- `ok: false` means the storage could not be read: `App` says so and keeps what is on screen.
+- `nextExercise` gives null when none are left, which ends the session.
+- Opening the results view starts a sync, once every `record()` has settled.
+- Once the user has saved settings, `load()` no longer changes them until the app is reopened, because saving may have failed.
+- Nothing there may generate or call another endpoint: hide it, don't just disable it.
+
+**Phone data.** `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again except `last_played`, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. A `sync()` call during a sync joins it, and the sync runs once more if it failed or results were added meanwhile. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone.
 
 **LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: only checks that the packages are installed; ollama: pings the server). The mlx model is loaded on the first generation (about 15s for the first answer; ~26GB with the default model) and released after `MLX_IDLE_UNLOAD` idle seconds by `mlx_client.unload_loop`, which `lifespan` runs; load, generate and release all happen on the one mlx thread, so they can't overlap. At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 

@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import api from "./api.js";
-import { DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, NATIVE_LANGS, ALL_TYPES, SELF_GRADE_TYPES, XP_BASE, XP_STREAK_BONUS } from "./constants.js";
+import { DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, ALL_TYPES, SELF_GRADE_TYPES, XP_BASE, XP_STREAK_BONUS } from "./constants.js";
 import TOPICS, { getTopics } from "./topics.js";
+import { getData } from "./data/index.js";
+import { describeCopy } from "./data/rules.js";
 import { fuzzyGrade } from "./utils/fuzzyGrade.js";
 import Spinner from "./components/Spinner.jsx";
 import XpBar from "./components/XpBar.jsx";
@@ -59,7 +61,10 @@ select:focus{border-color:var(--gold)}
 `;
 
 
+const STORAGE_UNREADABLE = "This phone's storage could not be read.";
+
 export default function App() {
+  const data = useMemo(getData, []);
   const [view, setView] = useState("home");
   const [lang, setLang] = useState(null);
   const [topic, setTopic] = useState(null);
@@ -74,6 +79,9 @@ export default function App() {
   const [session, setSession] = useState({correct:0,total:0,streak:0,maxStreak:0,xp:0});
   const [questionNum, setQuestionNum] = useState(0);
   const [seenIds, setSeenIds] = useState([]);   // exercise IDs seen this session
+  const [saveFailed, setSaveFailed] = useState(false);
+  const asked = useRef(0);                      // number of the latest question request
+  const saving = useRef(Promise.resolve());     // settles once every result so far is saved or has failed
 
   const [showTheory, setShowTheory] = useState(false);
 
@@ -84,42 +92,79 @@ export default function App() {
     types:["multiple_choice","fill_blank","correction","translation"], perSession:10,
   });
   const [cacheStats, setCacheStats] = useState([]);
-  const [backendOk, setBackendOk] = useState(true);
+  const [dataOk, setDataOk] = useState(true);   // Mac: backend reachable; phone: storage readable
+  const settingsChosen = useRef(false);         // the user has saved settings since the app was opened
+
+  // Phone only
+  const [status, setStatus] = useState(null);   // of its copy; a new object after every load()
+  const [counts, setCounts] = useState(null);   // {lang, nativeLang, topics}: what can be opened
+  const [syncing, setSyncing] = useState(false); // a "Sync now" is under way
 
   const answerRef = useRef(null);
 
   useEffect(()=>{
-    Promise.all([
-      api.get("/api/health").then(()=>setBackendOk(true)).catch(()=>setBackendOk(false)),
-      api.get("/api/progress").then(setProgress).catch(()=>{}),
-      api.get("/api/xp").then(setXp).catch(()=>{}),
-      api.get("/api/settings").then(s=>{if(Object.keys(s).length)setCfg(v=>({...v,...s}));}).catch(()=>{}),
-    ]);
-  },[]);
+    let started = 0, shown = 0;
+    const load = async () => {
+      const turn = ++started;
+      const stored = await data.load();
+      if (turn < shown) return;       // a newer answer is on screen, or the app is closed
+      shown = turn;
+      setDataOk(stored.ok);
+      if (data.phone && !stored.ok) return;     // nothing was read: keep what is on screen
+      setProgress(stored.progress); setXp(stored.xp); setStatus(stored.status);
+      // Settings chosen here win: storing them may have failed, or not be finished yet.
+      if (!settingsChosen.current) setCfg(v=>({...v,...stored.settings}));
+    };
+    load();
+    const unsubscribe = data.subscribe(load);
+    const stop = data.start();
+    return () => { shown = Infinity; unsubscribe(); stop(); };
+  },[data]);
+
+  // `status` is new whenever the stored data may have changed.
+  useEffect(()=>{
+    if (!data.phone || !lang) return;
+    const {nativeLang} = cfg;
+    let current = true;
+    data.counts({lang,nativeLang})
+      .then(topics=>{if(current)setCounts({lang,nativeLang,topics});})
+      .catch(e=>console.warn("The topics' contents could not be counted", e));
+    return () => { current = false; };
+  },[data,lang,cfg.nativeLang,status]);
+
+  // The end of a session. Its last result may still be on its way into the storage.
+  useEffect(()=>{
+    if (data.phone && view==="results") saving.current.then(()=>data.sync());
+  },[data,view]);
+
+  const syncNow = async () => { setSyncing(true); await data.sync(); setSyncing(false); };
 
   const loadCacheStats = () => api.get("/api/cache/stats").then(setCacheStats).catch(()=>{});
 
-  // ── Fetch exercise from API ────────────────────────────────────────────────
+  // ── Get the next exercise ──────────────────────────────────────────────────
 
   const genExercise = async (topicData, langCode, levelCode, currentSeenIds=[]) => {
+    const turn = ++asked.current;
+    const isLate = () => turn !== asked.current;    // another question has been asked for since
     setLoading(true); setError(null); setAnswerState(null); setAnswer(""); setExercise(null); setRetryCount(0);
+    setSaveFailed(false);
     try {
-      const data = await api.post("/api/exercise", {
-        lang: langCode, level: levelCode,
-        topic_id: topicData.id, topic_title: topicData.title, topic_desc: topicData.desc,
-        exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice"],
-        native_lang: NATIVE_LANGS[cfg.nativeLang]||"English",
-        model: cfg.model,
-        exclude_ids: currentSeenIds,
+      const next = await data.nextExercise({
+        lang: langCode, level: levelCode, topic: topicData, cfg, seenIds: currentSeenIds,
       });
-      setExercise(data);
+      if (isLate()) return;
+      if (next === null) {    // none left; the user may have gone elsewhere meanwhile
+        setView(v => v==="session" ? "results" : v);
+        return;
+      }
+      setExercise(next);
       // Track this exercise ID so we don't repeat it this session
-      if (data.exercise_id) setSeenIds(ids => [...new Set([...ids, data.exercise_id])]);
+      if (next.exercise_id) setSeenIds(ids => [...new Set([...ids, next.exercise_id])]);
       setTimeout(()=>answerRef.current?.focus(), 100);
     } catch(e) {
-      setError(e.message || "Could not reach backend. Is it running?");
+      if (!isLate()) setError(e.message || (data.phone ? STORAGE_UNREADABLE : "Could not reach backend. Is it running?"));
     } finally {
-      setLoading(false);
+      if (!isLate()) setLoading(false);
     }
   };
 
@@ -138,17 +183,21 @@ export default function App() {
       streak: newStreak, maxStreak: Math.max(session.maxStreak,newStreak), xp: session.xp+xpEarned,
     };
     setSession(ns);
-    api.post("/api/progress",{lang,topic_id:topic.id,correct,streak:newStreak}).catch(()=>{});
-    if(xpEarned>0) api.post("/api/xp",{lang,amount:xpEarned}).catch(()=>{});
-    setProgress(p=>{
-      const old=p[lang]?.[topic.id]||{attempts:0,correct:0,best_streak:0};
-      return{...p,[lang]:{...(p[lang]||{}),[topic.id]:{
-        attempts:old.attempts+1, correct:old.correct+(correct?1:0),
-        best_streak:Math.max(old.best_streak,newStreak),
-        last_played:new Date().toISOString(),
-      }}};
-    });
-    setXp(x=>({...x,[lang]:(x[lang]||0)+xpEarned}));
+    const saved = data.record({
+      lang, topicId: topic.id, exerciseId: exercise.exercise_id, correct, streak: newStreak, xp: xpEarned,
+    }).catch(()=>setSaveFailed(true));
+    saving.current = Promise.all([saving.current, saved]);
+    if(!data.phone){    // the phone's next load() includes the result
+      setProgress(p=>{
+        const old=p[lang]?.[topic.id]||{attempts:0,correct:0,best_streak:0};
+        return{...p,[lang]:{...(p[lang]||{}),[topic.id]:{
+          attempts:old.attempts+1, correct:old.correct+(correct?1:0),
+          best_streak:Math.max(old.best_streak,newStreak),
+          last_played:new Date().toISOString(),
+        }}};
+      });
+      setXp(x=>({...x,[lang]:(x[lang]||0)+xpEarned}));
+    }
     setQuestionNum(n=>n+1);
     return ns;
   };
@@ -182,10 +231,14 @@ export default function App() {
   const handleRetry = () => { setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0}); setQuestionNum(0); setSeenIds([]); setView("session"); genExercise(topic,lang,level,[]); };
 
   const saveSettings = async nc => {
+    settingsChosen.current = true;
     setCfg(nc);
-    await api.post("/api/settings",{data:nc}).catch(()=>{});
+    await data.saveSettings(nc).catch(e=>console.warn("The settings could not be saved", e));
     setView(lang?"curriculum":"home");
   };
+
+  const copyStatus = !data.phone ? null : !dataOk ? STORAGE_UNREADABLE : status && describeCopy(status);
+  const isCounted = counts?.lang===lang && counts?.nativeLang===cfg.nativeLang;
 
   return (
     <>
@@ -213,14 +266,14 @@ export default function App() {
                 {LANGS[lang]?.flag} Curriculum
               </button>
             )}
-            <button className="btn" onClick={()=>{setView("settings");loadCacheStats();}} style={{fontSize:12,padding:"5px 12px"}}>
+            <button className="btn" onClick={()=>{setView("settings");if(!data.phone)loadCacheStats();}} style={{fontSize:12,padding:"5px 12px"}}>
               ⚙ Settings
             </button>
           </div>
         </div>
 
-        {view==="home"&&<HomeView onSelect={lc=>{setLang(lc);setView("curriculum");}} progress={progress} xp={xp} backendOk={backendOk}/>}
-        {view==="curriculum"&&lang&&<CurriculumView lang={lang} progress={progress} xp={xp} cfg={cfg} onStart={startSession} onBack={()=>setView("home")}/>}
+        {view==="home"&&<HomeView onSelect={lc=>{setLang(lc);setView("curriculum");}} progress={progress} xp={xp} backendOk={data.phone||dataOk} copyStatus={copyStatus}/>}
+        {view==="curriculum"&&lang&&<CurriculumView lang={lang} progress={progress} xp={xp} cfg={cfg} onStart={startSession} onBack={()=>setView("home")} phone={data.phone} counts={isCounted?counts.topics:null}/>}
         {view==="session"&&topic&&(
           <SessionView lang={lang} topic={topic} level={level}
             exercise={exercise} answer={answer} setAnswer={setAnswer}
@@ -231,14 +284,15 @@ export default function App() {
             onNext={handleNext} onRegenerate={()=>genExercise(topic,lang,level,seenIds)}
             onQuit={()=>setView("results")}
             onTheory={()=>setShowTheory(true)}
-            answerRef={answerRef}/>
+            answerRef={answerRef} saveFailed={saveFailed} phone={data.phone}/>
         )}
         {view==="results"&&(
           <ResultsView session={session} topic={topic} level={level} lang={lang}
             onRetry={handleRetry} onCurriculum={()=>setView("curriculum")} onHome={()=>setView("home")}/>
         )}
         {view==="settings"&&(
-          <SettingsView cfg={cfg} onSave={saveSettings} onCancel={()=>setView(lang?"curriculum":"home")} cacheStats={cacheStats}/>
+          <SettingsView cfg={cfg} onSave={saveSettings} onCancel={()=>setView(lang?"curriculum":"home")} cacheStats={cacheStats}
+            phone={data.phone} copyStatus={copyStatus} syncing={syncing} onSync={syncNow}/>
         )}
       </div>
     </>

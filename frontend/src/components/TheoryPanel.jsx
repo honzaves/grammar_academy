@@ -1,26 +1,26 @@
 import { useState, useEffect } from "react";
-import api from "../api";
-import { LANGS, NATIVE_LANGS, THEORY_TIMEOUT } from "../constants";
+import { LANGS } from "../constants";
+import { getData } from "../data/index";
 import Spinner from "./Spinner";
 
 export default function TheoryPanel({ lang, level, topic, nativeLang, model, onClose }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { phone, theory } = getData();
 
+  /** Returns a function that makes a late answer count for nothing. */
   const load = (force) => {
     const prev = data;
+    let current = true;
+    const show = (apply) => (value) => { if (current) { apply(value); setLoading(false); } };
     setLoading(true); setError(null); setData(null);
-    api.post("/api/theory", {
-      lang, level, topic_id: topic.id, topic_title: topic.title, topic_desc: topic.desc,
-      native_lang: NATIVE_LANGS[nativeLang] || "English", model, force,
-    }, THEORY_TIMEOUT)
-      .then(setData)
-      .catch(e => { setError(e.message); if (force) setData(prev); })
-      .finally(() => setLoading(false));
+    theory({ lang, level, topic, nativeLang, model, force })
+      .then(show(setData), show(e => { setError(e.message); if (force) setData(prev); }));
+    return () => { current = false; };
   };
 
-  useEffect(() => { load(false); }, [topic.id]);
+  useEffect(() => load(false), [topic.id]);
 
   return (
     <div style={{
@@ -42,7 +42,7 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
             </h2>
             <p style={{ fontSize: 13, color: "var(--dim)", marginTop: 4 }}>{topic.desc}</p>
           </div>
-          {data && !loading && (
+          {data && !loading && !phone && (
             <button className="btn btn-ghost" onClick={() => load(true)}
                     style={{ fontSize: 13, padding: "6px 12px", whiteSpace: "nowrap" }}>
               ↻ Regenerate
@@ -54,14 +54,14 @@ export default function TheoryPanel({ lang, level, topic, nativeLang, model, onC
         {loading && (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "40px 0" }}>
             <Spinner size={28} />
-            <span style={{ color: "var(--dim)", fontSize: 14 }}>Generating lesson…</span>
-            <span style={{ color: "var(--muted)", fontSize: 12 }}>This can take a minute for large models</span>
+            <span style={{ color: "var(--dim)", fontSize: 14 }}>{phone ? "Loading lesson…" : "Generating lesson…"}</span>
+            {!phone && <span style={{ color: "var(--muted)", fontSize: 12 }}>This can take a minute for large models</span>}
           </div>
         )}
 
         {error && !loading && (
           <div style={{ color: "var(--err)", padding: "16px", background: "#2b0d10", borderRadius: 8, fontSize: 14 }}>
-            Could not load theory: {error}
+            {!phone && "Could not load theory: "}{error}
           </div>
         )}
 

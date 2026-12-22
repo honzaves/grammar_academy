@@ -6,7 +6,7 @@ export default function SessionView({
   lang, topic, level, exercise, answer, setAnswer, answerState,
   loading, error, session, questionNum, perSession,
   onSubmit, onSelfGrade, onRetryClose, onRetryWrong, onNext,
-  onRegenerate, onQuit, onTheory, answerRef,
+  onRegenerate, onQuit, onTheory, answerRef, saveFailed, phone,
 }) {
   const isSelfGrade = exercise && SELF_GRADE_TYPES.includes(exercise.type);
   const levelInfo = LEVEL_INFO[level] || { color: "#888" };
@@ -38,6 +38,15 @@ export default function SessionView({
         <div style={{ width: `${(questionNum / perSession) * 100}%`, height: "100%", background: "var(--gold)", transition: "width .3s" }} />
       </div>
 
+      {saveFailed && (
+        <div role="alert" style={{
+          marginBottom: 14, padding: "10px 16px", background: "#3d1014",
+          border: "1px solid var(--err)", borderRadius: 8, fontSize: 13, color: "var(--err)",
+        }}>
+          This result could not be saved.
+        </div>
+      )}
+
       {/* Exercise card */}
       <div className="card fade-in" style={{ marginBottom: 14 }}>
         {loading && (
@@ -63,7 +72,7 @@ export default function SessionView({
                 {ALL_TYPES.find(t => t.id === exercise.type)?.icon} {ALL_TYPES.find(t => t.id === exercise.type)?.label}
               </span>
               {LANGS[lang] && <span style={{ fontSize: 11, color: "var(--dim)" }}>{LANGS[lang].flag}</span>}
-              <SourceBadge source={exercise.source} />
+              {!phone && <SourceBadge source={exercise.source} />}
               <button className="btn-ghost btn" style={{ marginLeft: "auto", fontSize: 11, padding: "2px 8px" }} onClick={onTheory}>📖 theory</button>
             </div>
 

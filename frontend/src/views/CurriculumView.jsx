@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { LEVELS, LEVEL_INFO, LANGS, EXERCISE_BULK_TARGET } from "../constants";
 import { getTopics } from "../topics";
+import { count } from "../data/rules";
 import {
   requestExercises, waitForFill,
   subscribeBulk, getBulkRun, startBulk, cancelBulk, closeBulk,
@@ -10,7 +11,8 @@ import XpBar from "../components/XpBar";
 import TopicRing from "../components/TopicRing";
 import TheoryPanel from "../components/TheoryPanel";
 
-export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBack }) {
+/** `counts`: on the phone, what can be opened by topic id; null until that is known. */
+export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBack, phone, counts }) {
   const [activeLevel, setActiveLevel] = useState("A1");
   const [theoryTopic, setTheoryTopic] = useState(null);
   // pregenning[topic.id] = { count: N, target: N } while generating, absent/null otherwise
@@ -82,7 +84,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
       </div>
 
       {/* The app's one bulk run, whatever its language — persists until closed */}
-      {bulk && (
+      {bulk && !phone && (
         <BulkProgress run={bulk} langName={LANGS[bulk.lang].name}
           note={bulk.running && bulk.lang !== lang &&
             `Only one bulk run at a time. This one is for ${LANGS[bulk.lang].name}.`}
@@ -111,16 +113,20 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
             </button>
           );
         })}
-        <button className="btn" style={{ marginLeft: "auto", fontSize: 12, padding: "6px 14px" }}
-          disabled={!!bulk?.running}
-          onClick={() => handleBulk(false)}>
-          ＋ Generate missing
-        </button>
-        <button className="btn" style={{ fontSize: 12, padding: "6px 14px", color: "var(--err)", borderColor: "var(--err)" }}
-          disabled={!!bulk?.running}
-          onClick={() => handleBulk(true)}>
-          ⟳ Reset &amp; Generate All
-        </button>
+        {!phone && (
+          <>
+            <button className="btn" style={{ marginLeft: "auto", fontSize: 12, padding: "6px 14px" }}
+              disabled={!!bulk?.running}
+              onClick={() => handleBulk(false)}>
+              ＋ Generate missing
+            </button>
+            <button className="btn" style={{ fontSize: 12, padding: "6px 14px", color: "var(--err)", borderColor: "var(--err)" }}
+              disabled={!!bulk?.running}
+              onClick={() => handleBulk(true)}>
+              ⟳ Reset &amp; Generate All
+            </button>
+          </>
+        )}
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -130,6 +136,8 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
           const pregenState = pregenning[topic.id];
           const isPregenning = !!pregenState;
           const isScript = topic.writing_system;
+          const { exercises, lesson } = counts?.[topic.id] ?? { exercises: 0, lesson: false };
+          const nothingHere = !lesson && (isScript || !exercises);
           return (
             <div key={topic.id} className="card" style={{
               padding: "16px 20px",
@@ -173,21 +181,28 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
 
               <div style={{ display: "flex", gap: 8, marginTop: 14, flexWrap: "wrap" }}>
                 <button className="btn" style={{ fontSize: 12, padding: "5px 12px", borderColor: isScript ? "#4a3a8e" : undefined, color: isScript ? "#a888ee" : undefined }}
+                  disabled={phone && !lesson}
                   onClick={() => setTheoryTopic(topic)}>
                   {isScript ? "📖 Learn script" : "📖 Theory"}
                 </button>
                 {!isScript && (
-                  <>
-                    <button className="btn btn-gold" style={{ fontSize: 12, padding: "5px 14px" }}
-                      onClick={() => onStart(topic, activeLevel, lang)}>
-                      {tp.attempts > 0 ? "Practice →" : "Start →"}
-                    </button>
-                    <button className="btn" style={{ fontSize: 12, padding: "5px 12px", marginLeft: "auto" }}
-                      disabled={isPregenning}
-                      onClick={() => handlePregen(topic, activeLevel)}>
-                      {isPregenning ? "Generating…" : "⟳ Generate more"}
-                    </button>
-                  </>
+                  <button className="btn btn-gold" style={{ fontSize: 12, padding: "5px 14px" }}
+                    disabled={phone && !exercises}
+                    onClick={() => onStart(topic, activeLevel, lang)}>
+                    {tp.attempts > 0 ? "Practice →" : "Start →"}
+                  </button>
+                )}
+                {!isScript && !phone && (
+                  <button className="btn" style={{ fontSize: 12, padding: "5px 12px", marginLeft: "auto" }}
+                    disabled={isPregenning}
+                    onClick={() => handlePregen(topic, activeLevel)}>
+                    {isPregenning ? "Generating…" : "⟳ Generate more"}
+                  </button>
+                )}
+                {phone && counts && (nothingHere || !isScript) && (
+                  <span style={{ marginLeft: "auto", alignSelf: "center", fontSize: 12, color: "var(--dim)" }}>
+                    {nothingHere ? "Not on this phone yet" : count(exercises, "exercise")}
+                  </span>
                 )}
               </div>
 

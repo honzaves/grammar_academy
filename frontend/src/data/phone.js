@@ -145,7 +145,11 @@ export const phoneData = {
     };
   },
 
-  /** Call `listener` whenever load() may give something new. Returns a function that stops it. */
+  /**
+   * Call `listener` whenever load() may give something new. Returns a function that stops it.
+   * Listeners must not call sync(): every sync calls them, so they would loop without end
+   * while the Mac is unreachable.
+   */
   subscribe(listener) {
     listeners.add(listener);
     return () => { listeners.delete(listener); };
