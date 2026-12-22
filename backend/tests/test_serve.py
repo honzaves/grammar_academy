@@ -33,6 +33,12 @@ class SlowRuntime:
         return "{}"
 
 mlx_client._load_runtime = lambda repo_id: SlowRuntime()
+
+if "--crash" in sys.argv:  # the main loop runs only once the server has started
+    async def crash(server):
+        raise RuntimeError("boom after start")
+    serve.uvicorn.Server.main_loop = crash
+
 serve.serve(int(sys.argv[1]), False)
 """
 
@@ -149,6 +155,18 @@ def _server(tmp_path, port: int, name: str = "server"):
         if proc.poll() is None:
             proc.kill()
         proc.wait()
+
+
+def test_server_crash_is_reported_and_exits_1(tmp_path):
+    helper = tmp_path / "helper.py"
+    helper.write_text(HELPER)
+    result = subprocess.run(
+        [sys.executable, str(helper), str(_free_port()), "--crash"],
+        cwd=tmp_path, env=_env(tmp_path), capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == 1
+    assert "Traceback" in result.stderr
+    assert "boom after start" in result.stderr
 
 
 def test_port_in_use_exits_1(tmp_path):

@@ -77,14 +77,18 @@ def _run(sock: socket.socket, port: int, open_browser: bool) -> None:
 
     server = uvicorn.Server(uvicorn.Config(main.app, timeout_graceful_shutdown=3))
     threading.Thread(target=_announce, args=(server, port, open_browser), daemon=True).start()
+    crashed = False
     try:
         server.run(sockets=[sock])
     except KeyboardInterrupt:
         pass
+    except Exception:  # log here: os._exit below would discard the traceback
+        logging.getLogger("course").exception("Server crashed")
+        crashed = True
     finally:
         # A normal exit would wait for the generation running on the mlx thread.
         logging.shutdown()
-        os._exit(0 if server.started else 3)
+        os._exit(1 if crashed else 0 if server.started else 3)
 
 
 def serve(port: int, open_browser: bool) -> None:

@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 104 backend, 53 frontend (157 total). All must pass before merging.**
+**Current test counts: 105 backend, 53 frontend (158 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
