@@ -22,7 +22,6 @@ import SettingsView from "./views/SettingsView.jsx";
 // ── CSS ───────────────────────────────────────────────────────────────────────
 
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#070d1a;--surf:#0c1628;--card:#111f38;--card2:#162844;
@@ -35,10 +34,10 @@ body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--surf)}
 ::-webkit-scrollbar-thumb{background:var(--b);border-radius:2px}
-input,textarea{font-family:'DM Sans',sans-serif;font-size:15px;background:var(--surf);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:10px 14px;width:100%;transition:border .15s;outline:none}
+input,textarea{font-family:'DM Sans',sans-serif;font-size:16px;background:var(--surf);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:10px 14px;width:100%;transition:border .15s;outline:none}
 input:focus,textarea:focus{border-color:var(--gold)}
 textarea{resize:vertical;min-height:80px}
-select{font-family:'DM Sans',sans-serif;font-size:14px;background:var(--card);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:8px 12px;outline:none;cursor:pointer}
+select{font-family:'DM Sans',sans-serif;font-size:16px;background:var(--card);border:1px solid var(--b);color:var(--t);border-radius:8px;padding:8px 12px;outline:none;cursor:pointer}
 select:focus{border-color:var(--gold)}
 .btn{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border-radius:8px;padding:9px 18px;cursor:pointer;transition:all .15s;border:1px solid var(--b);background:var(--card2);color:var(--t);display:inline-flex;align-items:center;gap:6px}
 .btn:hover{background:var(--b);border-color:var(--dim)}

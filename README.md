@@ -47,6 +47,8 @@ backend/
 frontend/src/
 ├── App.jsx              Root component — state and routing only
 ├── api.js               fetch wrapper (get / post / del)
+├── pwa.js               Registers the phone app's service worker
+├── fonts.css            The two fonts, built into the app
 ├── constants.js         DEFAULT_MODEL, LEVELS, LANGS, ALL_TYPES, SELF_GRADE_TYPES, etc.
 ├── topics.js            Full CEFR curriculum data and getTopics() helper
 ├── styles.js            Global CSS string
@@ -156,7 +158,7 @@ Tests are fully self-contained — no LLM backend needs to be running or install
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (234 tests)
+# Frontend (263 tests)
 cd frontend
 npm test
 ```

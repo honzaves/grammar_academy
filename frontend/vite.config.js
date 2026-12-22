@@ -1,11 +1,12 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import phoneWorker from "./sw/plugin.js";
 
 const page = (name) => fileURLToPath(new URL(name, import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), phoneWorker()],
   build: {
     rollupOptions: {
       input: { main: page("index.html"), dbViewer: page("db-viewer.html") },

@@ -49,7 +49,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 167 backend, 234 frontend (401 total). All must pass before merging.**
+**Current test counts: 167 backend, 263 frontend (430 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -106,9 +106,15 @@ grammar_academy/
 │       └── test_utils.py    # Unit tests (pure utility functions, imported via main re-exports)
 │
 └── frontend/
+    ├── public/              # Copied into dist as it is: manifest.webmanifest, icons/ (icon.svg + PNGs from rsvg-convert)
+    ├── sw/
+    │   ├── worker.js        # Service worker template
+    │   └── plugin.js        # Vite plugin: writes dist/sw.js with the file list and version
     ├── src/
     │   ├── App.jsx          # Root component — state + routing only, no UI logic
     │   ├── api.js           # fetch wrapper (get / post / del)
+    │   ├── pwa.js           # registerWorker(): production build in phone mode only
+    │   ├── fonts.css        # The two fonts, from the @fontsource packages
     │   ├── constants.js     # DEFAULT_MODEL, LEVELS, LEVEL_INFO, LANGS, NATIVE_LANGS, ALL_TYPES, SELF_GRADE_TYPES
     │   ├── topics.js        # Full TOPICS curriculum data + getTopics(langCode)
     │   ├── styles.js        # Global CSS string injected via <style>
@@ -146,9 +152,11 @@ grammar_academy/
     │       ├── rules.test.js     # The phone's rules (shares attempt_cases.json with the backend)
     │       ├── phoneData.test.js # Phone data and sync against a fake IndexedDB and a fake Mac
     │       ├── serverData.test.js # Mac data requests, phone mode detection
+    │       ├── swPlugin.test.js # The worker: its file list, and what the built worker does
+    │       ├── pwa.test.js      # When the worker is registered
     │       ├── constants.test.js # Unit tests for constants module
     │       └── fuzzyGrade.test.js # Unit tests for grading logic
-    ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer)
+    ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer) + the worker plugin
     └── package.json
 ```
 
@@ -177,6 +185,8 @@ grammar_academy/
 - Opening the results view starts a sync, once every `record()` has settled.
 - Once the user has saved settings, `load()` no longer changes them until the app is reopened, because saving may have failed.
 - Nothing there may generate or call another endpoint: hide it, don't just disable it.
+
+**Installed app.** `sw/worker.js` keeps only the app's own files, so it opens with the Mac unreachable. The build lists every file of `dist` except the DB viewer and hashes them into the version, so a new build is a new worker and cache; it is fetched in the background and used from the next launch. If one file fails to download, the old version stays. The stored copy is always served first; `/api/` is never answered or stored; nothing is added to a cache after install (an emptied one means network until the next version). No `clients.claim()`. Fonts and all other files must come from the build, never from another server. `registerWorker` registers only a production build in phone mode; on localhost it needs `?phone=1&sw=1`. Try that on a spare port only: the worker stays registered and would keep serving the stored app to the normal Mac page at that address.
 
 **Phone data.** `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again except `last_played`, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. A `sync()` call during a sync joins it, and the sync runs once more if it failed or results were added meanwhile. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone.
 

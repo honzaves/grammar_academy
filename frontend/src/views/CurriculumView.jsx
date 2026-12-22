@@ -77,7 +77,7 @@ export default function CurriculumView({ lang, progress, xp, cfg, onStart, onBac
       )}
 
       <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "24px 0 20px" }}>
-        <button className="btn" onClick={onBack} style={{ fontSize: 13, padding: "6px 12px" }}>← Back</button>
+        <button className="btn" onClick={onBack} style={{ fontSize: 13, padding: "6px 12px", whiteSpace: "nowrap" }}>← Back</button>
         <span style={{ fontSize: 22 }}>{langInfo.flag}</span>
         <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, fontWeight: 600 }}>{langInfo.name}</h2>
         <div style={{ marginLeft: "auto", minWidth: 160 }}><XpBar xp={langXp} size="md" /></div>
