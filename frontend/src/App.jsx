@@ -128,14 +128,6 @@ export default function App() {
     setSession({correct:0,total:0,streak:0,maxStreak:0,xp:0});
     setQuestionNum(0); setSeenIds([]); setView("session");
     genExercise(topicData, langCode, levelCode, []);
-    // Kick off background pre-generation
-    api.post("/api/pregenerate", {
-      lang: langCode, level: levelCode,
-      topic_id: topicData.id, topic_title: topicData.title, topic_desc: topicData.desc,
-      exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice","fill_blank"],
-      native_lang: NATIVE_LANGS[cfg.nativeLang]||"English",
-      model: cfg.model, count: 15,
-    }).catch(()=>{});
   };
 
   const recordResult = (correct, newStreak) => {
@@ -165,7 +157,6 @@ export default function App() {
     if(!exercise||!answer.trim()||answerState!==null) return;
     if(SELF_GRADE_TYPES.includes(exercise.type)){
       setAnswerState("pending_self_grade");
-      setQuestionNum(n=>n+1);
     } else {
       const {grade} = fuzzyGrade(answer, exercise.correct_answer, exercise.type);
       if(grade==="correct"){

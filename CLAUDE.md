@@ -47,7 +47,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made.
 
-**Current test counts: 121 backend, 53 frontend (174 total). All must pass before merging.**
+**Current test counts: 121 backend, 55 frontend (176 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -123,6 +123,7 @@ grammar_academy/
     │   └── __tests__/
     │       ├── setup.js
     │       ├── App.test.jsx      # Integration tests (render + navigate)
+    │       ├── session.test.jsx  # Practice session (no extra queueing, question counter)
     │       ├── constants.test.js # Unit tests for constants module
     │       └── fuzzyGrade.test.js # Unit tests for grading logic
     ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer)
