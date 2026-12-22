@@ -40,7 +40,7 @@ counted twice, or if the phone needs the Mac for anything except syncing.
 
 | # | Proposal | Reason |
 |---|---|---|
-| 1 | Own Tailscale port, `:8443`, instead of `/grammar` | `/fit`'s service worker deletes every cache on its address when it updates (`workout-builder/web/sw.js:25`), which would break Grammar offline. A separate port has separate storage, and no URLs need to change. |
+| 1 | Own Tailscale port, `:8444`, instead of `/grammar` | `/fit`'s service worker deletes every cache on its address when it updates (`workout-builder/web/sw.js:25`), which would break Grammar offline. A separate port has separate storage, and no URLs need to change. Not 8443: `/cook`'s setup guide already uses it. |
 | 2 | On the Mac, starting a session no longer queues 15 extra exercises | Today every session does, however full the pool is, so every session would load the 16 GB model. The existing top-up below 15 (`POOL_TARGET`) stays. |
 | 3 | New "Generate missing" button on the Mac | The phone can only use what exists: today 7 of 47 Spanish topics, and no other language. The only bulk option, "Reset & Generate All", deletes everything first. |
 | 4 | The phone always works from its own copy, even online | `/cook` asks the Mac first. Here that would add waiting and a way to trigger generation (see Approaches). |
@@ -227,8 +227,8 @@ follow whether the fill task is still running.
 
 ## Setup, once
 
-1. `tailscale serve --bg --https=8443 http://localhost:8001`
-2. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8443/` in
+1. `tailscale serve --bg --https=8444 http://localhost:8001`
+2. On the iPhone, open `https://<mac-name>.<tailnet>.ts.net:8444/` in
    Safari, then Share → Add to Home Screen.
 3. Open it from the home screen with the Mac running and wait for "synced".
 
