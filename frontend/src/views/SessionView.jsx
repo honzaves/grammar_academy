@@ -3,6 +3,9 @@ import Spinner from "../components/Spinner";
 import SourceBadge from "../components/SourceBadge";
 import SaveError from "../components/SaveError";
 
+// The phone's keyboard must not change what is typed: it would be graded.
+const AS_TYPED = { autoCorrect: "off", autoCapitalize: "none", autoComplete: "off", spellCheck: false };
+
 export default function SessionView({
   lang, topic, level, exercise, answer, setAnswer, answerState,
   loading, error, session, questionNum, perSession,
@@ -12,7 +15,11 @@ export default function SessionView({
   const isSelfGrade = exercise && SELF_GRADE_TYPES.includes(exercise.type);
   const levelInfo = LEVEL_INFO[level] || { color: "#888" };
   const { correct, total, streak } = session;
-  const handleKey = e => { if (e.key === "Enter" && !e.shiftKey && !answerState) { e.preventDefault(); onSubmit(); } };
+  const handleKey = e => {
+    // Enter that only confirms composed text (Chinese, Japanese, Korean). Safari reports it as 229.
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    if (e.key === "Enter" && !e.shiftKey && !answerState) { e.preventDefault(); onSubmit(); }
+  };
 
   return (
     <div className="fade-in">
@@ -100,11 +107,11 @@ export default function SessionView({
             {exercise.type !== "multiple_choice" && (
               exercise.type === "translation"
                 ? <textarea ref={answerRef} value={answer} onChange={e => setAnswer(e.target.value)}
-                    onKeyDown={handleKey} disabled={answerState !== null && answerState !== "close"}
+                    {...AS_TYPED} onKeyDown={handleKey} disabled={answerState !== null && answerState !== "close"}
                     placeholder="Type your translation here…"
                     style={{ marginBottom: 12, borderColor: answerState === "close" ? "var(--gold)" : undefined }} />
                 : <input ref={answerRef} value={answer} onChange={e => setAnswer(e.target.value)}
-                    onKeyDown={handleKey} disabled={answerState !== null && answerState !== "close"}
+                    {...AS_TYPED} onKeyDown={handleKey} disabled={answerState !== null && answerState !== "close"}
                     placeholder={exercise.type === "fill_blank" ? "Type the missing word(s)…" : "Type the corrected sentence…"}
                     style={{ marginBottom: 12, borderColor: answerState === "close" ? "var(--gold)" : undefined }} />
             )}

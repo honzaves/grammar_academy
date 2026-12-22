@@ -6,8 +6,12 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "../App";
 
+let type, correctAnswer;     // of every exercise
+
 beforeEach(() => {
   let served = 0;
+  type = "translation";
+  correctAnswer = "respuesta";
   global.fetch = vi.fn((url) => {
     let body = {};
     if (url === "/api/settings") body = { perSession: 3 };
@@ -15,8 +19,8 @@ beforeEach(() => {
     if (url === "/api/exercise") {
       served += 1;
       body = {
-        exercise_id: served, type: "translation", question: `Question number ${served}`,
-        correct_answer: "respuesta", explanation: "Because.", source: "cache", pool_size: 15,
+        exercise_id: served, type, question: `Question number ${served}`,
+        correct_answer: correctAnswer, explanation: "Because.", source: "cache", pool_size: 15,
       };
     }
     return Promise.resolve({ ok: true, statusText: "OK", json: () => Promise.resolve(body) });
@@ -52,5 +56,45 @@ describe("Practice session", () => {
     fireEvent.click(screen.getByText("Next Question →"));
     await answerAndSelfGrade(3);
     expect(screen.getByText("See Results →")).toBeInTheDocument();
+  });
+});
+
+describe("Answer fields", () => {
+  const field = () => screen.getByPlaceholderText(/^Type /);
+  const enter = (value) => fireEvent.change(field(), { target: { value } });
+
+  it.each(["fill_blank", "correction", "translation"])("%s: the keyboard changes nothing", async (kind) => {
+    type = kind;
+    await startSession();
+    for (const [name, value] of Object.entries({
+      autocorrect: "off", autocapitalize: "none", autocomplete: "off", spellcheck: "false",
+    })) expect(field(), name).toHaveAttribute(name, value);
+  });
+
+  it("takes the iPhone's apostrophe for the stored one", async () => {
+    type = "fill_blank";
+    correctAnswer = "l'";
+    await startSession();
+    enter("l\u2019");
+    fireEvent.click(screen.getByText("Check Answer →"));
+    expect(screen.getByText("Correct!")).toBeInTheDocument();
+  });
+
+  // Safari sends the Enter that ends a composition after the end, with keyCode 229.
+  describe.each(["fill_blank", "translation"])("%s", (kind) => {
+    it.each([
+      ["isComposing", { isComposing: true, keyCode: 13 }],
+      ["keyCode 229", { isComposing: false, keyCode: 229 }],
+    ])("Enter while composing (%s) does not submit", async (_, init) => {
+      type = kind;
+      await startSession();
+      enter("respuesta");
+      // true: nothing prevented the default, so the text is still taken over
+      expect(fireEvent.keyDown(field(), { key: "Enter", ...init })).toBe(true);
+      expect(field()).toBeEnabled();
+      expect(screen.getByText(/^(Check|Reveal) Answer →$/)).toBeInTheDocument();
+      fireEvent.keyDown(field(), { key: "Enter", keyCode: 13 });
+      expect(screen.queryByText(/^(Check|Reveal) Answer →$/)).not.toBeInTheDocument();
+    });
   });
 });

@@ -11,8 +11,13 @@ export function levenshtein(a, b) {
   return dp[m][n];
 }
 
+// Straight and curly alike: the iPhone keyboard types curly ones, and a stored answer may hold either.
+// Escaped, because an editor can turn curly ones into straight ones without anyone noticing.
+const QUOTES = "'\"\u2018\u2019\u201A\u201B\u201C\u201D\u201E\u201F\u00AB\u00BB";
+const IGNORED = new RegExp(`[.,!?;:${QUOTES}]`, "g");
+
 export function norm(s) {
-  return s.trim().toLowerCase().replace(/[.,!?;:'"«»„"‟"']/g, "").replace(/\s+/g, " ").trim();
+  return s.trim().toLowerCase().replace(IGNORED, "").replace(/\s+/g, " ").trim();
 }
 
 export function fuzzyGrade(userAns, correctAns, type) {

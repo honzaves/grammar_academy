@@ -53,6 +53,12 @@ describe("norm", () => {
     expect(norm("hello, world!")).toBe("hello world");
   });
 
+  // Escaped, because an editor can turn them into straight ones without anyone noticing.
+  it.each(["'", '"', "\u2018", "\u2019", "\u201A", "\u201B", "\u201C", "\u201D", "\u201E", "\u201F", "\u00AB", "\u00BB"])(
+    "strips the quote or apostrophe %s", (mark) => {
+      expect(norm(`l${mark}eau`)).toBe("leau");
+    });
+
   it("collapses inner whitespace", () => {
     expect(norm("too  many   spaces")).toBe("too many spaces");
   });
@@ -115,6 +121,22 @@ describe("fuzzyGrade – fill_blank / correction", () => {
   it("returns similarity score for non-multiple-choice", () => {
     const result = fuzzyGrade("spricht", "spricht", "fill_blank");
     expect(result.similarity).toBe(1);
+  });
+});
+
+describe("fuzzyGrade – curly quotes, as the iPhone keyboard types them", () => {
+  const curly = (text) => text.replaceAll("'", "\u2019");
+
+  it.each(["l'", "d'eau", "l'ami", "qu'il", "aujourd'hui"])("%s", (french) => {
+    const same = { grade: "correct", similarity: 1 };
+    expect(fuzzyGrade(curly(french), french, "fill_blank")).toEqual(same);
+    expect(fuzzyGrade(french, curly(french), "fill_blank")).toEqual(same);   // the model stored a curly one
+    expect(fuzzyGrade(curly(french), curly(french), "fill_blank")).toEqual(same);
+  });
+
+  it("double quotes", () => {
+    expect(fuzzyGrade("\u201Cs\u00ED\u201D", '"s\u00ED"', "fill_blank").similarity).toBe(1);
+    expect(fuzzyGrade('"ja"', "\u201Eja\u201C", "fill_blank").similarity).toBe(1);
   });
 });
 
