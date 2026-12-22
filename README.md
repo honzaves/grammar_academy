@@ -4,12 +4,15 @@ AI-powered grammar practice app. Generates exercises and theory lessons on deman
 
 Eight languages (Spanish, French, German, Portuguese, Chinese, Japanese, Korean, Russian) across all six CEFR levels (A1–C2).
 
+Start it with `./run.sh` (after the [setup](#setup) below). It also works on an iPhone: the phone keeps its own copy, practises without the Mac and syncs when it can reach it. See [docs/iphone.md](docs/iphone.md).
+
 ## Architecture
 
 ```
 run.sh      starts everything as one process on http://localhost:8001
 frontend/   React + Vite          (built into frontend/dist, served by the backend)
 backend/    FastAPI + SQLite
+tools/      phone_check.py: the phone flow, checked in a real browser
 backend/course.db   auto-created on first run
 ```
 
@@ -51,7 +54,7 @@ frontend/src/
 ├── fonts.css            The two fonts, built into the app
 ├── constants.js         DEFAULT_MODEL, LEVELS, LANGS, ALL_TYPES, SELF_GRADE_TYPES, etc.
 ├── topics.js            Full CEFR curriculum data and getTopics() helper
-├── styles.js            Global CSS string
+├── styles.js            Not imported; the app's CSS is in App.jsx
 ├── components/
 │   ├── Spinner.jsx
 │   ├── XpBar.jsx
@@ -76,6 +79,9 @@ frontend/src/
 └── utils/
     ├── bulkGenerate.js  Bulk generation loop; waits for backend fill tasks
     └── fuzzyGrade.js    levenshtein / norm / fuzzyGrade
+
+frontend/sw/             The phone app's service worker; plugin.js writes dist/sw.js on build
+frontend/public/         Web app manifest and icons
 ```
 
 ### Exercise flow
@@ -163,6 +169,12 @@ cd frontend
 npm test
 ```
 
+The whole phone flow (copy, offline session, sync, lost reply, screen widths) runs in headless Chrome against a temporary database, without a model. From the repo root, with Google Chrome, [uv](https://docs.astral.sh/uv/) and `backend/venv`:
+
+```bash
+uv run --no-project --with playwright python tools/phone_check.py
+```
+
 ## Environment variables (backend)
 
 | Variable | Default | Description |
@@ -214,7 +226,7 @@ LLM_BACKEND=ollama OLLAMA_MODEL=llama3.1:8b ./run.sh
 
 ## Notes
 
-- All data (progress, XP, exercises, theory, settings) lives in `backend/course.db` — survives restarts and browser clears
+- On the Mac all data (progress, XP, exercises, theory, settings) lives in `backend/course.db` — survives restarts and browser clears. The phone keeps a copy and its unsent results in the browser (IndexedDB)
 - Cached exercises are marked ⚡ cached in the UI; live-generated ones show ✦ live
 - All generation is retried up to 3 times (`LLM_RETRIES`) and handles malformed, fenced, or truncated model output gracefully; theory lessons are only cached once all required sections are present
 - The DB viewer page (`/db-viewer.html`) lets you inspect and clean the database without SQL
