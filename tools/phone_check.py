@@ -464,6 +464,9 @@ def main():
     except KeyboardInterrupt:
         print("Interrupted.")
         status = 130
+    except Exception as e:      # the server didn't stop, or a problem with the temporary folder
+        print(f"FAILED outside the checks: {e}")
+        status = 1
     print(f"{time.monotonic() - started:.0f} s")
     return status
 
