@@ -53,7 +53,7 @@ All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
 - Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers. `phoneData.test.js` and `phoneApp.test.jsx` fail on any console warning not listed in `expectedWarnings`, and on any request but the two offline ones.
 
-**Current test counts: 213 backend, 301 frontend (514 total). All must pass before merging.**
+**Current test counts: 213 backend, 315 frontend (528 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -186,7 +186,7 @@ grammar_academy/
 
 **Following generation.** The frontend never infers that generation finished from the exercise count. `POST /api/pregenerate` counts a fill as running (`fill_queued` → `tracked_fill_pool`) and `GET /api/pregenerate/{lang}/{topic_id}` reports it; `waitForFill()` polls that. Generation errors are swallowed by the backend, so a bulk fill that adds nothing is treated as failed. The one bulk run is module state in `utils/bulkGenerate.js` (read with `useSyncExternalStore`), so it survives leaving the view; tests clear it with `resetBulk()`. `/api/exercise` queues plain `fill_pool` on purpose: when the request raises, its background task never runs, so a tracked fill would stay "running" forever. The counter is in memory.
 
-**Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
+**Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact, apart from case, spaces and the punctuation that `norm` removes), `close` (≥ 55% similar, triggers one free retry with the same question), and `wrong`. Don't accept near matches as correct: one letter can be the whole mistake (*habrías* for *habría*). Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
 **No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API, on mount and (progress and XP) when the tab becomes visible again. The phone also keeps its own copy in IndexedDB (see "Phone data").
 

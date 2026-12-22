@@ -14,10 +14,10 @@ export function levenshtein(a, b) {
 // Straight and curly alike: the iPhone keyboard types curly ones, and a stored answer may hold either.
 // Escaped, because an editor can turn curly ones into straight ones without anyone noticing.
 const QUOTES = "'\"\u2018\u2019\u201A\u201B\u201C\u201D\u201E\u201F\u00AB\u00BB";
-const IGNORED = new RegExp(`[.,!?;:${QUOTES}]`, "g");
+const IGNORED = new RegExp(`[.,!?;:¿¡…。、，！？：；${QUOTES}]`, "g");
 
 export function norm(s) {
-  return s.trim().toLowerCase().replace(IGNORED, "").replace(/\s+/g, " ").trim();
+  return s.normalize("NFC").trim().toLowerCase().replace(IGNORED, "").replace(/\s+/g, " ").trim();
 }
 
 export function fuzzyGrade(userAns, correctAns, type) {
@@ -26,8 +26,9 @@ export function fuzzyGrade(userAns, correctAns, type) {
     const ok = a === c || a.charAt(0) === c.charAt(0);
     return { grade: ok ? "correct" : "wrong" };
   }
+  // Only an exact answer is correct: one letter can be the whole mistake (habrías for habría).
   if (a === c) return { grade: "correct", similarity: 1 };
   const dist = levenshtein(a, c);
   const sim = 1 - dist / Math.max(a.length, c.length, 1);
-  return { grade: sim >= 0.85 ? "correct" : sim >= 0.55 ? "close" : "wrong", similarity: sim };
+  return { grade: sim >= 0.55 ? "close" : "wrong", similarity: sim };
 }

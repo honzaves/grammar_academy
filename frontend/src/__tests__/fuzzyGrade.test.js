@@ -59,6 +59,14 @@ describe("norm", () => {
       expect(norm(`l${mark}eau`)).toBe("leau");
     });
 
+  it.each(["¿", "¡", "…", "。", "、", "，", "！", "？", "：", "；"])("strips the mark %s", (mark) => {
+    expect(norm(`${mark}dónde${mark}`)).toBe("dónde");
+  });
+
+  it("treats an accent stored as a separate character like the usual one", () => {
+    expect(norm("habri\u0301a")).toBe("habr\u00EDa");
+  });
+
   it("collapses inner whitespace", () => {
     expect(norm("too  many   spaces")).toBe("too many spaces");
   });
@@ -98,17 +106,17 @@ describe("fuzzyGrade – fill_blank / correction", () => {
     expect(grade).toBe("correct");
   });
 
-  it("grades very similar string as correct (≥0.85 similarity)", () => {
-    // 'spricht' vs 'spriche' is one char off in 7 → sim = 1 - 1/7 ≈ 0.857
-    const { grade } = fuzzyGrade("spriche", "spricht", "fill_blank");
-    expect(grade).toBe("correct");
+  it.each([
+    ["spriche", "spricht"],          // 86% similar
+    ["habrías", "habría"],           // another person
+    ["habria", "habría"],            // missing accent
+    ["hubiéramos ido", "hubiéremos ido"],
+  ])("grades one wrong letter as close, however long the answer: %s for %s", (typed, right) => {
+    expect(fuzzyGrade(typed, right, "fill_blank").grade).toBe("close");
   });
 
-  it("grades moderately similar string as close (0.55–0.84)", () => {
-    // 'habe' vs 'haben' → dist=1, len=5, sim=0.8 — actually correct threshold
-    // Use strings with sim clearly in (0.55, 0.85) range
-    // 'abc' vs 'axyz' → dist=3, len=4, sim=0.25 → wrong
-    // 'lernen' vs 'lernt' → dist=2, len=6, sim=0.667 → close
+  it("grades moderately similar string as close (from 0.55)", () => {
+    // 'lernen' vs 'lernt' → dist=2, len=6, sim=0.667
     const { grade } = fuzzyGrade("lernen", "lernt", "fill_blank");
     expect(grade).toBe("close");
   });
