@@ -530,8 +530,10 @@ describe("theory and counts", () => {
   });
 
   it("theory before the first sync rejects the same way", async () => {
+    // closeDb must drop both the connection and the content held in memory.
+    expect(await phone.counts({ lang: "es", nativeLang: "en" })).not.toEqual({});
+    await (await import("../data/db")).closeDb();
     globalThis.indexedDB = new IDBFactory();
-    await openApp();
     await expect(phone.theory({ lang: "es", topic: TOPIC, nativeLang: "en" })).rejects.toThrow("isn't on this phone yet");
     expect(await phone.counts({ lang: "es", nativeLang: "en" })).toEqual({});
   });
