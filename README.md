@@ -63,6 +63,13 @@ frontend/src/
 │   ├── SessionView.jsx  Exercise card and feedback states
 │   ├── ResultsView.jsx  End-of-session grade and stats
 │   └── SettingsView.jsx Model, language, exercise types, cache table
+├── data/                One interface to the app's data
+│   ├── index.js         getData(): picks the Mac's or the phone's implementation
+│   ├── mode.js          Phone mode: any address but localhost, or ?phone=1
+│   ├── server.js        The Mac's: API calls
+│   ├── phone.js         The phone's: its own copy, results waiting to be sent, sync
+│   ├── db.js            IndexedDB storage for phone.js
+│   └── rules.js         Exercise choice, progress and status text on the phone
 └── utils/
     ├── bulkGenerate.js  Bulk generation loop; waits for backend fill tasks
     └── fuzzyGrade.js    levenshtein / norm / fuzzyGrade
@@ -148,7 +155,7 @@ Tests are fully self-contained — no LLM backend needs to be running or install
 cd backend
 python -m pytest tests/ -v
 
-# Frontend (81 tests)
+# Frontend (165 tests)
 cd frontend
 npm test
 ```

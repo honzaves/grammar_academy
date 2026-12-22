@@ -1,0 +1,51 @@
+/** The app's data on the Mac: every call goes to the API. */
+import api from "../api";
+import { NATIVE_LANGS, THEORY_TIMEOUT } from "../constants";
+
+const topicFields = ({ lang, level, topic, nativeLang, model }) => ({
+  lang, level,
+  topic_id: topic.id, topic_title: topic.title, topic_desc: topic.desc,
+  native_lang: NATIVE_LANGS[nativeLang] || "English",
+  model,
+});
+
+export const serverData = {
+  phone: false,
+
+  start: () => () => {},
+  subscribe: () => () => {},
+
+  /** Never rejects: what could not be loaded is empty. `ok` is the health check. */
+  async load() {
+    const get = (url) => api.get(url).catch(() => ({}));
+    const [ok, progress, xp, settings] = await Promise.all([
+      api.get("/api/health").then(() => true, () => false),
+      get("/api/progress"),
+      get("/api/xp"),
+      get("/api/settings"),
+    ]);
+    return { ok, progress, xp, settings, status: null };
+  },
+
+  nextExercise: ({ lang, level, topic, cfg, seenIds }) =>
+    api.post("/api/exercise", {
+      ...topicFields({ lang, level, topic, nativeLang: cfg.nativeLang, model: cfg.model }),
+      exercise_types: cfg.types?.length ? cfg.types : ["multiple_choice"],
+      exclude_ids: seenIds,
+    }),
+
+  theory: ({ force, ...request }) =>
+    api.post("/api/theory", { ...topicFields(request), force }, THEORY_TIMEOUT),
+
+  async record({ lang, topicId, correct, streak, xp }) {
+    // Sent together: one failing does not stop the other.
+    await Promise.all([
+      api.post("/api/progress", { lang, topic_id: topicId, correct, streak }),
+      xp > 0 && api.post("/api/xp", { lang, amount: xp }),
+    ]);
+  },
+
+  async saveSettings(cfg) {
+    await api.post("/api/settings", { data: cfg });
+  },
+};

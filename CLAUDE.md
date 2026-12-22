@@ -45,9 +45,9 @@ npm test                           # alias for: vitest run
 
 All tests are self-contained:
 - Backend tests use a temp SQLite file per test and mock the `llm` generation entry points (`generate_json` / `generate`) so no real backend is ever called.
-- Frontend tests mock `fetch` globally so no network calls are made.
+- Frontend tests mock `fetch` globally so no network calls are made; the phone's database is `fake-indexeddb`. Fake only `Date` there: it needs the real timers.
 
-**Current test counts: 167 backend, 81 frontend (248 total). All must pass before merging.**
+**Current test counts: 167 backend, 165 frontend (332 total). All must pass before merging.**
 
 ## Environment variables (backend)
 
@@ -123,6 +123,13 @@ grammar_academy/
     │   │   ├── SessionView.jsx   # Exercise card + all feedback states
     │   │   ├── ResultsView.jsx   # End-of-session grade + stats
     │   │   └── SettingsView.jsx  # Model, language, exercise types, cache table
+    │   ├── data/                 # One interface to the app's data, two implementations
+    │   │   ├── index.js          # getData(): phoneData in phone mode, else serverData
+    │   │   ├── mode.js           # isLocalhost() / isPhoneMode() (any other address, or ?phone=1)
+    │   │   ├── server.js         # serverData: the API calls (Mac)
+    │   │   ├── phone.js          # phoneData: the phone's copy, outbox and sync()
+    │   │   ├── db.js             # IndexedDB "grammar-offline"; knows nothing of the app's rules
+    │   │   └── rules.js          # Pure: pickExercise(), overlay(), describeCopy()
     │   ├── utils/
     │   │   ├── bulkGenerate.js   # runBulk() + waitForFill() + the one bulk run's state
     │   │   └── fuzzyGrade.js     # levenshtein + norm + fuzzyGrade
@@ -132,6 +139,9 @@ grammar_academy/
     │       ├── session.test.jsx  # Practice session (no extra queueing, question counter)
     │       ├── bulkGenerate.test.js # Bulk generation loop against a fake backend
     │       ├── curriculumGenerate.test.jsx # Generation buttons in the curriculum view
+    │       ├── rules.test.js     # The phone's rules (shares attempt_cases.json with the backend)
+    │       ├── phoneData.test.js # Phone data and sync against a fake IndexedDB and a fake Mac
+    │       ├── serverData.test.js # Mac data requests, phone mode detection
     │       ├── constants.test.js # Unit tests for constants module
     │       └── fuzzyGrade.test.js # Unit tests for grading logic
     ├── vite.config.js       # Includes vitest config + /api proxy + build inputs (index, db-viewer)
@@ -154,7 +164,9 @@ grammar_academy/
 
 **Frontend grading.** `fuzzyGrade()` in `utils/fuzzyGrade.js` handles three outcomes: `correct` (exact or ≥ 85% similar), `close` (55–84%, triggers one free retry with the same question), and `wrong`. Multiple-choice is graded by letter only. `correction` and `translation` types are self-graded — the model answer is revealed and the user marks themselves.
 
-**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount.
+**No external state.** Everything (progress, XP, exercises, theory, settings) lives in `backend/course.db`. The frontend has no localStorage usage; all state is React in-memory or loaded from the API on mount. The phone also keeps its own copy in IndexedDB (next paragraph).
+
+**Phone data.** `data/` is not used by the screens yet. `phoneData` always works from the phone's copy, also online, and may call only the two offline endpoints. It shows the last synced state plus the outbox (`overlay`, the Mac's rules again, held to them by `attempt_cases.json`). A result leaves the outbox only when the Mac lists its id, in the same transaction that stores the new state. Read state and outbox in one transaction too (`db.read`), or a sync in between counts a result twice. `db.js` repeats any failed transaction once on a new connection, because iOS closes the connection of a backgrounded app, so every transaction must be safe to repeat. `syncedAt` is the last time state *and* content were current: a failed content download leaves it alone.
 
 **LLM backend.** All generation goes through `llm.py`: `generate()` returns a raw string, `generate_json()` additionally extracts+parses a JSON object. `llm.py` owns the retry loop and dispatches per `LLM_BACKEND` — `mlx` (default) runs models in-process via `mlx_client.py` (mlx-lm, with an mlx-vlm fallback) on Apple silicon (install `backend/requirements-mlx.txt`); `ollama` calls `ollama_client.call_ollama_http()`. MLX holds one model resident per process and reloads when the requested model changes; the two selectable models are the mlx-community gemma-4 26B-A4B (mxfp8) and 31B (8bit) QAT conversions. On startup a FastAPI `lifespan` validates the selected backend and **hard-fails the process** if it isn't available (mlx: only checks that the packages are installed; ollama: pings the server). The mlx model is loaded on the first generation (about 15s for the first answer; ~26GB with the default model) and released after `MLX_IDLE_UNLOAD` idle seconds by `mlx_client.unload_loop`, which `lifespan` runs; load, generate and release all happen on the one mlx thread, so they can't overlap. At runtime the whole generate+parse cycle is retried `LLM_RETRIES` times on any failure — including malformed JSON, since parsing lives inside the retry — before the error is surfaced.
 
