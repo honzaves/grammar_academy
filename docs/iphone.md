@@ -11,6 +11,9 @@ Tailscale must be running on the Mac and the iPhone, in the same tailnet.
 2. On the Mac, publish it inside your tailnet, on its own port:
 
    ```bash
+   # only if the shell doesn't know the command:
+   alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+
    tailscale serve --bg --https=8444 http://localhost:8001
    tailscale serve status     # lists the new :8444 entry, and your other apps as before
    ```
